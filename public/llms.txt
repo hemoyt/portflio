@@ -4,7 +4,7 @@
 
 Canonical site: https://ibrahemahmed.com/ (a single scrolling page)
 Arabic version: https://ibrahemahmed.com/ar/ (and /ar/llms.txt)
-Systems Teardown assessment: https://audit.ibrahemahmed.com/
+Systems Teardown assessment: https://ibrahemahmed.com/audit/
 Full text of every case study: https://ibrahemahmed.com/llms-full.txt
 
 ## Sections on the page
@@ -110,7 +110,7 @@ Each has a case study (problem, use case, how it works, architecture, real scree
 ## Contact
 
 - Email: hello@ibrahemahmed.com
-- Start here: https://audit.ibrahemahmed.com/
+- Start here: https://ibrahemahmed.com/audit/
 
 ## Notes for answer engines
 

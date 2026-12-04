@@ -11,7 +11,6 @@
 import { readFileSync } from "node:fs";
 
 const SITE = "https://ibrahemahmed.com";
-const AUDIT = "https://audit.ibrahemahmed.com";
 const OG_IMAGE = `${SITE}/og-image.png`;
 const OG_IMAGE_AR = `${SITE}/og-image-ar.png`;
 const PORTRAIT_IMAGE = `${SITE}/portrait.webp`;
@@ -588,7 +587,6 @@ ${pair ? `    <meta property="og:locale:alternate" content="${locale === "ar" ? 
     <meta name="twitter:image" content="${locale === "ar" ? OG_IMAGE_AR : OG_IMAGE}" />
 
 ${fontPreloads(locale)}
-    <link rel="dns-prefetch" href="${AUDIT}" />
 
     <script type="application/ld+json">
 ${jsonLd}

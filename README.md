@@ -1,13 +1,18 @@
 # ibrahemahmed.com
 
 Marketing site and the Systems Teardown lead-generation app, in one repository,
-deployed as one Vercel project across two domains.
+deployed as one Vercel project on one domain.
 
-| Domain | Serves | Indexed |
+| Address | Serves | Indexed |
 | --- | --- | --- |
 | `ibrahemahmed.com` | Prerendered marketing site | Yes |
-| `audit.ibrahemahmed.com` | Systems Teardown assessment | No |
-| `audit.ibrahemahmed.com/admin` | Private lead view | No |
+| `ibrahemahmed.com/audit/` | Systems Teardown assessment | No |
+| `ibrahemahmed.com/admin/` | Private lead view | No |
+
+`audit.ibrahemahmed.com` is optional: if it is added to the project, `vercel.json`
+redirects every request on it to `ibrahemahmed.com/audit/` (and `/admin` to
+`ibrahemahmed.com/admin/`), keeping the query string, so old report links keep
+working.
 
 ## Stack
 
@@ -184,9 +189,9 @@ Google decides what to index and when. Expect days to weeks, request indexing of
    psql "$POSTGRES_URL" -f db/migrations/0001_systems_teardown.sql
    ```
 2. Set the environment variables from `.env.example` in the Vercel project.
-3. Add `audit.ibrahemahmed.com` as a domain on the **same** Vercel project. The
-   host-based rewrites in `vercel.json` route it to the assessment; no second
-   project is needed.
+3. Nothing else is needed for the assessment: it is served at `/audit/` by the
+   same deployment. If `TEARDOWN_PUBLIC_AUDIT_URL` is set, it must be
+   `https://ibrahemahmed.com/audit` (it builds the report links in emails).
 
 The application runs with any of these unset. A missing database, model
 provider or email provider degrades one part of the flow and is recorded

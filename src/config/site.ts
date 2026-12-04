@@ -6,7 +6,12 @@
  */
 
 export const SITE_URL = "https://ibrahemahmed.com";
-export const AUDIT_URL = "https://audit.ibrahemahmed.com";
+/**
+ * The Systems Teardown assessment, served by this same deployment. A path on the
+ * main domain works on every deployment, preview included, with no DNS record to
+ * keep alive; audit.ibrahemahmed.com only redirects here (see vercel.json).
+ */
+export const AUDIT_URL = "/audit/";
 export const CONTACT_EMAIL = "hello@ibrahemahmed.com";
 export const GITHUB_URL = "https://github.com/ibrahembuilds";
 export const LINKEDIN_URL = "https://www.linkedin.com/in/ibrahem-ahmed-hassan/";

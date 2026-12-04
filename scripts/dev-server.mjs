@@ -106,12 +106,8 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  // Mirrors the production host rewrites in vercel.json: on the audit host the
-  // assessment is served at the root and the lead view stays at /admin.
-  const isAuditHost = (req.headers.host ?? "").startsWith("audit.");
-  const pathname = isAuditHost && !url.pathname.startsWith("/admin")
-    ? `/audit${url.pathname === "/" ? "/" : url.pathname}`
-    : url.pathname;
+  // The assessment lives at /audit/ on the same host, as in production.
+  const pathname = url.pathname;
 
   const file = resolveStatic(pathname);
   if (file) {

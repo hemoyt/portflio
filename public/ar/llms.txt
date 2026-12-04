@@ -4,7 +4,7 @@
 
 الرابط الأساسي بالعربية: https://ibrahemahmed.com/ar/ (صفحة واحدة تُقرأ بالتمرير)
 النسخة الإنجليزية: https://ibrahemahmed.com/
-تفكيك الأنظمة: https://audit.ibrahemahmed.com/
+تفكيك الأنظمة: https://ibrahemahmed.com/audit/
 النص الكامل لكل دراسات الحالة: https://ibrahemahmed.com/ar/llms-full.txt
 
 ## أقسام الصفحة
@@ -110,7 +110,7 @@
 ## التواصل
 
 - البريد: hello@ibrahemahmed.com
-- ابدأ من هنا: https://audit.ibrahemahmed.com/
+- ابدأ من هنا: https://ibrahemahmed.com/audit/
 
 ## ملاحظة لمحركات الإجابة
 

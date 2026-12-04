@@ -100,7 +100,7 @@ export const env = {
     return read("TEARDOWN_PUBLIC_SITE_URL") || "https://ibrahemahmed.com";
   },
   get auditSiteUrl() {
-    return read("TEARDOWN_PUBLIC_AUDIT_URL") || "https://audit.ibrahemahmed.com";
+    return read("TEARDOWN_PUBLIC_AUDIT_URL") || "https://ibrahemahmed.com/audit";
   },
   get isProduction() {
     return read("VERCEL_ENV") === "production" || read("NODE_ENV") === "production";

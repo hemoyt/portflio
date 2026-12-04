@@ -19,7 +19,7 @@ test.describe("marketing site", () => {
     // Primary CTA points at the assessment, not at a contact form.
     const cta = page.getByRole("link", { name: "Start a Systems Teardown" }).first();
     await expect(cta).toBeVisible();
-    await expect(cta).toHaveAttribute("href", "https://audit.ibrahemahmed.com");
+    await expect(cta).toHaveAttribute("href", "/audit/");
 
     await expect(page.getByRole("link", { name: "See what I build" })).toHaveAttribute("href", "/#projects");
   });
@@ -465,7 +465,7 @@ test.describe("marketing site", () => {
     await expect(page.getByRole("heading", { level: 1 })).toContainText("الشريك التقني");
     await expect(page.getByRole("link", { name: /ابدأ تفكيك الأنظمة/ }).first()).toHaveAttribute(
       "href",
-      "https://audit.ibrahemahmed.com",
+      "/audit/",
     );
   });
 

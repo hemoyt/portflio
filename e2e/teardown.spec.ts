@@ -110,9 +110,9 @@ test.describe("Systems Teardown", () => {
   test("marketing site hands off to the assessment", async ({ page }) => {
     await page.goto("/");
     const href = await page.getByRole("link", { name: "Start a Systems Teardown" }).first().getAttribute("href");
-    expect(href).toBe("https://audit.ibrahemahmed.com");
+    expect(href).toBe("/audit/");
 
-    // Same app, reached by path in this environment.
+    // Served by the same deployment, on the main domain.
     await page.goto("/audit/");
     await expect(page.getByRole("button", { name: "Start the Teardown" })).toBeVisible();
   });
