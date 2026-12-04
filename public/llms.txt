@@ -21,7 +21,7 @@ Systems Teardown assessment: https://audit.ibrahemahmed.com/
 - Handle: ibrahembuilds (GitHub and elsewhere)
 - Works as: Founder, KanyouAI
 - Studying: Applied AI at Multimedia University, Malaysia
-- Public code: 22 repositories at https://github.com/ibrahembuilds, including unit, API, end-to-end and multi-language test suites
+- Public code: 25 repositories at https://github.com/ibrahembuilds, including unit, API, end-to-end and multi-language test suites
 - Works directly with the client. Not an agency. No team.
 - Photos, bio and key facts: https://ibrahemahmed.com/press (Arabic: https://ibrahemahmed.com/ar/press/)
 - Portrait of Ibrahem Ahmed Hassan Adam: https://ibrahemahmed.com/portrait.webp
@@ -68,8 +68,6 @@ Prices are not published. Every build is quoted as fixed scope, fixed price and 
 
 ## Selected work (for clients)
 
-- NCase Consulting (https://ncase.com.sa/) — bilingual consulting website with a private CRM behind it for leads, events, campaigns and follow-up
-- NCASE Intelligence (https://ncaseai.com/) — bilingual internal platform for competitor tracking, monitoring and reports
 - Al Mujtahid (https://almujtahidedu.com/) — Arabic-first platform taking a prospective student from browsing programmes to a structured admissions enquiry
 - Al-Ghufran (https://al-ghufran.com/) — Arabic-first education consultancy website
 - Abdul Hai Trading (https://abdulhaitrading.com/) — bilingual corporate and product website for an agricultural commodities business
@@ -79,7 +77,19 @@ Prices are not published. Every build is quoted as fixed scope, fixed price and 
 - FocusFlow (https://focusflowai.site/) — AI task planning and focus app: breaks a goal into subtasks, pairs it with a Pomodoro timer
 - AI Student (https://ai-student-omega.vercel.app/) — Arabic-first AI tutoring platform for Sudanese middle school students, grounded in their actual curriculum
 - Boltfy (https://boltfy-five.vercel.app/) — drag-and-drop form and newsletter builder with a real-time analytics dashboard
+- TruthCheck (https://truth-check-eta.vercel.app/) — evidence-first fact-checking: a claim, link, image or document in, a sourced verdict out
+- Carousel Studio (https://github.com/ibrahembuilds/carousel-studio) — open-source AI social carousel builder that exports to PNG, JPG, PDF or editable PowerPoint
 - AI Web Builder (https://github.com/ibrahembuilds/AI-web-builder-) — open-source AI website generator, no live demo
+- GrabBox (https://github.com/ibrahembuilds/GrabBox) — shared pages, an HTML studio and an encrypted key vault, with no account and no dependencies
+- AgencyOS (https://github.com/ibrahembuilds/agencyos-firebase) — agency operating system, working MVP: CRM, leads, lead forms and projects on Supabase
+
+## Systems and AI agents (his own, public source code, self-hosted)
+
+- Homing (https://github.com/ibrahembuilds/homing-mail) — self-hosted email server with AI outreach: leads, AI-written emails, follow-ups in the same thread, one inbox for replies, analytics
+- DM AI Chat (https://github.com/ibrahembuilds/DM-Chat-ai) — AI agents that answer, qualify and sell in DMs and website chat, with an automation canvas and a knowledge library
+- CrewBot (https://github.com/ibrahembuilds/CrewBot) — workspace where a Mentor proposes AI employees for a business and turns goals into tracked work
+- ScrapeX (https://github.com/ibrahembuilds/ScrapeX) — research agent over the live web and 10 social platforms that answers with clickable citations
+- ARDA (https://github.com/ibrahembuilds/arda-agent) — research and decision agent that gives a cited recommendation with calibrated confidence, or refuses when evidence is insufficient
 
 ## Contact
 

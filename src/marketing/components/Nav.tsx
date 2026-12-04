@@ -27,7 +27,7 @@ const Nav = () => {
             {OWNER.name}
           </a>
 
-          <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
+          <nav className="hidden items-center gap-6 lg:flex xl:gap-8" aria-label="Primary">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
@@ -48,7 +48,7 @@ const Nav = () => {
           <button
             ref={toggleRef}
             type="button"
-            className="-mr-2 rounded-md p-2 text-ink md:hidden"
+            className="-mr-2 rounded-md p-2 text-ink lg:hidden"
             onClick={() => setOpen((value) => !value)}
             aria-expanded={open}
             aria-controls="mobile-nav"
@@ -63,7 +63,7 @@ const Nav = () => {
         id="mobile-nav"
         ref={panelRef}
         hidden={!open}
-        className="border-t border-border bg-surface md:hidden"
+        className="border-t border-border bg-surface lg:hidden"
       >
         <nav className="shell flex flex-col py-2" aria-label="Mobile">
           {NAV_LINKS.map((link) => (

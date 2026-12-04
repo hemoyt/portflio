@@ -14,11 +14,14 @@ import {
   PRODUCTS,
   PRODUCTS_INTRO,
   SERVICES,
+  SYSTEMS,
+  SYSTEMS_INTRO,
   TEARDOWN_STEPS,
 } from "../../config/content";
 import { SectionHeader } from "../components/Section";
 import { TechMarquee } from "../components/TechMarquee";
 import { CountUp } from "../components/CountUp";
+import { SystemsGrid } from "../components/SystemsGrid";
 import portrait640 from "../../assets/portrait-640.webp";
 import portrait960 from "../../assets/portrait-960.webp";
 import portrait1280 from "../../assets/portrait-1280.webp";
@@ -200,25 +203,27 @@ const Projects = () => {
           ))}
         </div>
 
-        <div className="mt-10" data-reveal>
-          <h3 className="eyebrow">Also delivered</h3>
-          <ul className="mt-4 grid gap-px overflow-hidden rounded-xl border border-border bg-[var(--border)] sm:grid-cols-2">
-            {other.map((item) => (
-              <li key={item.name}>
-                <a
-                  href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex h-full flex-col bg-surface p-6 transition-colors hover:bg-[var(--primary-soft)]"
-                >
-                  <span className="font-mono text-[12px] text-muted">{item.domain}</span>
-                  <span className="h-card mt-2 group-hover:text-[var(--primary)]">{item.name}</span>
-                  <span className="mt-1 text-[13px] text-muted">{item.kind}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
+        {other.length > 0 && (
+          <div className="mt-10" data-reveal>
+            <h3 className="eyebrow">Also delivered</h3>
+            <ul className="mt-4 grid gap-px overflow-hidden rounded-xl border border-border bg-[var(--border)] sm:grid-cols-2">
+              {other.map((item) => (
+                <li key={item.name}>
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex h-full flex-col bg-surface p-6 transition-colors hover:bg-[var(--primary-soft)]"
+                  >
+                    <span className="font-mono text-[12px] text-muted">{item.domain}</span>
+                    <span className="h-card mt-2 group-hover:text-[var(--primary)]">{item.name}</span>
+                    <span className="mt-1 text-[13px] text-muted">{item.kind}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         <div className="card mt-5 flex flex-col gap-5 p-6 md:flex-row md:items-center md:justify-between md:p-7" data-reveal>
           <div>
@@ -235,6 +240,15 @@ const Projects = () => {
     </section>
   );
 };
+
+const Systems = () => (
+  <section className="section border-b border-border" id="systems">
+    <div className="shell">
+      <SectionHeader eyebrow="Systems & agents" title="Systems and AI agents I built end to end." body={SYSTEMS_INTRO} />
+      <SystemsGrid systems={SYSTEMS} sourceLabel="Read the source" />
+    </div>
+  </section>
+);
 
 const Products = () => {
   const featured = PRODUCTS.filter((item) => item.featured);
@@ -508,6 +522,7 @@ const Home = () => (
     <ProblemRecognition />
     <Experience />
     <Projects />
+    <Systems />
     <Products />
     <Offers />
     <HowIWork />

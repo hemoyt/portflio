@@ -162,22 +162,6 @@ export type ClientSystemAr = {
 
 export const CLIENT_SYSTEMS_AR: ClientSystemAr[] = [
   {
-    name: "NCase Consulting",
-    href: "https://ncase.com.sa/",
-    domain: "ncase.com.sa",
-    kind: "موقع مع نظام CRM خاص خلفه",
-    body: "موقع استشارات ثنائي اللغة، خلفه نظام CRM داخلي للعملاء المحتملين والفعاليات والحملات والمتابعة، حتى تصل الطلبات إلى مكان واحد بدل صندوق بريد.",
-    featured: true,
-  },
-  {
-    name: "NCASE Intelligence",
-    href: "https://ncaseai.com/",
-    domain: "ncaseai.com",
-    kind: "منصة استخبارات سوق داخلية",
-    body: "منصة ثنائية اللغة لتتبع المنافسين والمراقبة والتقارير، تحل محل بحث كان يُجمَّع يدوياً مع كل طلب.",
-    featured: true,
-  },
-  {
     name: "Al Mujtahid",
     href: "https://almujtahidedu.com/",
     domain: "almujtahidedu.com",
@@ -191,7 +175,7 @@ export const CLIENT_SYSTEMS_AR: ClientSystemAr[] = [
     domain: "al-ghufran.com",
     kind: "موقع استشارات تعليمية",
     body: "موقع يبدأ بالعربية يعرض خدمات الدراسة ومساراً واضحاً للاستشارة.",
-    featured: false,
+    featured: true,
   },
   {
     name: "Abdul Hai Trading",
@@ -199,7 +183,7 @@ export const CLIENT_SYSTEMS_AR: ClientSystemAr[] = [
     domain: "abdulhaitrading.com",
     kind: "موقع للتجارة الدولية",
     body: "موقع مؤسسي وتجاري ثنائي اللغة لشركة سلع زراعية.",
-    featured: false,
+    featured: true,
   },
 ];
 
@@ -237,12 +221,125 @@ export const PRODUCTS_AR: ProductAr[] = [
     featured: true,
   },
   {
+    name: "TruthCheck",
+    href: "https://truth-check-eta.vercel.app/",
+    domain: "truth-check-eta.vercel.app",
+    kind: "تحقّق من الأخبار يبدأ بالأدلة",
+    body: "الصق ادعاءً أو رابطاً أو صورة أو مستنداً، واحصل على حكم موثّق بالمصادر — صحيح، أو خاطئ، أو مضلّل، أو صحيح جزئياً، أو غير مؤكَّد — مع الأدلة المؤيدة والمعارضة.",
+    featured: true,
+  },
+  {
+    name: "Carousel Studio",
+    href: "https://github.com/ibrahembuilds/carousel-studio",
+    domain: "github.com/ibrahembuilds",
+    kind: "أداة بناء منشورات Carousel بالذكاء الاصطناعي، مفتوحة المصدر",
+    body: "يحوّل وصفاً أو قالباً أو محادثة مع مساعدك الذكي إلى منشورات قابلة للتعديل لإنستغرام ولينكدإن وX وتيك توك وبنترست، ثم يصدّرها PNG أو JPG أو PDF أو PowerPoint قابلاً للتعديل.",
+    featured: true,
+  },
+  {
     name: "AI Web Builder",
     href: "https://github.com/ibrahembuilds/AI-web-builder-",
     domain: "github.com/ibrahembuilds",
     kind: "مولّد مواقع بالذكاء الاصطناعي، مفتوح المصدر",
     body: "يولّد موقعاً كاملاً من وصف مكتوب، ثم يعدّل كوده الخاص (HTML وCSS وJavaScript) بناءً على طلبات إضافية.",
+    featured: true,
+  },
+  {
+    name: "GrabBox",
+    href: "https://github.com/ibrahembuilds/GrabBox",
+    domain: "github.com/ibrahembuilds",
+    kind: "صفحات مشتركة واستوديو HTML وخزنة مفاتيح مشفّرة",
+    body: "بلا حساب، وبلا تتبّع، وبلا اعتماديات. تُشفَّر المفاتيح داخل المتصفح بخوارزمية AES-256-GCM.",
     featured: false,
+  },
+  {
+    name: "AgencyOS",
+    href: "https://github.com/ibrahembuilds/agencyos-firebase",
+    domain: "github.com/ibrahembuilds",
+    kind: "نظام تشغيل للوكالات، نسخة أولى عاملة",
+    body: "إدارة العملاء والعملاء المحتملين ونماذج استقبال الطلبات والمشاريع لوكالة، مبني على Supabase مع حماية البيانات على مستوى الصفوف.",
+    featured: false,
+  },
+];
+
+export type BuiltSystemAr = {
+  name: string;
+  href: string;
+  repo: string;
+  kind: string;
+  body: string;
+  highlights: string[];
+  stack: string[];
+};
+
+export const SYSTEMS_INTRO_AR =
+  "أعمال أكبر: أنظمة كاملة ووكلاء ذكاء اصطناعي، بنيتها من البداية إلى النهاية ونشرت كودها المصدري. تعمل على خادمك أو جهازك، فتبقى البيانات عندك، ولكل منها اختباراته الآلية الخاصة.";
+
+export const SYSTEMS_AR: BuiltSystemAr[] = [
+  {
+    name: "Homing",
+    href: "https://github.com/ibrahembuilds/homing-mail",
+    repo: "ibrahembuilds/homing-mail",
+    kind: "نظام بريد تسويقي تستضيفه بنفسك",
+    body: "خادم بريد خاص بك مع حملات التواصل مدمجة فيه. ارفع قائمة العملاء المحتملين، ودع الذكاء الاصطناعي يكتب كل رسالة، وتابع تلقائياً، وأجب عن كل رد من صندوق وارد واحد. جهات الاتصال والبريد ومفاتيح API لا تغادر خادمك.",
+    highlights: [
+      "يكتب الذكاء الاصطناعي رسالة شخصية لكل عميل، مستخدماً الحقائق المعطاة له فقط",
+      "متابعات في السلسلة نفسها، واختبار عناوين الرسائل، وتسخين تدريجي وحدود للإرسال",
+      "الردود يفرزها الذكاء الاصطناعي في صندوق واحد؛ ووكيل يكتب ويجدول، وأنت توافق قبل الإرسال",
+    ],
+    stack: ["Python", "Docker", "MIT"],
+  },
+  {
+    name: "DM AI Chat",
+    href: "https://github.com/ibrahembuilds/DM-Chat-ai",
+    repo: "ibrahembuilds/DM-Chat-ai",
+    kind: "وكلاء ذكاء اصطناعي يردّون ويؤهّلون ويبيعون في الرسائل",
+    body: "وكيل يطرح أسئلة التأهيل ويحجز المكالمة، ووكيل دعم يجيب من معلومات نشاطك، ووكيل مبيعات يرسل رابط الدفع. استخدم مفتاح الذكاء الاصطناعي الخاص بك.",
+    highlights: [
+      "دردشة للموقع بسطر واحد، وإنستغرام وماسنجر وواتساب على المحرك نفسه",
+      "لوحة أتمتة بالسحب والإفلات مع تفرّعات ومتابعات وتحويل المحادثة إلى شخص",
+      "مكتبة معرفة من موقعك وملفات PDF والنصوص، مع ظهور المصادر في كل إجابة",
+    ],
+    stack: ["Next.js", "TypeScript", "Docker", "MIT"],
+  },
+  {
+    name: "CrewBot",
+    href: "https://github.com/ibrahembuilds/CrewBot",
+    repo: "ibrahembuilds/CrewBot",
+    kind: "مساحة عمل لموظفين بالذكاء الاصطناعي",
+    body: "مرشد يتعرّف على نشاطك، ويقترح فريقاً من الموظفين بالذكاء الاصطناعي، ويحوّل الأهداف إلى عمل متابَع — لكل مهمة مسؤول ووصف وحالة ونتيجة.",
+    highlights: [
+      "استوديو ينتج الشعارات والملصقات وتصاميم التواصل الاجتماعي والفيديوهات القصيرة وصفحات الهبوط",
+      "الرسائل إلى Slack وGitHub تحتاج مراجعتك قبل إرسال أي شيء",
+      "موظفون ومفاتيح ومعرفة ومهام منفصلة لكل شركة",
+    ],
+    stack: ["Python", "بلا اعتماديات"],
+  },
+  {
+    name: "ScrapeX",
+    href: "https://github.com/ibrahembuilds/ScrapeX",
+    repo: "ibrahembuilds/ScrapeX",
+    kind: "وكيل بحث في الويب ومنصات التواصل",
+    body: "اطرح سؤالاً وشاهده يبحث في الويب المباشر و10 منصات تواصل، ثم يجيب بمصادر يمكنك فتحها. وحين تحجب منصة الوصول، يقول ذلك بدل أن يختلق نتيجة.",
+    highlights: [
+      "يعرض كل بحث وكل صفحة يقرؤها أثناء عمله",
+      "اكتشاف المنافسين وتتبّع الإشارات عبر المنصات",
+      "واجهة برمجية واحدة تغطي Reddit وHacker News وBluesky وYouTube وX وغيرها",
+    ],
+    stack: ["Python", "MIT"],
+  },
+  {
+    name: "ARDA",
+    href: "https://github.com/ibrahembuilds/arda-agent",
+    repo: "ibrahembuilds/arda-agent",
+    kind: "وكيل بحث واتخاذ قرار",
+    body: "يجمع الأدلة، ويوازن المصادر ببعضها ويحسم التعارض بينها، ثم يقدّم توصية موثّقة بالمصادر مع درجة ثقة معايَرة — أو يمتنع عن التوصية حين لا تدعمها الأدلة.",
+    highlights: [
+      "ملف Python واحد، بالمكتبة القياسية فقط، دون مفاتيح API",
+      "78 اختباراً آلياً ومجموعة تقييم كاملة",
+      "نموذج اللغة الاختياري يعيد صياغة النتائج فقط، ولا يستطيع تغيير القرار",
+    ],
+    stack: ["Python", "بلا اعتماديات"],
   },
 ];
 
@@ -293,6 +390,7 @@ export const FAQS_AR: FaqAr[] = [
 export const NAV_LINKS_AR = [
   { href: "/ar/#experience", label: "الخبرة" },
   { href: "/ar/#projects", label: "المشاريع" },
+  { href: "/ar/#systems", label: "الأنظمة" },
   { href: "/ar/#products", label: "المنتجات" },
   { href: "/ar/#services", label: "الخدمات" },
   { href: "/ar/#faq", label: "الأسئلة" },

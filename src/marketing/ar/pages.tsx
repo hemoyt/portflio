@@ -14,11 +14,14 @@ import {
   PRODUCTS_AR,
   PRODUCTS_INTRO_AR,
   SERVICES_AR,
+  SYSTEMS_AR,
+  SYSTEMS_INTRO_AR,
   TEARDOWN_STEPS_AR,
 } from "../../config/content.ar";
 import { ArabicCta, ArabicSectionHeader } from "./Layout";
 import { TechMarquee } from "../components/TechMarquee";
 import { CountUp } from "../components/CountUp";
+import { SystemsGrid } from "../components/SystemsGrid";
 import portrait640 from "../../assets/portrait-640.webp";
 import portrait960 from "../../assets/portrait-960.webp";
 import portrait1280 from "../../assets/portrait-1280.webp";
@@ -100,6 +103,7 @@ export const ArabicHome = () => (
 
     <ArabicExperience />
     <ArabicProjects />
+    <ArabicSystems />
     <ArabicProducts />
 
     <section className="section border-b border-border" id="services">
@@ -397,29 +401,31 @@ const ArabicProjects = () => {
           ))}
         </div>
 
-        <div className="mt-10" data-reveal>
-          <h3 className="eyebrow">أعمال أخرى مُسلَّمة</h3>
-          <ul className="mt-4 grid gap-px overflow-hidden rounded-xl border border-border bg-[var(--border)] sm:grid-cols-2">
-            {other.map((item) => (
-              <li key={item.name}>
-                <a
-                  href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex h-full flex-col bg-surface p-6 transition-colors hover:bg-[var(--primary-soft)]"
-                >
-                  <span className="font-mono text-[12px] text-muted" dir="ltr">
-                    {item.domain}
-                  </span>
-                  <span className="h-card mt-2 group-hover:text-[var(--primary)]" dir="ltr">
-                    {item.name}
-                  </span>
-                  <span className="mt-1 text-[13px] text-muted">{item.kind}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
+        {other.length > 0 && (
+          <div className="mt-10" data-reveal>
+            <h3 className="eyebrow">أعمال أخرى مُسلَّمة</h3>
+            <ul className="mt-4 grid gap-px overflow-hidden rounded-xl border border-border bg-[var(--border)] sm:grid-cols-2">
+              {other.map((item) => (
+                <li key={item.name}>
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex h-full flex-col bg-surface p-6 transition-colors hover:bg-[var(--primary-soft)]"
+                  >
+                    <span className="font-mono text-[12px] text-muted" dir="ltr">
+                      {item.domain}
+                    </span>
+                    <span className="h-card mt-2 group-hover:text-[var(--primary)]" dir="ltr">
+                      {item.name}
+                    </span>
+                    <span className="mt-1 text-[13px] text-muted">{item.kind}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         <div
           className="card mt-5 flex flex-col gap-5 p-6 md:flex-row md:items-center md:justify-between md:p-7"
@@ -440,6 +446,19 @@ const ArabicProjects = () => {
     </section>
   );
 };
+
+const ArabicSystems = () => (
+  <section className="section border-b border-border" id="systems">
+    <div className="shell">
+      <ArabicSectionHeader
+        eyebrow="الأنظمة والوكلاء"
+        title="أنظمة ووكلاء ذكاء اصطناعي بنيتها من البداية إلى النهاية."
+        body={SYSTEMS_INTRO_AR}
+      />
+      <SystemsGrid systems={SYSTEMS_AR} rtl sourceLabel="اقرأ الكود" />
+    </div>
+  </section>
+);
 
 const ArabicProducts = () => {
   const featured = PRODUCTS_AR.filter((item) => item.featured);
