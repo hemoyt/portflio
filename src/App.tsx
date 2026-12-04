@@ -7,20 +7,27 @@ import { Privacy, Terms } from "./marketing/pages/Legal";
 import { Press } from "./marketing/pages/Press";
 import { ArabicFooter, ArabicNav } from "./marketing/ar/Layout";
 import { ArabicHome, ArabicPress } from "./marketing/ar/pages";
+import { CaseStudy } from "./marketing/pages/Work";
+import { WORK, workPath } from "./config/work";
 
-export type Route = "/" | "/privacy" | "/terms" | "/press" | "/ar/" | "/ar/press/";
-
-const PAGES: Record<string, () => JSX.Element> = {
+const PAGES: Record<string, () => JSX.Element | null> = {
   "/": Home,
   "/privacy": Privacy,
   "/terms": Terms,
   "/press": Press,
+  // One case study per system or agent, generated from src/config/work.json.
+  ...Object.fromEntries(
+    WORK.map((work) => [workPath(work.slug, "en"), () => <CaseStudy slug={work.slug} locale="en" />]),
+  ),
 };
 
 /** Arabic routes keep a trailing slash, which is how they are already indexed. */
-const ARABIC_PAGES: Record<string, () => JSX.Element> = {
+const ARABIC_PAGES: Record<string, () => JSX.Element | null> = {
   "/ar/": ArabicHome,
   "/ar/press/": ArabicPress,
+  ...Object.fromEntries(
+    WORK.map((work) => [workPath(work.slug, "ar"), () => <CaseStudy slug={work.slug} locale="ar" />]),
+  ),
 };
 
 /** One short reveal on scroll, skipped entirely under reduced motion. */

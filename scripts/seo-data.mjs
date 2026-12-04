@@ -24,6 +24,12 @@ const PHOTOS = JSON.parse(readFileSync(new URL("../src/config/photos.json", impo
   ...photo,
   url: `${SITE}${photo.src}`,
 }));
+/**
+ * Case studies, from the same file the /work pages render, so every case study
+ * page has a route, a title, structured data and sitemap images, or none.
+ */
+const WORK = JSON.parse(readFileSync(new URL("../src/config/work.json", import.meta.url), "utf8"));
+
 const PERSON_ID = `${SITE}/#person`;
 const SITE_ID = `${SITE}/#website`;
 
@@ -99,6 +105,37 @@ export const PAGES = {
     images: "all",
   },
 };
+
+const workImages = (work, locale) => work.images.map((image) => ({ loc: `${SITE}${image.file}`, caption: image[locale] }));
+
+for (const work of WORK) {
+  const en = `/work/${work.slug}`;
+  const ar = `/ar/work/${work.slug}/`;
+  PAGES[en] = {
+    path: en,
+    title: `${work.name}: ${work.en.kind} | Ibrahem Ahmed`,
+    description: work.en.summary,
+    ogTitle: `${work.name}: ${work.en.kind}`,
+    ogType: "website",
+    changefreq: "monthly",
+    priority: "0.7",
+    images: workImages(work, "en"),
+    work,
+  };
+  PAGES[ar] = {
+    path: ar,
+    locale: "ar",
+    pairedWith: en,
+    title: `${work.name}: ${work.ar.kind} | إبراهيم أحمد`,
+    description: work.ar.summary,
+    ogTitle: `${work.name}: ${work.ar.kind}`,
+    ogType: "website",
+    changefreq: "monthly",
+    priority: "0.7",
+    images: workImages(work, "ar"),
+    work,
+  };
+}
 
 /** English route -> its Arabic translation. Derived so the two cannot drift. */
 const TRANSLATION_PAIRS = Object.values(PAGES)
@@ -185,6 +222,20 @@ const SERVICES_AR_LD = [
     name: "خطة الرعاية",
     description: "مراقبة وإصلاحات وتعديلات صغيرة لنظام قائم، مع تحسين واحد كل شهر.",
   },
+  {
+    id: "homing-setup",
+    slug: "homing",
+    name: "نظام التواصل البريدي (Homing)",
+    description:
+      "تثبيت Homing، خادم بريد مفتوح المصدر مع حملات التواصل مدمجة، على خادم ونطاق باسمك، مع إعداد SPF وDKIM وDMARC، وكتابة العرض وأول تسلسل رسائل، ودليل تشغيل.",
+  },
+  {
+    id: "dm-agent-setup",
+    slug: "dm-ai-chat",
+    name: "نظام وكلاء الرسائل (DM AI Chat)",
+    description:
+      "تثبيت DM AI Chat على خادم باسمك: دردشة للموقع يرد فيها وكلاء ذكاء اصطناعي من معلوماتك، ويطرحون أسئلة التأهيل ويحجزون المكالمات. قنوات Meta تحتاج موصّلاً يُحدَّد نطاقه بشكل منفصل.",
+  },
 ];
 
 const AR_PERSON = {
@@ -259,6 +310,7 @@ const serviceNodes = (locale) =>
         name: service.name,
         description: service.description,
         provider: { "@id": PERSON_ID },
+        ...(service.slug ? { url: `${SITE}/ar/work/${service.slug}/` } : {}),
         areaServed: ["SA", "AE", "QA", "KW", "BH", "OM", "EG", "JO"],
         inLanguage: "ar",
         audience: {
@@ -292,12 +344,27 @@ const serviceNodes = (locale) =>
       description:
         "Ongoing monitoring, fixes and small changes for a system already built, including one improvement per month.",
     },
+    {
+      id: "homing-setup",
+      slug: "homing",
+      name: "Outreach System (Homing)",
+      description:
+        "Homing, an open-source mail server with outreach built in, installed on a server and domain in your name, with SPF, DKIM and DMARC set up, your offer and first sequence written, and a runbook.",
+    },
+    {
+      id: "dm-agent-setup",
+      slug: "dm-ai-chat",
+      name: "DM Agent System (DM AI Chat)",
+      description:
+        "DM AI Chat installed on a server in your name: website chat where AI agents answer from your own information, ask qualifying questions and book calls. Meta channels need a connector, scoped separately.",
+    },
   ].map((service) => ({
     "@type": "Service",
     "@id": `${SITE}/#${service.id}`,
     name: service.name,
     description: service.description,
     provider: { "@id": PERSON_ID },
+    ...(service.slug ? { url: `${SITE}/work/${service.slug}` } : {}),
     areaServed: ["US", "GB", "AU", "CA", "EU", "AE", "SA"],
     audience: { "@type": "BusinessAudience", name: "Businesses of 5 to 50 employees without an internal technical team" },
   }));
@@ -331,6 +398,33 @@ const graphFor = (page) => {
         : {}),
     },
   ];
+
+  // A case study is about one piece of software, published with its source.
+  if (page.work) {
+    const work = page.work;
+    const softwareId = `${url}#software`;
+    graph[2].mainEntity = { "@id": softwareId };
+    graph[2].about = { "@id": softwareId };
+    graph[2].primaryImageOfPage = { "@id": `${SITE}${work.images[0].file}` };
+    graph.push({
+      "@type": "SoftwareSourceCode",
+      "@id": softwareId,
+      name: work.name,
+      description: work[locale].summary,
+      codeRepository: work.href,
+      programmingLanguage: work.stack.filter((tag) => ["Python", "TypeScript"].includes(tag)),
+      author: { "@id": PERSON_ID },
+      image: work.images.map((image) => ({
+        "@type": "ImageObject",
+        "@id": `${SITE}${image.file}`,
+        contentUrl: `${SITE}${image.file}`,
+        width: image.width,
+        height: image.height,
+        caption: image[locale],
+      })),
+      inLanguage: locale,
+    });
+  }
 
   // The homepage of each language carries the service catalogue and the FAQ,
   // which is what answer engines quote from.
@@ -454,9 +548,11 @@ export const buildSitemap = () => {
       const images =
         page.images === "all"
           ? PHOTOS.map((photo) => ({ loc: photo.url, caption: photo[locale].caption }))
-          : page.image
-            ? [page.image]
-            : [];
+          : Array.isArray(page.images)
+            ? page.images
+            : page.image
+              ? [page.image]
+              : [];
       const image = images
         .map(
           (entry) => `    <image:image>

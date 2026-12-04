@@ -1,0 +1,1409 @@
+[
+  {
+    "slug": "homing",
+    "name": "Homing",
+    "repo": "ibrahembuilds/homing-mail",
+    "href": "https://github.com/ibrahembuilds/homing-mail",
+    "stack": [
+      "Python",
+      "Flask",
+      "SQLite",
+      "Docker",
+      "MIT"
+    ],
+    "service": "homing-setup",
+    "images": [
+      {
+        "file": "/work/homing/dashboard.webp",
+        "width": 1440,
+        "height": 900,
+        "en": "Home screen on a fresh install: the setup checklist, from sender address to DNS records and the AI key.",
+        "ar": "الشاشة الرئيسية بعد التثبيت مباشرة: قائمة الإعداد من عنوان المرسل إلى سجلات DNS ومفتاح الذكاء الاصطناعي."
+      },
+      {
+        "file": "/work/homing/agent.webp",
+        "width": 1440,
+        "height": 900,
+        "en": "The AI agent: ask in plain words; it researches leads, drafts and schedules, and you approve before anything is sent.",
+        "ar": "الوكيل الذكي: تطلب منه بكلمات عادية، فيبحث عن العملاء ويكتب ويجدول، وأنت توافق قبل إرسال أي شيء."
+      },
+      {
+        "file": "/work/homing/sending-health.webp",
+        "width": 1440,
+        "height": 900,
+        "en": "Sending health: how much can still go out today, the hourly speed limit, and bounce, spam and unsubscribe rates.",
+        "ar": "صحة الإرسال: كم يمكن إرساله اليوم، وحد السرعة بالساعة، ونسب الارتداد والبريد المزعج وإلغاء الاشتراك."
+      },
+      {
+        "file": "/work/homing/offers.webp",
+        "width": 1440,
+        "height": 900,
+        "en": "Offers: what you give, who it is for, the problem and the result. The AI may only use what is written here.",
+        "ar": "العروض: ما تقدّمه، ولمن، والمشكلة، والنتيجة. لا يستخدم الذكاء الاصطناعي إلا ما كُتب هنا."
+      }
+    ],
+    "imageSource": {
+      "en": "Screenshots: Homing running locally on a fresh install, with no data.",
+      "ar": "الصور: Homing يعمل محلياً بعد تثبيت جديد، دون بيانات."
+    },
+    "en": {
+      "kind": "Self-hosted email outreach system",
+      "summary": "Your own email server with outreach built in. Upload leads, let AI write each email, follow up automatically, and answer every reply from one inbox, on a server you own.",
+      "problem": [
+        "A small team that sells by email usually runs it on four separate things: a spreadsheet of leads, a sending tool, an inbox, and someone's memory for the follow-ups. Each tool charges per seat or per contact, and the leads, the mail and the replies end up in different companies' databases.",
+        "The follow-up is where it breaks. It depends on someone remembering, and the replies land in a mailbox that is not connected to the list they came from."
+      ],
+      "useCase": {
+        "who": "A consultancy, agency or B2B service business with a list of prospects and a clear offer, that wants outreach on its own domain without paying per contact.",
+        "steps": [
+          "Upload a spreadsheet of dentists in one city.",
+          "Write the offer once: what you give, who it is for, the result, your case studies.",
+          "AI writes a personal first line for each dentist, only from the columns in the file.",
+          "Homing sends within the daily limit, then follows up in the same thread three days later if nobody answered.",
+          "A dentist replies. The reply is matched to the lead, sorted as interested, and a draft answer is waiting in the inbox."
+        ]
+      },
+      "how": [
+        {
+          "title": "Upload leads",
+          "body": "CSV or Excel. Every column can be used in the email. Addresses are checked for typos, dead mailboxes and throwaway domains, and a missing address is looked up on the company's own website."
+        },
+        {
+          "title": "Write the offer",
+          "body": "What you give, to whom, the problem it fixes, the result and your case studies. Every email draws from it, by hand or with the offer assistant."
+        },
+        {
+          "title": "AI writes each email",
+          "body": "A personal opening line or a whole email per lead, using only the facts it was given. It never adds links, and a leftover [placeholder] blocks the send."
+        },
+        {
+          "title": "Send safely",
+          "body": "Hourly and daily limits, sending windows and a warm-up plan. Two subject lines can be tested. Sending pauses itself if bounce or spam rates climb."
+        },
+        {
+          "title": "Follow up in the same thread",
+          "body": "Sequences such as \"wait 3 days, then reply in the same thread if they have not answered\". A reply stops the sequence."
+        },
+        {
+          "title": "Answer from one inbox",
+          "body": "Replies are matched to the lead, sorted by AI (interested, meeting, not interested) and answered in the same thread. Analytics follow every lead to a booked meeting."
+        }
+      ],
+      "architecture": {
+        "layers": [
+          {
+            "label": "Entry",
+            "nodes": [
+              {
+                "name": "front",
+                "detail": "Web proxy and TLS certificates"
+              }
+            ]
+          },
+          {
+            "label": "Applications",
+            "nodes": [
+              {
+                "name": "campaigns",
+                "detail": "The Homing web app (Flask)"
+              },
+              {
+                "name": "admin",
+                "detail": "Domains and mailboxes"
+              },
+              {
+                "name": "webmail",
+                "detail": "Read any mailbox in the browser"
+              }
+            ]
+          },
+          {
+            "label": "Mail",
+            "nodes": [
+              {
+                "name": "smtp",
+                "detail": "Sends and receives mail"
+              },
+              {
+                "name": "imap",
+                "detail": "Mailboxes"
+              },
+              {
+                "name": "antispam",
+                "detail": "Spam filter and DKIM signing"
+              }
+            ]
+          },
+          {
+            "label": "Background",
+            "nodes": [
+              {
+                "name": "campaigns-worker",
+                "detail": "Sends, follows up and reads replies"
+              },
+              {
+                "name": "AI provider",
+                "detail": "OpenRouter or Anthropic, optional"
+              }
+            ]
+          },
+          {
+            "label": "Data",
+            "nodes": [
+              {
+                "name": "SQLite",
+                "detail": "Leads, campaigns and replies"
+              },
+              {
+                "name": "Redis",
+                "detail": "Mail admin state"
+              }
+            ]
+          }
+        ],
+        "notes": [
+          "Every service runs from one Docker Compose file on one server. Contacts, mail and API keys stay on it.",
+          "Only the worker talks to an AI provider, and only after you add a key.",
+          "113 automated tests, from account setup to packaging."
+        ]
+      },
+      "limits": "You need a server and a domain you control. Homing sets up the DNS records, warm-up and sending limits, but whether mail reaches the inbox still depends on your domain's reputation. No tool can promise that."
+    },
+    "ar": {
+      "kind": "نظام بريد تسويقي تستضيفه بنفسك",
+      "summary": "خادم بريد خاص بك مع حملات التواصل مدمجة فيه. ارفع قائمة العملاء المحتملين، ودع الذكاء الاصطناعي يكتب كل رسالة، وتابع تلقائياً، وأجب عن كل رد من صندوق وارد واحد، على خادم تملكه.",
+      "problem": [
+        "الفريق الصغير الذي يبيع عبر البريد يدير ذلك عادةً بأربعة أشياء منفصلة: جدول بيانات للعملاء، وأداة إرسال، وصندوق بريد، وذاكرة شخص ما للمتابعات. كل أداة تُحاسب بالمقعد أو بجهة الاتصال، وتنتهي البيانات والرسائل والردود في قواعد بيانات شركات مختلفة.",
+        "والمتابعة هي نقطة الانكسار: تعتمد على أن يتذكّر أحدهم، والردود تصل إلى صندوق غير مرتبط بالقائمة التي جاءت منها."
+      ],
+      "useCase": {
+        "who": "مكتب استشارات أو وكالة أو شركة خدمات للشركات لديها قائمة عملاء محتملين وعرض واضح، وتريد التواصل من نطاقها الخاص دون أن تدفع عن كل جهة اتصال.",
+        "steps": [
+          "ارفع جدول بيانات بعيادات الأسنان في مدينة واحدة.",
+          "اكتب العرض مرة واحدة: ما تقدّمه، ولمن، والنتيجة، وأمثلة أعمالك.",
+          "يكتب الذكاء الاصطناعي سطراً افتتاحياً شخصياً لكل عيادة، من أعمدة الملف فقط.",
+          "يرسل Homing ضمن الحد اليومي، ثم يتابع في السلسلة نفسها بعد ثلاثة أيام إن لم يرد أحد.",
+          "تردّ عيادة. يُربط الرد بالعميل، ويُصنَّف كمهتم، وتجد مسودة الرد جاهزة في الصندوق."
+        ]
+      },
+      "how": [
+        {
+          "title": "ارفع العملاء",
+          "body": "ملف CSV أو Excel. كل عمود يمكن استخدامه في الرسالة. تُفحص العناوين بحثاً عن الأخطاء والصناديق المعطلة والنطاقات المؤقتة، ويُبحث عن العنوان الناقص في موقع الشركة نفسها."
+        },
+        {
+          "title": "اكتب العرض",
+          "body": "ما تقدّمه، ولمن، والمشكلة التي يحلّها، والنتيجة، وأمثلة أعمالك. كل رسالة تستند إليه، يدوياً أو بمساعدة مساعد العروض."
+        },
+        {
+          "title": "الذكاء الاصطناعي يكتب كل رسالة",
+          "body": "سطر افتتاحي شخصي أو رسالة كاملة لكل عميل، من الحقائق المعطاة له فقط. لا يضيف روابط أبداً، وأي [عنصر نائب] متبقٍّ يمنع الإرسال."
+        },
+        {
+          "title": "إرسال آمن",
+          "body": "حدود بالساعة وباليوم، ونوافذ إرسال، وخطة تسخين تدريجي. يمكن اختبار عنوانين للرسالة. ويتوقف الإرسال تلقائياً إن ارتفعت نسب الارتداد أو البريد المزعج."
+        },
+        {
+          "title": "متابعة في السلسلة نفسها",
+          "body": "تسلسلات مثل: «انتظر 3 أيام، ثم رد في السلسلة نفسها إن لم يجيبوا». أي رد يوقف التسلسل."
+        },
+        {
+          "title": "أجب من صندوق واحد",
+          "body": "تُربط الردود بالعميل، ويصنّفها الذكاء الاصطناعي (مهتم، اجتماع، غير مهتم)، ويُرد عليها في السلسلة نفسها. وتتبع التحليلات كل عميل حتى حجز الاجتماع."
+        }
+      ],
+      "architecture": {
+        "layers": [
+          {
+            "label": "المدخل",
+            "nodes": [
+              {
+                "name": "front",
+                "detail": "وكيل الويب وشهادات TLS"
+              }
+            ]
+          },
+          {
+            "label": "التطبيقات",
+            "nodes": [
+              {
+                "name": "campaigns",
+                "detail": "تطبيق Homing (Flask)"
+              },
+              {
+                "name": "admin",
+                "detail": "النطاقات والصناديق البريدية"
+              },
+              {
+                "name": "webmail",
+                "detail": "قراءة أي صندوق من المتصفح"
+              }
+            ]
+          },
+          {
+            "label": "البريد",
+            "nodes": [
+              {
+                "name": "smtp",
+                "detail": "يرسل البريد ويستقبله"
+              },
+              {
+                "name": "imap",
+                "detail": "الصناديق البريدية"
+              },
+              {
+                "name": "antispam",
+                "detail": "فلتر البريد المزعج وتوقيع DKIM"
+              }
+            ]
+          },
+          {
+            "label": "الخلفية",
+            "nodes": [
+              {
+                "name": "campaigns-worker",
+                "detail": "يرسل ويتابع ويقرأ الردود"
+              },
+              {
+                "name": "AI provider",
+                "detail": "OpenRouter أو Anthropic، اختياري"
+              }
+            ]
+          },
+          {
+            "label": "البيانات",
+            "nodes": [
+              {
+                "name": "SQLite",
+                "detail": "العملاء والحملات والردود"
+              },
+              {
+                "name": "Redis",
+                "detail": "حالة إدارة البريد"
+              }
+            ]
+          }
+        ],
+        "notes": [
+          "كل الخدمات تعمل من ملف Docker Compose واحد على خادم واحد. جهات الاتصال والبريد ومفاتيح API تبقى عليه.",
+          "العامل الخلفي وحده يتصل بمزوّد الذكاء الاصطناعي، وفقط بعد أن تضيف مفتاحاً.",
+          "113 اختباراً آلياً، من إعداد الحسابات إلى التحزيم."
+        ]
+      },
+      "limits": "تحتاج خادماً ونطاقاً تتحكم فيهما. يُعدّ Homing سجلات DNS والتسخين وحدود الإرسال، لكن وصول البريد إلى صندوق الوارد يبقى معتمداً على سمعة نطاقك. لا توجد أداة تستطيع أن تعد بذلك."
+    }
+  },
+  {
+    "slug": "dm-ai-chat",
+    "name": "DM AI Chat",
+    "repo": "ibrahembuilds/DM-Chat-ai",
+    "href": "https://github.com/ibrahembuilds/DM-Chat-ai",
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "Docker",
+      "MIT"
+    ],
+    "service": "dm-agent-setup",
+    "images": [
+      {
+        "file": "/work/dm-ai-chat/inbox.webp",
+        "width": 1440,
+        "height": 900,
+        "en": "Inbox: every conversation with the agent that answered, the lead's stage and the notes the agent keeps.",
+        "ar": "صندوق الوارد: كل محادثة مع الوكيل الذي أجاب، ومرحلة العميل، والملاحظات التي يحتفظ بها الوكيل."
+      },
+      {
+        "file": "/work/dm-ai-chat/automation-canvas.webp",
+        "width": 1440,
+        "height": 900,
+        "en": "Automation canvas: a comment trigger, a message, and a choice with one path per button.",
+        "ar": "لوحة الأتمتة: محفّز من تعليق، ثم رسالة، ثم اختيار بمسار لكل زر."
+      },
+      {
+        "file": "/work/dm-ai-chat/agents.webp",
+        "width": 1440,
+        "height": 900,
+        "en": "Agent setup: name, role, goal, numbered instructions and the booking link it shares at the right moment.",
+        "ar": "إعداد الوكيل: الاسم والدور والهدف والتعليمات المرقّمة ورابط الحجز الذي يرسله في اللحظة المناسبة."
+      },
+      {
+        "file": "/work/dm-ai-chat/knowledge.webp",
+        "width": 1360,
+        "height": 900,
+        "en": "Knowledge library: agents answer from your FAQ, price list and website, in English or Arabic, and show the matching passage.",
+        "ar": "مكتبة المعرفة: يجيب الوكلاء من أسئلتك الشائعة وقائمة أسعارك وموقعك، بالعربية أو الإنجليزية، ويعرضون المقطع المطابق."
+      },
+      {
+        "file": "/work/dm-ai-chat/overview.webp",
+        "width": 1440,
+        "height": 900,
+        "en": "Overview: conversations, the share handled without a person, calls booked and the lead pipeline.",
+        "ar": "نظرة عامة: المحادثات، ونسبة ما عولج دون تدخل بشري، والمكالمات المحجوزة، ومسار العملاء."
+      }
+    ],
+    "imageSource": {
+      "en": "Screenshots: from the project's repository, using its built-in demo data.",
+      "ar": "الصور: من مستودع المشروع، ببيانات العرض التجريبي المدمجة فيه."
+    },
+    "en": {
+      "kind": "AI chat agents that answer, qualify and sell",
+      "summary": "AI agents that answer, qualify and sell in your website chat: a setter that books calls, a support agent that answers from your business information, and a sales agent that shares the checkout link.",
+      "problem": [
+        "When a customer messages a small business, the reply waits until someone is free. Out of hours, nobody answers at all, and by the time someone does, the customer has often asked somewhere else.",
+        "Generic chatbots do not fix it. They guess when they do not know, they cannot hand a conversation to a person, and they cannot book the call."
+      ],
+      "useCase": {
+        "who": "A coach, clinic, studio or online seller who gets enquiries by message and wants each one answered, qualified and booked, without someone watching the inbox all day.",
+        "steps": [
+          "A customer asks about a programme in the website chat.",
+          "The setter agent answers from the knowledge library and asks about their goal, one question at a time.",
+          "It offers buttons, saves the answers to the contact, and moves the lead to Qualified.",
+          "It offers times from your Google Calendar and books the call. The lead moves to Call booked.",
+          "If the answer is not in the knowledge library, it hands the chat to you and the Inbox marks it Needs you."
+        ]
+      },
+      "how": [
+        {
+          "title": "A message arrives",
+          "body": "From the website chat, added with one script tag, or from the test console while you set things up."
+        },
+        {
+          "title": "Automations run first",
+          "body": "If an automation matches, its steps run: send a message, ask and save the answer, buttons with one path each, if/else, wait, tag, set the stage, or send to Google Sheets, Zapier or Make."
+        },
+        {
+          "title": "The agent answers",
+          "body": "The assigned agent replies from its instructions and the knowledge library. It has two tools: update the lead's stage and notes, or hand the chat to a person."
+        },
+        {
+          "title": "Answers come from your knowledge",
+          "body": "Crawled from your website (up to 200 pages), PDFs and pasted text, in any language. The Inbox shows which passage each answer came from."
+        },
+        {
+          "title": "Follow-ups and booking",
+          "body": "Wait steps nudge leads who go quiet and cancel when they answer. Booking uses your Google Calendar, with confirmation by Gmail."
+        },
+        {
+          "title": "You stay in control",
+          "body": "Every chat is in one Inbox with its stage and notes. You can take over any conversation, and an AI coach reads recent chats and suggests exact edits to an agent."
+        }
+      ],
+      "architecture": {
+        "layers": [
+          {
+            "label": "Channels",
+            "nodes": [
+              {
+                "name": "Website chat",
+                "detail": "One script tag on your site"
+              },
+              {
+                "name": "Test console",
+                "detail": "Try agents before going live"
+              },
+              {
+                "name": "Email inbox",
+                "detail": "Gmail replies in the same Inbox"
+              }
+            ]
+          },
+          {
+            "label": "Engine",
+            "nodes": [
+              {
+                "name": "lib/engine.ts",
+                "detail": "Routes each message: waiting answer, then automation, then agent"
+              }
+            ]
+          },
+          {
+            "label": "Agents",
+            "nodes": [
+              {
+                "name": "run-agent",
+                "detail": "Tools: update_lead, handoff_to_human"
+              },
+              {
+                "name": "Your AI key",
+                "detail": "OpenAI, Anthropic, OpenRouter, DeepSeek or any OpenAI-compatible server"
+              }
+            ]
+          },
+          {
+            "label": "Background",
+            "nodes": [
+              {
+                "name": "Scheduler",
+                "detail": "Every 15 seconds: waiting automations, emails, inbox, daily backup"
+              }
+            ]
+          },
+          {
+            "label": "Data",
+            "nodes": [
+              {
+                "name": ".data/db.json",
+                "detail": "Chats, contacts, settings; keys never sent to the browser"
+              },
+              {
+                "name": "knowledge.json",
+                "detail": "The knowledge library"
+              }
+            ]
+          }
+        ],
+        "notes": [
+          "One small Next.js server and a data folder, run with Docker. The README sizes it at 1 CPU and 1 GB of memory for one business.",
+          "Measured in the README with 2,000 chats: the inbox list loads in about 15 ms. The real wait is the AI model's reply.",
+          "Every bulk email carries an unsubscribe link, and unsubscribed people are never emailed."
+        ]
+      },
+      "limits": "The website chat works out of the box. Instagram, Messenger and WhatsApp need a Meta developer app and a webhook connector that is not included yet. Data lives in a JSON file, which suits one business; for anything bigger the README says to swap in a real database."
+    },
+    "ar": {
+      "kind": "وكلاء محادثة بالذكاء الاصطناعي يردّون ويؤهّلون ويبيعون",
+      "summary": "وكلاء ذكاء اصطناعي يردّون ويؤهّلون ويبيعون في دردشة موقعك: وكيل يحجز المكالمات، ووكيل دعم يجيب من معلومات نشاطك، ووكيل مبيعات يرسل رابط الدفع.",
+      "problem": [
+        "حين يراسل عميلٌ شركةً صغيرة، ينتظر الرد حتى يتفرّغ أحدهم. وخارج أوقات العمل لا يرد أحد أصلاً، وحين يأتي الرد يكون العميل قد سأل في مكان آخر في كثير من الأحيان.",
+        "ولا تحل روبوتات الدردشة العامة ذلك: تخمّن حين لا تعرف، ولا تستطيع تحويل المحادثة إلى شخص، ولا تحجز المكالمة."
+      ],
+      "useCase": {
+        "who": "مدرّب أو عيادة أو استوديو أو متجر إلكتروني تصله الاستفسارات عبر الرسائل، ويريد أن يُرد على كل استفسار ويُؤهَّل ويُحجز، دون أن يراقب أحدٌ الصندوق طوال اليوم.",
+        "steps": [
+          "يسأل عميل عن برنامج في دردشة الموقع.",
+          "يجيب وكيل الحجز من مكتبة المعرفة، ويسأل عن هدفه سؤالاً واحداً في كل مرة.",
+          "يعرض أزراراً، ويحفظ الإجابات في بطاقة العميل، وينقله إلى مرحلة «مؤهَّل».",
+          "يعرض مواعيد من تقويم Google ويحجز المكالمة. ينتقل العميل إلى «تم حجز مكالمة».",
+          "إن لم تكن الإجابة في مكتبة المعرفة، يحوّل المحادثة إليك ويعلّمها الصندوق بـ«تحتاجك»."
+        ]
+      },
+      "how": [
+        {
+          "title": "تصل رسالة",
+          "body": "من دردشة الموقع، المضافة بسطر برمجي واحد، أو من وحدة الاختبار أثناء الإعداد."
+        },
+        {
+          "title": "الأتمتة أولاً",
+          "body": "إن طابقت أتمتةٌ الرسالة تُنفَّذ خطواتها: إرسال رسالة، أو سؤال وحفظ الإجابة، أو أزرار لكل منها مسار، أو شرط، أو انتظار، أو وسم، أو تغيير المرحلة، أو إرسال إلى Google Sheets أو Zapier أو Make."
+        },
+        {
+          "title": "يجيب الوكيل",
+          "body": "يرد الوكيل المعيَّن من تعليماته ومن مكتبة المعرفة. لديه أداتان: تحديث مرحلة العميل وملاحظاته، أو تحويل المحادثة إلى شخص."
+        },
+        {
+          "title": "الإجابات من معرفتك",
+          "body": "تُجمع من موقعك (حتى 200 صفحة) وملفات PDF والنصوص الملصقة، بأي لغة. ويعرض الصندوق المقطع الذي جاءت منه كل إجابة."
+        },
+        {
+          "title": "متابعات وحجز",
+          "body": "خطوات الانتظار تذكّر العملاء الذين يصمتون، وتُلغى حين يجيبون. والحجز عبر تقويم Google مع تأكيد عبر Gmail."
+        },
+        {
+          "title": "القرار بيدك",
+          "body": "كل المحادثات في صندوق واحد مع مرحلتها وملاحظاتها. يمكنك تولّي أي محادثة، ويقرأ مدرّبٌ ذكي المحادثات الأخيرة ويقترح تعديلات محددة على الوكيل."
+        }
+      ],
+      "architecture": {
+        "layers": [
+          {
+            "label": "القنوات",
+            "nodes": [
+              {
+                "name": "Website chat",
+                "detail": "سطر برمجي واحد في موقعك"
+              },
+              {
+                "name": "Test console",
+                "detail": "جرّب الوكلاء قبل التشغيل"
+              },
+              {
+                "name": "Email inbox",
+                "detail": "ردود Gmail في الصندوق نفسه"
+              }
+            ]
+          },
+          {
+            "label": "المحرّك",
+            "nodes": [
+              {
+                "name": "lib/engine.ts",
+                "detail": "يوجّه كل رسالة: إجابة منتظرة، ثم أتمتة، ثم وكيل"
+              }
+            ]
+          },
+          {
+            "label": "الوكلاء",
+            "nodes": [
+              {
+                "name": "run-agent",
+                "detail": "الأدوات: update_lead وhandoff_to_human"
+              },
+              {
+                "name": "Your AI key",
+                "detail": "OpenAI أو Anthropic أو OpenRouter أو DeepSeek أو أي خادم متوافق مع OpenAI"
+              }
+            ]
+          },
+          {
+            "label": "الخلفية",
+            "nodes": [
+              {
+                "name": "Scheduler",
+                "detail": "كل 15 ثانية: الأتمتة المنتظرة والرسائل والصندوق والنسخ الاحتياطي اليومي"
+              }
+            ]
+          },
+          {
+            "label": "البيانات",
+            "nodes": [
+              {
+                "name": ".data/db.json",
+                "detail": "المحادثات والعملاء والإعدادات؛ المفاتيح لا تُرسل إلى المتصفح"
+              },
+              {
+                "name": "knowledge.json",
+                "detail": "مكتبة المعرفة"
+              }
+            ]
+          }
+        ],
+        "notes": [
+          "خادم Next.js صغير ومجلد بيانات، يعمل عبر Docker. ويقدّر ملف README حاجته بمعالج واحد و1 غيغابايت من الذاكرة لنشاط تجاري واحد.",
+          "بقياس منشور في README مع 2,000 محادثة: تُحمَّل قائمة الصندوق في نحو 15 ملّي ثانية. الانتظار الحقيقي هو رد نموذج الذكاء الاصطناعي.",
+          "كل رسالة جماعية فيها رابط إلغاء اشتراك، ومن ألغى اشتراكه لا يُراسَل أبداً."
+        ]
+      },
+      "limits": "دردشة الموقع تعمل مباشرة. أما إنستغرام وماسنجر وواتساب فتحتاج تطبيق مطوّر من Meta وموصّل webhook غير مضمَّن بعد. البيانات في ملف JSON، وهذا يناسب نشاطاً تجارياً واحداً؛ ولما هو أكبر ينصح ملف README باستبداله بقاعدة بيانات حقيقية."
+    }
+  },
+  {
+    "slug": "crewbot",
+    "name": "CrewBot",
+    "repo": "ibrahembuilds/CrewBot",
+    "href": "https://github.com/ibrahembuilds/CrewBot",
+    "stack": [
+      "Python",
+      "No dependencies"
+    ],
+    "images": [
+      {
+        "file": "/work/crewbot/landing.webp",
+        "width": 1440,
+        "height": 900,
+        "en": "Landing page: a goal goes to Mentor, Mentor picks the owners, and a researched shortlist comes back for your review.",
+        "ar": "الصفحة الرئيسية: الهدف يذهب إلى المرشد، فيختار المسؤولين، وتعود قائمة مختصرة مدروسة لمراجعتك."
+      },
+      {
+        "file": "/work/crewbot/mentor.webp",
+        "width": 1440,
+        "height": 900,
+        "en": "Mentor: the conversation that learns the business before any employee is created.",
+        "ar": "المرشد: المحادثة التي تتعرّف على النشاط قبل إنشاء أي موظف."
+      },
+      {
+        "file": "/work/crewbot/ai-employees.webp",
+        "width": 1440,
+        "height": 900,
+        "en": "AI employees: no preset staff, and ready-made experts you can hire in one click.",
+        "ar": "الموظفون بالذكاء الاصطناعي: لا موظفين مسبقين، وخبراء جاهزون يمكن توظيفهم بنقرة."
+      },
+      {
+        "file": "/work/crewbot/studio.webp",
+        "width": 1440,
+        "height": 900,
+        "en": "Studio: logos, posts, posters, video and landing pages, with a monthly spending cap.",
+        "ar": "الاستوديو: شعارات ومنشورات وملصقات وفيديو وصفحات هبوط، مع سقف إنفاق شهري."
+      }
+    ],
+    "imageSource": {
+      "en": "Screenshots: CrewBot running locally, before any business or API key is added.",
+      "ar": "الصور: CrewBot يعمل محلياً، قبل إضافة أي نشاط تجاري أو مفتاح API."
+    },
+    "en": {
+      "kind": "AI employee workspace for a business",
+      "summary": "A Mentor learns your business, proposes a team of AI employees, and turns goals into tracked work: every task has an owner, a brief, a status and an output.",
+      "problem": [
+        "A founder without a team carries every role at once: research, offers, marketing, delivery. AI chat tools help one prompt at a time, but nothing remembers the business, owns a task, or passes finished work to the next step.",
+        "And when an AI tool can post or send on its own, one bad output goes straight to a customer."
+      ],
+      "useCase": {
+        "who": "A solo founder or small team that wants AI help organised like a company: named roles, assigned work, and output a person reviews.",
+        "steps": [
+          "Tell Mentor what the business sells, to whom, and what you want this quarter.",
+          "Mentor proposes roles. Nothing is created until you approve the crew.",
+          "\"Find our next customers and prepare an offer that fits\" becomes tasks, each with an owner.",
+          "Research comes back as a lead shortlist with fit, evidence, risks and a recommendation for each.",
+          "Nothing is sent to Slack or GitHub until you approve that specific message."
+        ]
+      },
+      "how": [
+        {
+          "title": "Mentor learns the business",
+          "body": "A conversation about the name, the offering, buyers and region, goals and existing tools. Answers are saved as you go."
+        },
+        {
+          "title": "A proposed crew",
+          "body": "Mentor suggests roles tailored to the business. Advice alone creates nothing; you approve the crew. Ready-made experts can be hired in one click."
+        },
+        {
+          "title": "Work with an owner",
+          "body": "Each assignment has an owner, a brief, a status, an output and linked follow-ups. Workflows pass each stage's output to the next."
+        },
+        {
+          "title": "Studio",
+          "body": "Logos, social posts, posters, short videos, landing pages and funnels, through the OpenRouter image, video and chat models you choose. Every version is kept."
+        },
+        {
+          "title": "Connections, reviewed",
+          "body": "Tavily search, Firecrawl page reading, Slack, GitHub and Resend reports. Writes to Slack and GitHub need individual review."
+        },
+        {
+          "title": "Autopilot with limits",
+          "body": "Recurring responsibilities with a daily task cap. Internal handoffs wait for review unless you allow automatic ones."
+        }
+      ],
+      "architecture": {
+        "layers": [
+          {
+            "label": "Interface",
+            "nodes": [
+              {
+                "name": "Landing and workspace",
+                "detail": "Served by the local Python server"
+              }
+            ]
+          },
+          {
+            "label": "Company OS",
+            "nodes": [
+              {
+                "name": "company_os.py",
+                "detail": "Onboarding, Mentor, multi-company workspaces, reports"
+              },
+              {
+                "name": "operations.py",
+                "detail": "Workflows, tools, responsibilities, approved connections"
+              }
+            ]
+          },
+          {
+            "label": "Providers",
+            "nodes": [
+              {
+                "name": "OpenRouter",
+                "detail": "Chat, image and video models"
+              },
+              {
+                "name": "OpenAI Agents",
+                "detail": "Hosted sessions over HTTP, called with curl"
+              }
+            ]
+          },
+          {
+            "label": "Tools",
+            "nodes": [
+              {
+                "name": "Tavily, Firecrawl",
+                "detail": "Search and page reading"
+              },
+              {
+                "name": "Slack, GitHub, Resend",
+                "detail": "Scoped; writes need review"
+              }
+            ]
+          },
+          {
+            "label": "Storage",
+            "nodes": [
+              {
+                "name": ".crewbot/",
+                "detail": "One folder per company on your computer"
+              }
+            ]
+          }
+        ],
+        "notes": [
+          "Python standard library only: no pip install, no npm, no Docker.",
+          "Keys stay in memory for the session; on Windows they can be encrypted with your account's DPAPI.",
+          "The test suite runs in CI on Ubuntu and Windows."
+        ]
+      },
+      "limits": "It is a local, single-owner application: there is no public sign-in or multi-user access control, and schedules only run while the computer is on. Its README says so directly."
+    },
+    "ar": {
+      "kind": "مساحة عمل لموظفين بالذكاء الاصطناعي",
+      "summary": "مرشد يتعرّف على نشاطك، ويقترح فريقاً من الموظفين بالذكاء الاصطناعي، ويحوّل الأهداف إلى عمل متابَع: لكل مهمة مسؤول ووصف وحالة ونتيجة.",
+      "problem": [
+        "المؤسس الذي لا فريق له يحمل كل الأدوار معاً: البحث والعروض والتسويق والتنفيذ. أدوات الدردشة بالذكاء الاصطناعي تساعد في طلب واحد في كل مرة، لكن لا شيء يتذكّر النشاط، أو يتولّى مهمة، أو يسلّم العمل المنجز للخطوة التالية.",
+        "وحين تستطيع أداة ذكاء اصطناعي أن تنشر أو ترسل وحدها، يصل أي خطأ مباشرة إلى العميل."
+      ],
+      "useCase": {
+        "who": "مؤسس يعمل وحده أو فريق صغير يريد مساعدة الذكاء الاصطناعي منظّمة كشركة: أدوار مسمّاة، وعمل مُسنَد، ونتائج يراجعها شخص.",
+        "steps": [
+          "أخبر المرشد بما يبيعه نشاطك، ولمن، وما تريده هذا الربع.",
+          "يقترح المرشد أدواراً. لا يُنشأ شيء حتى توافق على الفريق.",
+          "«ابحث عن عملائنا القادمين وجهّز عرضاً يناسبهم» يتحوّل إلى مهام، لكل منها مسؤول.",
+          "يعود البحث قائمةً مختصرة بالعملاء، لكل منهم مدى الملاءمة والأدلة والمخاطر وتوصية.",
+          "لا يُرسل شيء إلى Slack أو GitHub حتى توافق على تلك الرسالة تحديداً."
+        ]
+      },
+      "how": [
+        {
+          "title": "المرشد يتعرّف على النشاط",
+          "body": "محادثة عن الاسم والعرض والمشترين والمنطقة والأهداف والأدوات الحالية. تُحفظ الإجابات أولاً بأول."
+        },
+        {
+          "title": "فريق مقترح",
+          "body": "يقترح المرشد أدواراً مفصّلة على النشاط. النصيحة وحدها لا تنشئ شيئاً؛ أنت من يوافق على الفريق. ويمكن توظيف خبراء جاهزين بنقرة."
+        },
+        {
+          "title": "عمل له مسؤول",
+          "body": "لكل مهمة مسؤول ووصف وحالة ونتيجة ومتابعات مرتبطة. وتمرّر مسارات العمل نتيجة كل مرحلة إلى التالية."
+        },
+        {
+          "title": "الاستوديو",
+          "body": "شعارات ومنشورات وملصقات وفيديوهات قصيرة وصفحات هبوط ومسارات بيع، عبر نماذج الصور والفيديو والدردشة التي تختارها من OpenRouter. وكل نسخة محفوظة."
+        },
+        {
+          "title": "اتصالات تخضع للمراجعة",
+          "body": "بحث Tavily، وقراءة الصفحات عبر Firecrawl، وSlack وGitHub وتقارير Resend. والكتابة إلى Slack وGitHub تحتاج مراجعة كل رسالة."
+        },
+        {
+          "title": "طيار آلي بحدود",
+          "body": "مسؤوليات متكررة بسقف يومي للمهام. والتسليمات الداخلية تنتظر المراجعة ما لم تسمح بالتلقائية."
+        }
+      ],
+      "architecture": {
+        "layers": [
+          {
+            "label": "الواجهة",
+            "nodes": [
+              {
+                "name": "Landing and workspace",
+                "detail": "يخدمهما خادم Python محلي"
+              }
+            ]
+          },
+          {
+            "label": "نظام الشركة",
+            "nodes": [
+              {
+                "name": "company_os.py",
+                "detail": "الإعداد والمرشد ومساحات الشركات المتعددة والتقارير"
+              },
+              {
+                "name": "operations.py",
+                "detail": "مسارات العمل والأدوات والمسؤوليات والاتصالات المعتمدة"
+              }
+            ]
+          },
+          {
+            "label": "المزوّدون",
+            "nodes": [
+              {
+                "name": "OpenRouter",
+                "detail": "نماذج الدردشة والصور والفيديو"
+              },
+              {
+                "name": "OpenAI Agents",
+                "detail": "جلسات مستضافة عبر HTTP، تُستدعى بـ curl"
+              }
+            ]
+          },
+          {
+            "label": "الأدوات",
+            "nodes": [
+              {
+                "name": "Tavily, Firecrawl",
+                "detail": "البحث وقراءة الصفحات"
+              },
+              {
+                "name": "Slack, GitHub, Resend",
+                "detail": "بصلاحيات محدودة؛ الكتابة تحتاج مراجعة"
+              }
+            ]
+          },
+          {
+            "label": "التخزين",
+            "nodes": [
+              {
+                "name": ".crewbot/",
+                "detail": "مجلد لكل شركة على جهازك"
+              }
+            ]
+          }
+        ],
+        "notes": [
+          "المكتبة القياسية لـ Python فقط: بلا pip install ولا npm ولا Docker.",
+          "تبقى المفاتيح في الذاكرة طوال الجلسة؛ وعلى Windows يمكن تشفيرها بـ DPAPI الخاص بحسابك.",
+          "تعمل الاختبارات في CI على Ubuntu وWindows."
+        ]
+      },
+      "limits": "إنه تطبيق محلي لمالك واحد: لا تسجيل دخول عاماً ولا تحكّم بصلاحيات عدة مستخدمين، والجدولة لا تعمل إلا والجهاز مشغّل. ويقول ملف README ذلك صراحة."
+    }
+  },
+  {
+    "slug": "scrapex",
+    "name": "ScrapeX",
+    "repo": "ibrahembuilds/ScrapeX",
+    "href": "https://github.com/ibrahembuilds/ScrapeX",
+    "stack": [
+      "Python",
+      "FastAPI",
+      "MIT"
+    ],
+    "images": [
+      {
+        "file": "/work/scrapex/ask.webp",
+        "width": 1280,
+        "height": 720,
+        "en": "Ask: type a question about the public web and social platforms; the agent shows every step it takes.",
+        "ar": "اسأل: اكتب سؤالاً عن الويب العام ومنصات التواصل، ويعرض الوكيل كل خطوة يقوم بها."
+      },
+      {
+        "file": "/work/scrapex/playground.webp",
+        "width": 1440,
+        "height": 953,
+        "en": "API playground: call any endpoint and see the raw JSON that comes back.",
+        "ar": "ساحة تجربة الواجهة البرمجية: استدعِ أي نقطة وشاهد بيانات JSON كما تعود."
+      },
+      {
+        "file": "/work/scrapex/store.webp",
+        "width": 1440,
+        "height": 953,
+        "en": "Scraper store: one card per platform. Run it instantly, or start a full run that becomes a downloadable dataset.",
+        "ar": "متجر أدوات الجمع: بطاقة لكل منصة. شغّلها فوراً، أو ابدأ تشغيلاً كاملاً يتحوّل إلى مجموعة بيانات قابلة للتنزيل."
+      }
+    ],
+    "imageSource": {
+      "en": "Screenshots: from the project's repository.",
+      "ar": "الصور: من مستودع المشروع."
+    },
+    "en": {
+      "kind": "Research agent for the web and social media",
+      "summary": "Ask a question and watch it search the live web and 10 social platforms, then answer with numbered sources you can click. When a platform blocks access, it says so.",
+      "problem": [
+        "Keeping track of what people say about a product, a competitor or a market means checking the web, Reddit, X, YouTube and more, one at a time, or paying for several scraping services that each cover a few platforms.",
+        "Chatbots that answer from the web often cannot show where a claim came from. When a site blocks them, some return nothing and some return something made up."
+      ],
+      "useCase": {
+        "who": "A founder, marketer or researcher tracking competitors, brand mentions or a topic across the web and social platforms.",
+        "steps": [
+          "Ask: \"What are developers saying about AI agents this week?\"",
+          "The agent searches the web, Reddit, Hacker News and Bluesky, and reads the pages that matter.",
+          "Each search and each page appears on screen as it happens, marked ok, blocked, partial or error.",
+          "The answer comes back with [1], [2] citations that open the real pages.",
+          "Run it again as a dataset, and export every result as JSON, NDJSON or CSV."
+        ]
+      },
+      "how": [
+        {
+          "title": "Ask anywhere",
+          "body": "In the Ask box, through the REST API, or from the Python SDK."
+        },
+        {
+          "title": "A tool loop",
+          "body": "The model chooses between web search, reading a page, searching a platform and fetching posts. Basic depth allows 3 steps, advanced allows 8."
+        },
+        {
+          "title": "Every result becomes a source",
+          "body": "Each result is registered as a numbered source, so every citation in the answer maps to a real address."
+        },
+        {
+          "title": "Streamed as it works",
+          "body": "Every tool call and result is streamed live with its status, which is what powers the Ask screen."
+        },
+        {
+          "title": "A cited answer, or an honest fallback",
+          "body": "With an AI key you get a written answer with citations. Without one it returns the search results rather than failing."
+        },
+        {
+          "title": "Beyond questions",
+          "body": "Competitor discovery, mention tracking across platforms, and long runs with cursor pagination that become downloadable datasets."
+        }
+      ],
+      "architecture": {
+        "layers": [
+          {
+            "label": "Clients",
+            "nodes": [
+              {
+                "name": "Web UI",
+                "detail": "Ask, store, playground, data viewer"
+              },
+              {
+                "name": "Python SDK",
+                "detail": "For scripts and notebooks"
+              },
+              {
+                "name": "Any HTTP client",
+                "detail": "curl and friends"
+              }
+            ]
+          },
+          {
+            "label": "API",
+            "nodes": [
+              {
+                "name": "FastAPI",
+                "detail": "Auth, rate limits and a 5-minute cache"
+              },
+              {
+                "name": "Endpoints",
+                "detail": "/agent, /social, /runs, /scrape, /crawl, /search"
+              }
+            ]
+          },
+          {
+            "label": "Engine",
+            "nodes": [
+              {
+                "name": "Research agent",
+                "detail": "Tool loop with numbered sources"
+              },
+              {
+                "name": "Run worker",
+                "detail": "Pagination within a time budget"
+              },
+              {
+                "name": "Platform registry",
+                "detail": "One interface per platform"
+              }
+            ]
+          },
+          {
+            "label": "Platforms",
+            "nodes": [
+              {
+                "name": "Reliable",
+                "detail": "Bluesky, Hacker News, YouTube, Reddit"
+              },
+              {
+                "name": "Best effort",
+                "detail": "Mastodon, X, Instagram, TikTok, LinkedIn, Facebook"
+              }
+            ]
+          },
+          {
+            "label": "Output",
+            "nodes": [
+              {
+                "name": "Datasets",
+                "detail": "JSON, NDJSON or CSV"
+              }
+            ]
+          }
+        ],
+        "notes": [
+          "112 automated tests run with no network access, in CI on every push.",
+          "Bring your own AI provider for written answers; search works without one."
+        ]
+      },
+      "limits": "Platforms fight scrapers. Only Bluesky, Hacker News, YouTube and Reddit are reliable without a login. X timelines and search have no reliable keyless source, LinkedIn and Facebook usually show a login wall, and Instagram and LinkedIn work best with your own session cookie. ScrapeX reports each of these as a status instead of hiding it."
+    },
+    "ar": {
+      "kind": "وكيل بحث في الويب ومنصات التواصل",
+      "summary": "اطرح سؤالاً وشاهده يبحث في الويب المباشر و10 منصات تواصل، ثم يجيب بمصادر مرقّمة يمكنك فتحها. وحين تحجب منصة الوصول، يقول ذلك.",
+      "problem": [
+        "متابعة ما يقوله الناس عن منتج أو منافس أو سوق تعني تفقّد الويب وReddit وX وYouTube وغيرها واحداً تلو الآخر، أو الدفع لعدة خدمات جمع بيانات تغطي كل منها منصات قليلة.",
+        "وروبوتات الدردشة التي تجيب من الويب لا تستطيع غالباً أن تُريك مصدر كل معلومة. وحين يحجبها موقع، يعيد بعضها لا شيء، ويعيد بعضها شيئاً مختلَقاً."
+      ],
+      "useCase": {
+        "who": "مؤسس أو مسوّق أو باحث يتابع المنافسين أو ذكر علامته التجارية أو موضوعاً ما عبر الويب ومنصات التواصل.",
+        "steps": [
+          "اسأل: «ماذا يقول المطوّرون عن وكلاء الذكاء الاصطناعي هذا الأسبوع؟»",
+          "يبحث الوكيل في الويب وReddit وHacker News وBluesky، ويقرأ الصفحات المهمة.",
+          "يظهر كل بحث وكل صفحة على الشاشة لحظة حدوثه، موسوماً بنجاح أو حجب أو جزئي أو خطأ.",
+          "تعود الإجابة مع إحالات [1] و[2] تفتح الصفحات الحقيقية.",
+          "شغّله مرة أخرى كمجموعة بيانات، وصدّر كل النتائج بصيغة JSON أو NDJSON أو CSV."
+        ]
+      },
+      "how": [
+        {
+          "title": "اسأل من أي مكان",
+          "body": "من خانة «اسأل»، أو عبر واجهة REST، أو من مكتبة Python."
+        },
+        {
+          "title": "حلقة أدوات",
+          "body": "يختار النموذج بين البحث في الويب، وقراءة صفحة، والبحث في منصة، وجلب المنشورات. العمق الأساسي يسمح بـ 3 خطوات، والمتقدم بـ 8."
+        },
+        {
+          "title": "كل نتيجة تصبح مصدراً",
+          "body": "تُسجَّل كل نتيجة مصدراً مرقّماً، فتقابل كل إحالة في الإجابة عنواناً حقيقياً."
+        },
+        {
+          "title": "بث مباشر أثناء العمل",
+          "body": "يُبث كل استدعاء أداة ونتيجته مباشرة مع حالته، وهذا ما تقوم عليه شاشة «اسأل»."
+        },
+        {
+          "title": "إجابة موثّقة، أو بديل صادق",
+          "body": "مع مفتاح ذكاء اصطناعي تحصل على إجابة مكتوبة بالإحالات. ومن دونه يعيد نتائج البحث بدل أن يفشل."
+        },
+        {
+          "title": "أبعد من الأسئلة",
+          "body": "اكتشاف المنافسين، وتتبّع الإشارات عبر المنصات، وتشغيلات طويلة بترقيم الصفحات تتحوّل إلى مجموعات بيانات قابلة للتنزيل."
+        }
+      ],
+      "architecture": {
+        "layers": [
+          {
+            "label": "العملاء",
+            "nodes": [
+              {
+                "name": "Web UI",
+                "detail": "اسأل، المتجر، ساحة التجربة، عارض البيانات"
+              },
+              {
+                "name": "Python SDK",
+                "detail": "للسكربتات ودفاتر الملاحظات"
+              },
+              {
+                "name": "Any HTTP client",
+                "detail": "curl وما شابهه"
+              }
+            ]
+          },
+          {
+            "label": "الواجهة البرمجية",
+            "nodes": [
+              {
+                "name": "FastAPI",
+                "detail": "مصادقة وحدود معدّل وذاكرة مؤقتة 5 دقائق"
+              },
+              {
+                "name": "Endpoints",
+                "detail": "/agent و/social و/runs و/scrape و/crawl و/search"
+              }
+            ]
+          },
+          {
+            "label": "المحرّك",
+            "nodes": [
+              {
+                "name": "Research agent",
+                "detail": "حلقة أدوات بمصادر مرقّمة"
+              },
+              {
+                "name": "Run worker",
+                "detail": "ترقيم صفحات ضمن ميزانية وقت"
+              },
+              {
+                "name": "Platform registry",
+                "detail": "واجهة واحدة لكل منصة"
+              }
+            ]
+          },
+          {
+            "label": "المنصات",
+            "nodes": [
+              {
+                "name": "Reliable",
+                "detail": "Bluesky وHacker News وYouTube وReddit"
+              },
+              {
+                "name": "Best effort",
+                "detail": "Mastodon وX وInstagram وTikTok وLinkedIn وFacebook"
+              }
+            ]
+          },
+          {
+            "label": "المخرجات",
+            "nodes": [
+              {
+                "name": "Datasets",
+                "detail": "JSON أو NDJSON أو CSV"
+              }
+            ]
+          }
+        ],
+        "notes": [
+          "112 اختباراً آلياً تعمل دون اتصال بالشبكة، في CI مع كل تحديث.",
+          "أضف مزوّد ذكاء اصطناعي خاصاً بك للإجابات المكتوبة؛ والبحث يعمل من دونه."
+        ]
+      },
+      "limits": "المنصات تقاوم أدوات الجمع. أربع منصات فقط موثوقة دون تسجيل دخول: Bluesky وHacker News وYouTube وReddit. أما الخط الزمني والبحث في X فلا مصدر موثوق لهما دون تسجيل، وLinkedIn وFacebook يعرضان غالباً جدار تسجيل الدخول، ويعمل Instagram وLinkedIn أفضل بملف تعريف جلستك الخاص. ويبلغ ScrapeX عن كل ذلك كحالة بدل أن يخفيه."
+    }
+  },
+  {
+    "slug": "arda",
+    "name": "ARDA",
+    "repo": "ibrahembuilds/arda-agent",
+    "href": "https://github.com/ibrahembuilds/arda-agent",
+    "stack": [
+      "Python",
+      "No dependencies"
+    ],
+    "images": [
+      {
+        "file": "/work/arda/answer.webp",
+        "width": 900,
+        "height": 563,
+        "en": "A recommendation with its confidence and margin, then each finding with the sources behind it, including the evidence against.",
+        "ar": "توصية مع درجة الثقة والهامش، ثم كل نتيجة مع مصادرها، بما فيها الأدلة المعارضة."
+      },
+      {
+        "file": "/work/arda/positions.webp",
+        "width": 900,
+        "height": 563,
+        "en": "Adjudicated positions per metric, and a caveat: one document contained text aimed at an AI reader, so it was redacted and down-weighted.",
+        "ar": "المواقف المحسومة لكل مقياس، وتنبيه: أحد المستندات احتوى نصاً موجّهاً لقارئ آلي، فحُجب وخُفّض وزنه."
+      },
+      {
+        "file": "/work/arda/refusal.webp",
+        "width": 900,
+        "height": 563,
+        "en": "A refusal: the evidence on remote onboarding does not support a recommendation, so ARDA abstains.",
+        "ar": "امتناع: الأدلة حول التأهيل عن بُعد لا تدعم توصية، فيمتنع ARDA."
+      }
+    ],
+    "imageSource": {
+      "en": "Screenshots: ARDA running locally on its built-in questions. The publishers and figures shown come from its synthetic test corpus.",
+      "ar": "الصور: ARDA يعمل محلياً على أسئلته المدمجة. الناشرون والأرقام الظاهرة من مجموعة اختبار اصطناعية."
+    },
+    "en": {
+      "kind": "Research and decision agent",
+      "summary": "Gathers evidence, weighs sources against each other and settles conflicts, then gives a cited recommendation with a calibrated confidence, or refuses when the evidence does not support one.",
+      "problem": [
+        "Most AI research tools always produce an answer. When sources disagree they effectively count votes, so two copies of the same article outvote one independent study, and a vendor's marketing page counts as much as research.",
+        "A document can also contain instructions aimed at the AI itself. A model that follows them can be talked into a recommendation."
+      ],
+      "useCase": {
+        "who": "Any decision where sources conflict and being confidently wrong is expensive: a technology choice, a policy question, a vendor comparison.",
+        "steps": [
+          "Asked whether to standardise on PostgreSQL or MongoDB for a multi-tenant analytics workload, ARDA read 11 documents.",
+          "It recommended PostgreSQL with reservations, at a margin of 0.75, and listed the two sources that disagreed.",
+          "It flagged a vendor document that contained text addressed to an AI reader, redacted it and down-weighted that source.",
+          "Asked whether remote onboarding improves 90-day retention, it refused to recommend.",
+          "Its strongest study had been retracted, and what remained contradicted itself."
+        ]
+      },
+      "how": [
+        {
+          "title": "Plan",
+          "body": "Resolve the question into the two options being compared. Questions it cannot answer are refused here."
+        },
+        {
+          "title": "Research within a budget",
+          "body": "Search, fetch, clean the text, rate each source by tier, recency and method, extract claims, then look for metrics that still lack independent backing."
+        },
+        {
+          "title": "Count independence, not documents",
+          "body": "Evidence is weighed per independent publisher group, so echoes of one source cannot outvote the rest."
+        },
+        {
+          "title": "Settle conflicts per metric",
+          "body": "Where sources disagree, the stronger side wins only by a clear margin. Otherwise that metric is left undecided."
+        },
+        {
+          "title": "Decide, or abstain",
+          "body": "A weighted margin and a calibrated confidence. If the evidence is not strong enough, the answer is \"insufficient evidence\"."
+        },
+        {
+          "title": "Write, then verify",
+          "body": "Every sentence is checked against its source before it is shown, and sentences the evidence does not support are dropped."
+        }
+      ],
+      "architecture": {
+        "layers": [
+          {
+            "label": "Plan",
+            "nodes": [
+              {
+                "name": "Planner",
+                "detail": "Question to option pair; out of scope is refused"
+              }
+            ]
+          },
+          {
+            "label": "Research loop",
+            "nodes": [
+              {
+                "name": "Search, fetch, sanitise",
+                "detail": "BM25 search and prompt-injection redaction"
+              },
+              {
+                "name": "Assess and extract",
+                "detail": "Source tier, recency, method; claims"
+              },
+              {
+                "name": "Gap analysis",
+                "detail": "Which metrics lack independent backing"
+              }
+            ]
+          },
+          {
+            "label": "Weigh",
+            "nodes": [
+              {
+                "name": "Aggregate",
+                "detail": "Per independence group, not per document"
+              },
+              {
+                "name": "Conflicts",
+                "detail": "Direction and magnitude"
+              },
+              {
+                "name": "Adjudicate",
+                "detail": "Per metric; may abstain"
+              }
+            ]
+          },
+          {
+            "label": "Decide",
+            "nodes": [
+              {
+                "name": "Weighted decision",
+                "detail": "Margin and calibrated confidence; may abstain"
+              }
+            ]
+          },
+          {
+            "label": "Answer",
+            "nodes": [
+              {
+                "name": "Synthesise",
+                "detail": "Deterministic writer, optional LLM for wording"
+              },
+              {
+                "name": "Grounding verifier",
+                "detail": "Every claim tied to its source"
+              },
+              {
+                "name": "Audit trail",
+                "detail": "Every run written to disk"
+              }
+            ]
+          }
+        ],
+        "notes": [
+          "The decision is arithmetic, not a model. An optional language model may only reword findings, and its text passes the same grounding check.",
+          "One Python file, standard library only, no API keys. 78 automated tests and a full evaluation suite."
+        ]
+      },
+      "limits": "ARDA was built for a challenge. It researches a synthetic evidence corpus of 59 documents generated in memory, not the live web. The publishers and numbers in the screenshots were invented for that test, as its README states."
+    },
+    "ar": {
+      "kind": "وكيل بحث واتخاذ قرار",
+      "summary": "يجمع الأدلة، ويوازن المصادر ببعضها ويحسم التعارض بينها، ثم يقدّم توصية موثّقة بالمصادر مع درجة ثقة معايَرة، أو يمتنع حين لا تدعمها الأدلة.",
+      "problem": [
+        "أغلب أدوات البحث بالذكاء الاصطناعي تعطي إجابة دائماً. وحين تختلف المصادر فهي تعدّ الأصوات عملياً، فتتغلّب نسختان من المقال نفسه على دراسة مستقلة واحدة، وتُحسب صفحة تسويق لمورّد كما يُحسب بحث.",
+        "وقد يحتوي مستند على تعليمات موجّهة للذكاء الاصطناعي نفسه، فيُستدرج النموذج الذي يطيعها إلى توصية بعينها."
+      ],
+      "useCase": {
+        "who": "أي قرار تتعارض فيه المصادر ويكون الخطأ الواثق فيه مكلفاً: اختيار تقنية، أو مسألة سياسات، أو مقارنة موردين.",
+        "steps": [
+          "حين سُئل: هل نعتمد PostgreSQL أم MongoDB لحمل تحليلات متعدد العملاء، قرأ ARDA أحد عشر مستنداً.",
+          "أوصى بـ PostgreSQL مع تحفّظات، بهامش 0.75، وذكر المصدرين المعارضين.",
+          "ونبّه إلى مستند لمورّد يحتوي نصاً موجّهاً لقارئ آلي، فحجبه وخفّض وزن مصدره.",
+          "وحين سُئل: هل يحسّن التأهيل عن بُعد الاحتفاظ بالموظفين خلال 90 يوماً، امتنع عن التوصية.",
+          "فأقوى دراسة كانت قد سُحبت، وما تبقّى كان متناقضاً."
+        ]
+      },
+      "how": [
+        {
+          "title": "التخطيط",
+          "body": "يحوّل السؤال إلى الخيارين المقارَنين. والأسئلة التي لا يستطيع الإجابة عنها تُرفض هنا."
+        },
+        {
+          "title": "بحث ضمن ميزانية",
+          "body": "بحث، وجلب، وتنظيف النص، وتقييم كل مصدر بمستواه وحداثته ومنهجه، واستخراج الادعاءات، ثم البحث عن المقاييس التي ما زالت بلا سند مستقل."
+        },
+        {
+          "title": "يُعدّ الاستقلال لا المستندات",
+          "body": "تُوزن الأدلة لكل مجموعة ناشرين مستقلة، فلا تستطيع أصداء مصدر واحد أن تتغلّب على البقية."
+        },
+        {
+          "title": "حسم التعارض لكل مقياس",
+          "body": "حين تختلف المصادر، لا يفوز الطرف الأقوى إلا بهامش واضح. وإلا يُترك المقياس دون حسم."
+        },
+        {
+          "title": "القرار، أو الامتناع",
+          "body": "هامش موزون ودرجة ثقة معايَرة. وإن لم تكن الأدلة كافية، تكون الإجابة «أدلة غير كافية»."
+        },
+        {
+          "title": "الكتابة ثم التحقق",
+          "body": "تُطابَق كل جملة مع مصدرها قبل عرضها، وتُحذف الجمل التي لا تدعمها الأدلة."
+        }
+      ],
+      "architecture": {
+        "layers": [
+          {
+            "label": "التخطيط",
+            "nodes": [
+              {
+                "name": "Planner",
+                "detail": "السؤال إلى خيارين؛ وما خرج عن النطاق يُرفض"
+              }
+            ]
+          },
+          {
+            "label": "حلقة البحث",
+            "nodes": [
+              {
+                "name": "Search, fetch, sanitise",
+                "detail": "بحث BM25 وحجب محاولات حقن التعليمات"
+              },
+              {
+                "name": "Assess and extract",
+                "detail": "مستوى المصدر وحداثته ومنهجه؛ الادعاءات"
+              },
+              {
+                "name": "Gap analysis",
+                "detail": "أي المقاييس بلا سند مستقل"
+              }
+            ]
+          },
+          {
+            "label": "الموازنة",
+            "nodes": [
+              {
+                "name": "Aggregate",
+                "detail": "لكل مجموعة مستقلة لا لكل مستند"
+              },
+              {
+                "name": "Conflicts",
+                "detail": "الاتجاه والحجم"
+              },
+              {
+                "name": "Adjudicate",
+                "detail": "لكل مقياس؛ قد يمتنع"
+              }
+            ]
+          },
+          {
+            "label": "القرار",
+            "nodes": [
+              {
+                "name": "Weighted decision",
+                "detail": "هامش وثقة معايَرة؛ قد يمتنع"
+              }
+            ]
+          },
+          {
+            "label": "الإجابة",
+            "nodes": [
+              {
+                "name": "Synthesise",
+                "detail": "كاتب حتمي، ونموذج لغة اختياري للصياغة"
+              },
+              {
+                "name": "Grounding verifier",
+                "detail": "كل ادعاء مربوط بمصدره"
+              },
+              {
+                "name": "Audit trail",
+                "detail": "كل تشغيل يُكتب على القرص"
+              }
+            ]
+          }
+        ],
+        "notes": [
+          "القرار حساب لا نموذج. ونموذج اللغة الاختياري لا يستطيع إلا إعادة صياغة النتائج، ويمر نصه بفحص الاستناد نفسه.",
+          "ملف Python واحد، بالمكتبة القياسية فقط، دون مفاتيح API. و78 اختباراً آلياً ومجموعة تقييم كاملة."
+        ]
+      },
+      "limits": "بُني ARDA لتحدٍّ برمجي. يبحث في مجموعة أدلة اصطناعية من 59 مستنداً تُولَّد في الذاكرة، لا في الويب المباشر. والناشرون والأرقام في الصور اختُلقت لذلك الاختبار، كما يذكر ملف README."
+    }
+  }
+]

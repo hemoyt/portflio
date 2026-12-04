@@ -14,6 +14,8 @@ import {
   PRODUCTS_AR,
   PRODUCTS_INTRO_AR,
   SERVICES_AR,
+  SYSTEM_SERVICES_AR,
+  SYSTEM_SERVICES_INTRO_AR,
   SYSTEMS_AR,
   SYSTEMS_INTRO_AR,
   TEARDOWN_STEPS_AR,
@@ -22,6 +24,7 @@ import { ArabicCta, ArabicSectionHeader } from "./Layout";
 import { TechMarquee } from "../components/TechMarquee";
 import { CountUp } from "../components/CountUp";
 import { SystemsGrid } from "../components/SystemsGrid";
+import { SystemServices } from "../components/SystemServices";
 import portrait640 from "../../assets/portrait-640.webp";
 import portrait960 from "../../assets/portrait-960.webp";
 import portrait1280 from "../../assets/portrait-1280.webp";
@@ -177,7 +180,9 @@ export const ArabicHome = () => (
           ))}
         </div>
 
-        <div className="mt-8 max-w-prose" data-reveal>
+        <SystemServices intro={SYSTEM_SERVICES_INTRO_AR} services={SYSTEM_SERVICES_AR} rtl />
+
+        <div className="mt-12 max-w-prose" data-reveal>
           <h3 className="h-card">عن السعر</h3>
           <p className="mt-3 text-[15px] leading-[1.95] text-muted">{PRICING_NOTE_AR}</p>
         </div>
@@ -455,7 +460,7 @@ const ArabicSystems = () => (
         title="أنظمة ووكلاء ذكاء اصطناعي بنيتها من البداية إلى النهاية."
         body={SYSTEMS_INTRO_AR}
       />
-      <SystemsGrid systems={SYSTEMS_AR} rtl sourceLabel="اقرأ الكود" />
+      <SystemsGrid systems={SYSTEMS_AR} rtl caseLabel="كيف يعمل" />
     </div>
   </section>
 );
