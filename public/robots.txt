@@ -78,3 +78,5 @@ Sitemap: https://ibrahemahmed.com/sitemap.xml
 # Plain-language summaries for answer engines
 # https://ibrahemahmed.com/llms.txt
 # https://ibrahemahmed.com/ar/llms.txt
+# https://ibrahemahmed.com/llms-full.txt
+# https://ibrahemahmed.com/ar/llms-full.txt

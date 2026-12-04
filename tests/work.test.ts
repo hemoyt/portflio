@@ -1,9 +1,9 @@
 import { existsSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { SYSTEM_SERVICES, SYSTEMS } from "../src/config/content";
-import { SYSTEM_SERVICES_AR, SYSTEMS_AR } from "../src/config/content.ar";
-import { WORK, type WorkCopy } from "../src/config/work";
+import { PRODUCTS, SYSTEM_SERVICES, SYSTEMS } from "../src/config/content";
+import { PRODUCTS_AR, SYSTEM_SERVICES_AR, SYSTEMS_AR } from "../src/config/content.ar";
+import { WORK, workInGroup, type WorkCopy } from "../src/config/work";
 import { dimensions } from "./helpers/image";
 
 const publicDir = path.resolve(__dirname, "../public");
@@ -11,6 +11,7 @@ const publicDir = path.resolve(__dirname, "../public");
 const filled = (copy: WorkCopy) => {
   expect(copy.kind.trim()).not.toBe("");
   expect(copy.summary.trim()).not.toBe("");
+  expect(copy.status.trim()).not.toBe("");
   expect(copy.problem.length).toBeGreaterThan(0);
   expect(copy.useCase.who.trim()).not.toBe("");
   expect(copy.useCase.steps.length).toBeGreaterThan(0);
@@ -26,10 +27,28 @@ describe("case studies", () => {
     expect(new Set(slugs).size).toBe(slugs.length);
   });
 
-  it("covers every system on the homepage, in both languages", () => {
-    const slugs = WORK.map((work) => work.slug).sort();
-    expect(SYSTEMS.map((system) => system.slug).sort()).toEqual(slugs);
-    expect(SYSTEMS_AR.map((system) => system.slug).sort()).toEqual(slugs);
+  it("puts every case study in a known group", () => {
+    for (const work of WORK) expect(["system", "product"]).toContain(work.group);
+    expect(workInGroup("system").length + workInGroup("product").length).toBe(WORK.length);
+  });
+
+  it("covers every system on the homepage, in both languages, in the same order", () => {
+    const slugs = workInGroup("system").map((work) => work.slug);
+    expect(SYSTEMS.map((system) => system.slug)).toEqual(slugs);
+    expect(SYSTEMS_AR.map((system) => system.slug)).toEqual(slugs);
+  });
+
+  it("covers every product on the homepage, in both languages, in the same order", () => {
+    const slugs = workInGroup("product").map((work) => work.slug);
+    expect(PRODUCTS.map((product) => product.slug)).toEqual(slugs);
+    expect(PRODUCTS_AR.map((product) => product.slug)).toEqual(slugs);
+  });
+
+  it("gives every product an application category, and a live link only where it is https", () => {
+    for (const work of workInGroup("product")) {
+      expect(work.category).toMatch(/Application$/);
+      if (work.live) expect(work.live).toMatch(/^https:\/\//);
+    }
   });
 
   it("links each ready-built service to a case study that names it back", () => {

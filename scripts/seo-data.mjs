@@ -400,29 +400,64 @@ const graphFor = (page) => {
   ];
 
   // A case study is about one piece of software, published with its source.
+  // A product is also an application people use, so it gets a
+  // SoftwareApplication node as the page's subject, built from that source.
   if (page.work) {
     const work = page.work;
     const softwareId = `${url}#software`;
+    const sourceId = work.group === "product" ? `${url}#source` : softwareId;
+    const images = work.images.map((image) => ({
+      "@type": "ImageObject",
+      "@id": `${SITE}${image.file}`,
+      contentUrl: `${SITE}${image.file}`,
+      width: image.width,
+      height: image.height,
+      caption: image[locale],
+    }));
     graph[2].mainEntity = { "@id": softwareId };
     graph[2].about = { "@id": softwareId };
     graph[2].primaryImageOfPage = { "@id": `${SITE}${work.images[0].file}` };
+    graph[2].breadcrumb = { "@id": `${url}#breadcrumb` };
     graph.push({
       "@type": "SoftwareSourceCode",
-      "@id": softwareId,
+      "@id": sourceId,
       name: work.name,
       description: work[locale].summary,
       codeRepository: work.href,
       programmingLanguage: work.stack.filter((tag) => ["Python", "TypeScript"].includes(tag)),
       author: { "@id": PERSON_ID },
-      image: work.images.map((image) => ({
-        "@type": "ImageObject",
-        "@id": `${SITE}${image.file}`,
-        contentUrl: `${SITE}${image.file}`,
-        width: image.width,
-        height: image.height,
-        caption: image[locale],
-      })),
+      ...(work.group === "product" ? { targetProduct: { "@id": softwareId } } : { image: images }),
       inLanguage: locale,
+    });
+    if (work.group === "product") {
+      graph.push({
+        "@type": "SoftwareApplication",
+        "@id": softwareId,
+        name: work.name,
+        description: work[locale].summary,
+        applicationCategory: work.category,
+        operatingSystem: "Web",
+        ...(work.live ? { url: work.live } : {}),
+        sameAs: [work.href],
+        author: { "@id": PERSON_ID },
+        image: images,
+        inLanguage: locale,
+      });
+    }
+    const home = locale === "ar" ? `${SITE}/ar/` : `${SITE}/`;
+    const section = work.group === "product" ? "products" : "systems";
+    const sectionName = {
+      en: { products: "Products", systems: "Systems & agents" },
+      ar: { products: "المنتجات", systems: "الأنظمة والوكلاء" },
+    }[locale][section];
+    graph.push({
+      "@type": "BreadcrumbList",
+      "@id": `${url}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: locale === "ar" ? "الرئيسية" : "Home", item: home },
+        { "@type": "ListItem", position: 2, name: sectionName, item: `${home}#${section}` },
+        { "@type": "ListItem", position: 3, name: work.name, item: url },
+      ],
     });
   }
 
@@ -430,6 +465,20 @@ const graphFor = (page) => {
   // which is what answer engines quote from.
   if (page.path === "/" || page.path === "/ar/") {
     graph.push(...serviceNodes(locale));
+    // Every case study, so a crawler or answer engine reaching the homepage
+    // finds the page that explains each system and product.
+    graph.push({
+      "@type": "ItemList",
+      "@id": `${url}#case-studies`,
+      name: locale === "ar" ? "دراسات حالة للأنظمة والمنتجات" : "Case studies of systems and products",
+      itemListElement: WORK.map((work, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: work.name,
+        description: work[locale].kind,
+        url: locale === "ar" ? `${SITE}/ar/work/${work.slug}/` : `${SITE}/work/${work.slug}`,
+      })),
+    });
     graph.push({
       "@type": "FAQPage",
       "@id": `${url}#faq`,
@@ -580,4 +629,73 @@ ${alternates}${image}    <lastmod>${today}</lastmod>
 ${entries}
 </urlset>
 `;
+};
+
+/**
+ * Every case study as plain Markdown, one file per language, for answer
+ * engines that read /llms-full.txt. Built from work.json at build time, so it
+ * says exactly what the pages say.
+ */
+export const buildLlmsFull = (locale = "en") => {
+  const ar = locale === "ar";
+  const t = ar
+    ? {
+        title: "# إبراهيم أحمد — دراسات حالة الأنظمة والمنتجات",
+        intro:
+          "> النص الكامل لكل دراسة حالة على ibrahemahmed.com: المشكلة، ومثال استخدام، وكيف يعمل، والبنية، والحدود. كل ادعاء مأخوذ من مستودع المشروع نفسه. الملخص في https://ibrahemahmed.com/ar/llms.txt",
+        groups: { system: "## الأنظمة ووكلاء الذكاء الاصطناعي", product: "## المنتجات" },
+        page: "الصفحة",
+        source: "الكود",
+        live: "التطبيق",
+        status: "الحالة",
+        stack: "مبني بـ",
+        problem: "### المشكلة",
+        useCase: "### مثال استخدام",
+        how: "### كيف يعمل",
+        architecture: "### البنية",
+        limits: "### الحدود",
+        screenshots: "### لقطات الشاشة",
+      }
+    : {
+        title: "# Ibrahem Ahmed — case studies of systems and products",
+        intro:
+          "> The full text of every case study on ibrahemahmed.com: the problem, a use case, how it works, the architecture and the limits. Every claim comes from the project's own repository. Summary at https://ibrahemahmed.com/llms.txt",
+        groups: { system: "## Systems and AI agents", product: "## Products" },
+        page: "Page",
+        source: "Source",
+        live: "Live app",
+        status: "Status",
+        stack: "Built with",
+        problem: "### The problem",
+        useCase: "### Use case",
+        how: "### How it works",
+        architecture: "### Architecture",
+        limits: "### Limits",
+        screenshots: "### Screenshots",
+      };
+
+  const lines = [t.title, "", t.intro, ""];
+  for (const group of ["system", "product"]) {
+    lines.push(t.groups[group], "");
+    for (const work of WORK.filter((item) => item.group === group)) {
+      const copy = work[locale];
+      const page = ar ? `${SITE}/ar/work/${work.slug}/` : `${SITE}/work/${work.slug}`;
+      lines.push(`### ${work.name} — ${copy.kind}`, "", copy.summary, "");
+      lines.push(`- ${t.page}: ${page}`, `- ${t.source}: ${work.href}`);
+      if (work.live) lines.push(`- ${t.live}: ${work.live}`);
+      lines.push(`- ${t.status}: ${copy.status}`, `- ${t.stack}: ${work.stack.join(", ")}`, "");
+      lines.push(`#${t.problem}`, "", ...copy.problem.flatMap((p) => [p, ""]));
+      lines.push(`#${t.useCase}`, "", copy.useCase.who, "", ...copy.useCase.steps.map((s, i) => `${i + 1}. ${s}`), "");
+      lines.push(`#${t.how}`, "", ...copy.how.map((h) => `- ${h.title}: ${h.body}`), "");
+      lines.push(`#${t.architecture}`, "");
+      for (const layer of copy.architecture.layers) {
+        lines.push(`- ${layer.label}: ${layer.nodes.map((n) => `${n.name} (${n.detail})`).join("; ")}`);
+      }
+      lines.push(...copy.architecture.notes.map((n) => `- ${n}`), "");
+      lines.push(`#${t.limits}`, "", copy.limits, "");
+      lines.push(`#${t.screenshots}`, "", work.imageSource[locale], "");
+      lines.push(...work.images.map((image) => `- ${SITE}${image.file} — ${image[locale]}`), "");
+    }
+  }
+  return `${lines.join("\n").replace(/\n{3,}/g, "\n\n").trimEnd()}\n`;
 };

@@ -9,7 +9,7 @@
 import { mkdirSync, readFileSync, writeFileSync, rmSync, existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { buildSeoBlock, buildSitemap, PAGES } from "./seo-data.mjs";
+import { buildLlmsFull, buildSeoBlock, buildSitemap, PAGES } from "./seo-data.mjs";
 
 const dist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../dist");
 const serverEntry = path.join(dist, "server/entry-server.js");
@@ -60,7 +60,12 @@ for (const routePath of Object.keys(PAGES)) {
 // added to the site without appearing in the sitemap.
 writeFileSync(path.join(dist, "sitemap.xml"), buildSitemap());
 
+// The full text of every case study for answer engines, from the same source.
+writeFileSync(path.join(dist, "llms-full.txt"), buildLlmsFull("en"));
+mkdirSync(path.join(dist, "ar"), { recursive: true });
+writeFileSync(path.join(dist, "ar", "llms-full.txt"), buildLlmsFull("ar"));
+
 // The SSR bundle is only needed at build time; keep dist/ directly deployable.
 rmSync(path.join(dist, "server"), { recursive: true, force: true });
 
-console.log(`Prerendered ${count} routes and regenerated sitemap.xml`);
+console.log(`Prerendered ${count} routes and regenerated sitemap.xml and llms-full.txt`);

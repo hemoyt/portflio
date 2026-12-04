@@ -24,6 +24,7 @@ import { ArabicCta, ArabicSectionHeader } from "./Layout";
 import { TechMarquee } from "../components/TechMarquee";
 import { CountUp } from "../components/CountUp";
 import { SystemsGrid } from "../components/SystemsGrid";
+import { ProductGrid } from "../components/ProductGrid";
 import { SystemServices } from "../components/SystemServices";
 import portrait640 from "../../assets/portrait-640.webp";
 import portrait960 from "../../assets/portrait-960.webp";
@@ -466,9 +467,6 @@ const ArabicSystems = () => (
 );
 
 const ArabicProducts = () => {
-  const featured = PRODUCTS_AR.filter((item) => item.featured);
-  const other = PRODUCTS_AR.filter((item) => !item.featured);
-
   return (
     <section className="section border-b border-border bg-surface" id="products">
       <div className="shell">
@@ -482,56 +480,7 @@ const ArabicProducts = () => {
           body={PRODUCTS_INTRO_AR}
         />
 
-        <div className="mt-12 grid gap-5 lg:grid-cols-3">
-          {featured.map((item, index) => (
-            <a
-              key={item.name}
-              href={item.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="card group flex flex-col p-6 transition hover:-translate-y-1 hover:border-[var(--primary)] hover:shadow-lg"
-              data-reveal
-              style={{ "--reveal-delay": `${(index % 3) * 0.05}s` } as React.CSSProperties}
-            >
-              <span className="font-mono text-[12px] text-muted" dir="ltr">
-                {item.domain}
-              </span>
-              <h3 className="h-card mt-3 group-hover:text-[var(--primary)]" dir="ltr">
-                {item.name}
-              </h3>
-              <p className="mt-1.5 text-[13px] font-medium text-[var(--primary-strong)]">{item.kind}</p>
-              <p className="mt-3 text-[14px] leading-[1.9] text-muted">{item.body}</p>
-            </a>
-          ))}
-        </div>
-
-        {other.length > 0 && (
-          <div className="mt-10" data-reveal>
-            <h3 className="eyebrow">أُطلقت أيضاً</h3>
-            <ul
-              className={`mt-4 grid gap-px overflow-hidden rounded-xl border border-border bg-[var(--border)] ${other.length > 1 ? "sm:grid-cols-2" : "sm:max-w-md"}`}
-            >
-              {other.map((item) => (
-                <li key={item.name}>
-                  <a
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group flex h-full flex-col bg-[var(--background)] p-6 transition-colors hover:bg-[var(--primary-soft)]"
-                  >
-                    <span className="font-mono text-[12px] text-muted" dir="ltr">
-                      {item.domain}
-                    </span>
-                    <span className="h-card mt-2 group-hover:text-[var(--primary)]" dir="ltr">
-                      {item.name}
-                    </span>
-                    <span className="mt-1 text-[13px] text-muted">{item.kind}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
+        <ProductGrid products={PRODUCTS_AR} rtl alsoLabel="أُطلقت أيضاً" caseLabel="كيف يعمل" />
       </div>
     </section>
   );

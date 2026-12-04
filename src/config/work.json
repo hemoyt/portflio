@@ -1,5 +1,6 @@
 [
   {
+    "group": "system",
     "slug": "homing",
     "name": "Homing",
     "repo": "ibrahembuilds/homing-mail",
@@ -49,6 +50,7 @@
     "en": {
       "kind": "Self-hosted email outreach system",
       "summary": "Your own email server with outreach built in. Upload leads, let AI write each email, follow up automatically, and answer every reply from one inbox, on a server you own.",
+      "status": "Open source under MIT. Self-hosted; no public demo.",
       "problem": [
         "A small team that sells by email usually runs it on four separate things: a spreadsheet of leads, a sending tool, an inbox, and someone's memory for the follow-ups. Each tool charges per seat or per contact, and the leads, the mail and the replies end up in different companies' databases.",
         "The follow-up is where it breaks. It depends on someone remembering, and the replies land in a mailbox that is not connected to the list they came from."
@@ -172,6 +174,7 @@
     "ar": {
       "kind": "نظام بريد تسويقي تستضيفه بنفسك",
       "summary": "خادم بريد خاص بك مع حملات التواصل مدمجة فيه. ارفع قائمة العملاء المحتملين، ودع الذكاء الاصطناعي يكتب كل رسالة، وتابع تلقائياً، وأجب عن كل رد من صندوق وارد واحد، على خادم تملكه.",
+      "status": "مفتوح المصدر برخصة MIT. يُستضاف ذاتياً؛ لا نسخة تجريبية عامة.",
       "problem": [
         "الفريق الصغير الذي يبيع عبر البريد يدير ذلك عادةً بأربعة أشياء منفصلة: جدول بيانات للعملاء، وأداة إرسال، وصندوق بريد، وذاكرة شخص ما للمتابعات. كل أداة تُحاسب بالمقعد أو بجهة الاتصال، وتنتهي البيانات والرسائل والردود في قواعد بيانات شركات مختلفة.",
         "والمتابعة هي نقطة الانكسار: تعتمد على أن يتذكّر أحدهم، والردود تصل إلى صندوق غير مرتبط بالقائمة التي جاءت منها."
@@ -294,6 +297,7 @@
     }
   },
   {
+    "group": "system",
     "slug": "dm-ai-chat",
     "name": "DM AI Chat",
     "repo": "ibrahembuilds/DM-Chat-ai",
@@ -349,6 +353,7 @@
     "en": {
       "kind": "AI chat agents that answer, qualify and sell",
       "summary": "AI agents that answer, qualify and sell in your website chat: a setter that books calls, a support agent that answers from your business information, and a sales agent that shares the checkout link.",
+      "status": "Open source under MIT. Self-hosted; no public demo.",
       "problem": [
         "When a customer messages a small business, the reply waits until someone is free. Out of hours, nobody answers at all, and by the time someone does, the customer has often asked somewhere else.",
         "Generic chatbots do not fix it. They guess when they do not know, they cannot hand a conversation to a person, and they cannot book the call."
@@ -464,6 +469,7 @@
     "ar": {
       "kind": "وكلاء محادثة بالذكاء الاصطناعي يردّون ويؤهّلون ويبيعون",
       "summary": "وكلاء ذكاء اصطناعي يردّون ويؤهّلون ويبيعون في دردشة موقعك: وكيل يحجز المكالمات، ووكيل دعم يجيب من معلومات نشاطك، ووكيل مبيعات يرسل رابط الدفع.",
+      "status": "مفتوح المصدر برخصة MIT. يُستضاف ذاتياً؛ لا نسخة تجريبية عامة.",
       "problem": [
         "حين يراسل عميلٌ شركةً صغيرة، ينتظر الرد حتى يتفرّغ أحدهم. وخارج أوقات العمل لا يرد أحد أصلاً، وحين يأتي الرد يكون العميل قد سأل في مكان آخر في كثير من الأحيان.",
         "ولا تحل روبوتات الدردشة العامة ذلك: تخمّن حين لا تعرف، ولا تستطيع تحويل المحادثة إلى شخص، ولا تحجز المكالمة."
@@ -578,6 +584,7 @@
     }
   },
   {
+    "group": "system",
     "slug": "crewbot",
     "name": "CrewBot",
     "repo": "ibrahembuilds/CrewBot",
@@ -623,6 +630,7 @@
     "en": {
       "kind": "AI employee workspace for a business",
       "summary": "A Mentor learns your business, proposes a team of AI employees, and turns goals into tracked work: every task has an owner, a brief, a status and an output.",
+      "status": "Source on GitHub. Runs on your own computer; no public demo.",
       "problem": [
         "A founder without a team carries every role at once: research, offers, marketing, delivery. AI chat tools help one prompt at a time, but nothing remembers the business, owns a task, or passes finished work to the next step.",
         "And when an AI tool can post or send on its own, one bad output goes straight to a customer."
@@ -734,6 +742,7 @@
     "ar": {
       "kind": "مساحة عمل لموظفين بالذكاء الاصطناعي",
       "summary": "مرشد يتعرّف على نشاطك، ويقترح فريقاً من الموظفين بالذكاء الاصطناعي، ويحوّل الأهداف إلى عمل متابَع: لكل مهمة مسؤول ووصف وحالة ونتيجة.",
+      "status": "الكود على GitHub. يعمل على جهازك؛ لا نسخة تجريبية عامة.",
       "problem": [
         "المؤسس الذي لا فريق له يحمل كل الأدوار معاً: البحث والعروض والتسويق والتنفيذ. أدوات الدردشة بالذكاء الاصطناعي تساعد في طلب واحد في كل مرة، لكن لا شيء يتذكّر النشاط، أو يتولّى مهمة، أو يسلّم العمل المنجز للخطوة التالية.",
         "وحين تستطيع أداة ذكاء اصطناعي أن تنشر أو ترسل وحدها، يصل أي خطأ مباشرة إلى العميل."
@@ -844,6 +853,7 @@
     }
   },
   {
+    "group": "system",
     "slug": "scrapex",
     "name": "ScrapeX",
     "repo": "ibrahembuilds/ScrapeX",
@@ -883,6 +893,7 @@
     "en": {
       "kind": "Research agent for the web and social media",
       "summary": "Ask a question and watch it search the live web and 10 social platforms, then answer with numbered sources you can click. When a platform blocks access, it says so.",
+      "status": "Open source under MIT. Self-hosted; no public demo.",
       "problem": [
         "Keeping track of what people say about a product, a competitor or a market means checking the web, Reddit, X, YouTube and more, one at a time, or paying for several scraping services that each cover a few platforms.",
         "Chatbots that answer from the web often cannot show where a claim came from. When a site blocks them, some return nothing and some return something made up."
@@ -1005,6 +1016,7 @@
     "ar": {
       "kind": "وكيل بحث في الويب ومنصات التواصل",
       "summary": "اطرح سؤالاً وشاهده يبحث في الويب المباشر و10 منصات تواصل، ثم يجيب بمصادر مرقّمة يمكنك فتحها. وحين تحجب منصة الوصول، يقول ذلك.",
+      "status": "مفتوح المصدر برخصة MIT. يُستضاف ذاتياً؛ لا نسخة تجريبية عامة.",
       "problem": [
         "متابعة ما يقوله الناس عن منتج أو منافس أو سوق تعني تفقّد الويب وReddit وX وYouTube وغيرها واحداً تلو الآخر، أو الدفع لعدة خدمات جمع بيانات تغطي كل منها منصات قليلة.",
         "وروبوتات الدردشة التي تجيب من الويب لا تستطيع غالباً أن تُريك مصدر كل معلومة. وحين يحجبها موقع، يعيد بعضها لا شيء، ويعيد بعضها شيئاً مختلَقاً."
@@ -1126,6 +1138,7 @@
     }
   },
   {
+    "group": "system",
     "slug": "arda",
     "name": "ARDA",
     "repo": "ibrahembuilds/arda-agent",
@@ -1164,6 +1177,7 @@
     "en": {
       "kind": "Research and decision agent",
       "summary": "Gathers evidence, weighs sources against each other and settles conflicts, then gives a cited recommendation with a calibrated confidence, or refuses when the evidence does not support one.",
+      "status": "Source on GitHub. Built for a challenge; no public demo.",
       "problem": [
         "Most AI research tools always produce an answer. When sources disagree they effectively count votes, so two copies of the same article outvote one independent study, and a vendor's marketing page counts as much as research.",
         "A document can also contain instructions aimed at the AI itself. A model that follows them can be talked into a recommendation."
@@ -1286,6 +1300,7 @@
     "ar": {
       "kind": "وكيل بحث واتخاذ قرار",
       "summary": "يجمع الأدلة، ويوازن المصادر ببعضها ويحسم التعارض بينها، ثم يقدّم توصية موثّقة بالمصادر مع درجة ثقة معايَرة، أو يمتنع حين لا تدعمها الأدلة.",
+      "status": "الكود على GitHub. بُني لتحدٍّ؛ لا نسخة تجريبية عامة.",
       "problem": [
         "أغلب أدوات البحث بالذكاء الاصطناعي تعطي إجابة دائماً. وحين تختلف المصادر فهي تعدّ الأصوات عملياً، فتتغلّب نسختان من المقال نفسه على دراسة مستقلة واحدة، وتُحسب صفحة تسويق لمورّد كما يُحسب بحث.",
         "وقد يحتوي مستند على تعليمات موجّهة للذكاء الاصطناعي نفسه، فيُستدرج النموذج الذي يطيعها إلى توصية بعينها."
@@ -1404,6 +1419,1690 @@
         ]
       },
       "limits": "بُني ARDA لتحدٍّ برمجي. يبحث في مجموعة أدلة اصطناعية من 59 مستنداً تُولَّد في الذاكرة، لا في الويب المباشر. والناشرون والأرقام في الصور اختُلقت لذلك الاختبار، كما يذكر ملف README."
+    }
+  },
+  {
+    "group": "product",
+    "slug": "focusflow",
+    "name": "FocusFlow",
+    "repo": "ibrahembuilds/focusflow",
+    "href": "https://github.com/ibrahembuilds/focusflow",
+    "live": "https://focusflowai.site/",
+    "category": "ProductivityApplication",
+    "stack": [
+      "React",
+      "TypeScript",
+      "Supabase",
+      "MIT"
+    ],
+    "images": [
+      {
+        "file": "/work/focusflow/dashboard.webp",
+        "width": 1440,
+        "height": 900,
+        "en": "Dashboard: the daily streak, today's focus time and the tasks queued for today.",
+        "ar": "لوحة التحكم: سلسلة الأيام، ووقت التركيز اليوم، والمهام المجدولة لليوم."
+      },
+      {
+        "file": "/work/focusflow/ai-breakdown.webp",
+        "width": 1440,
+        "height": 900,
+        "en": "AI breakdown: describe a goal, answer a few questions, then keep the tasks that fit.",
+        "ar": "التقسيم بالذكاء الاصطناعي: اكتب هدفك، وأجب عن أسئلة قليلة، ثم احتفظ بالمهام المناسبة."
+      },
+      {
+        "file": "/work/focusflow/tasks.webp",
+        "width": 1440,
+        "height": 900,
+        "en": "Tasks with a priority, drag to reorder, and a focus session for each one.",
+        "ar": "المهام مع الأولوية، والسحب لإعادة الترتيب، وجلسة تركيز لكل مهمة."
+      },
+      {
+        "file": "/work/focusflow/timer.webp",
+        "width": 1440,
+        "height": 900,
+        "en": "The focus timer: pick a task and a session length, then start.",
+        "ar": "مؤقّت التركيز: اختر مهمة ومدة الجلسة، ثم ابدأ."
+      }
+    ],
+    "imageSource": {
+      "en": "Screenshots: FocusFlow running locally against a stand-in test backend, with a sample account and sample tasks. No AI output is shown.",
+      "ar": "الصور: FocusFlow يعمل محلياً مع خادم اختبار بديل، بحساب ومهام تجريبية. لا تظهر فيها مخرجات للذكاء الاصطناعي."
+    },
+    "en": {
+      "kind": "AI task planning and focus app",
+      "summary": "Type a goal, answer a few questions, and get a plan of tasks small enough to start today, with a focus timer, streaks and study circles.",
+      "status": "Live at focusflowai.site. Open source under MIT.",
+      "problem": [
+        "Most to-do apps assume you already know the steps. With a big goal, a thesis chapter or a product launch, the hard part is turning it into tasks small enough to start today.",
+        "The timer, the task list and the accountability usually live in three different apps, so the task you planned is not the task you time, and nobody sees whether you kept going."
+      ],
+      "useCase": {
+        "who": "A student or freelancer with one large goal and a habit of putting off the first step.",
+        "steps": [
+          "Type the goal: \"Finish the literature review chapter by Friday.\"",
+          "The AI asks a few short questions: the deadline, what is already done, how much time there is.",
+          "It returns a roadmap of tasks. The ones you keep go straight to the task list.",
+          "Pick the first task and start a 25-minute focus session on it.",
+          "The session counts toward the daily streak, which the study circle can see."
+        ]
+      },
+      "how": [
+        {
+          "title": "Break a goal down",
+          "body": "The AI asks clarifying questions, then splits the goal into projects and tasks. You choose which ones to keep."
+        },
+        {
+          "title": "Focus on one task",
+          "body": "A Pomodoro timer with 25, 45 or 60-minute sessions or a length you set, tied to the task you pick, with short breaks between."
+        },
+        {
+          "title": "Plan the week",
+          "body": "Tasks with a priority and drag-to-reorder, a calendar, and a weekly view of your focus sessions."
+        },
+        {
+          "title": "Keep going together",
+          "body": "Circles are joined with a six-character invite code and share streaks. A public profile at /u/username is optional."
+        },
+        {
+          "title": "Work offline",
+          "body": "Changes are queued on the device and sent when the connection returns, so work done offline is not lost."
+        }
+      ],
+      "architecture": {
+        "layers": [
+          {
+            "label": "App",
+            "nodes": [
+              {
+                "name": "Web app",
+                "detail": "React 19 and Vite, state in Zustand"
+              }
+            ]
+          },
+          {
+            "label": "AI",
+            "nodes": [
+              {
+                "name": "decompose",
+                "detail": "Edge function that turns a goal into tasks"
+              },
+              {
+                "name": "clarify",
+                "detail": "Edge function that asks the follow-up questions"
+              }
+            ]
+          },
+          {
+            "label": "Data",
+            "nodes": [
+              {
+                "name": "Supabase Auth",
+                "detail": "Email and Google sign-in"
+              },
+              {
+                "name": "Postgres",
+                "detail": "Tasks, sessions, profiles and circles, with row-level security"
+              }
+            ]
+          }
+        ],
+        "notes": [
+          "The AI key stays in the edge functions. The browser never sees it.",
+          "39 end-to-end tests run against a local stand-in for Supabase, plus SQL tests for the access policies."
+        ]
+      },
+      "limits": "The breakdown is only as good as the goal you type, and every breakdown is a call to a paid AI model, so the server needs an OpenAI key."
+    },
+    "ar": {
+      "kind": "تطبيق لتخطيط المهام والتركيز بالذكاء الاصطناعي",
+      "summary": "اكتب هدفك، وأجب عن أسئلة قليلة، واحصل على خطة من مهام صغيرة تبدأ بها اليوم، مع مؤقّت تركيز وسلسلة أيام ودوائر دراسة.",
+      "status": "يعمل على focusflowai.site. مفتوح المصدر برخصة MIT.",
+      "problem": [
+        "أغلب تطبيقات المهام تفترض أنك تعرف الخطوات مسبقاً. ومع هدف كبير مثل فصل من رسالة أو إطلاق منتج، الصعب هو تحويله إلى مهام صغيرة تكفي لتبدأ اليوم.",
+        "المؤقّت وقائمة المهام والمتابعة عادةً في ثلاثة تطبيقات مختلفة، فالمهمة التي خططت لها ليست المهمة التي تقيس وقتها، ولا يرى أحد إن كنت مستمراً."
+      ],
+      "useCase": {
+        "who": "طالب أو مستقل لديه هدف كبير واحد ويؤجّل الخطوة الأولى.",
+        "steps": [
+          "اكتب الهدف: «أنهِ فصل مراجعة الأدبيات قبل الجمعة».",
+          "يسأل الذكاء الاصطناعي أسئلة قصيرة: الموعد النهائي، وما أُنجز، والوقت المتاح.",
+          "يعيد خطة من المهام، وما تحتفظ به يذهب مباشرة إلى قائمة المهام.",
+          "اختر المهمة الأولى وابدأ عليها جلسة تركيز مدتها 25 دقيقة.",
+          "تُحسب الجلسة في سلسلة الأيام، وتراها دائرة الدراسة."
+        ]
+      },
+      "how": [
+        {
+          "title": "قسّم الهدف",
+          "body": "يطرح الذكاء الاصطناعي أسئلة توضيحية، ثم يقسّم الهدف إلى مشاريع ومهام، وأنت تختار ما تحتفظ به."
+        },
+        {
+          "title": "ركّز على مهمة واحدة",
+          "body": "مؤقّت بومودورو بجلسات 25 أو 45 أو 60 دقيقة أو مدة تحددها، مرتبط بالمهمة التي تختارها، مع استراحات قصيرة بينها."
+        },
+        {
+          "title": "خطّط للأسبوع",
+          "body": "مهام بأولوية وسحب لإعادة الترتيب، وتقويم، وعرض أسبوعي لجلسات تركيزك."
+        },
+        {
+          "title": "استمر مع غيرك",
+          "body": "الانضمام إلى الدوائر برمز دعوة من ستة أحرف، وتتشارك سلسلة الأيام. والملف العام على ‎/u/username اختياري."
+        },
+        {
+          "title": "اعمل دون اتصال",
+          "body": "تُحفظ التغييرات على الجهاز وتُرسل عند عودة الاتصال، فلا يضيع ما أنجزته دون اتصال."
+        }
+      ],
+      "architecture": {
+        "layers": [
+          {
+            "label": "التطبيق",
+            "nodes": [
+              {
+                "name": "Web app",
+                "detail": "React 19 وVite، والحالة في Zustand"
+              }
+            ]
+          },
+          {
+            "label": "الذكاء الاصطناعي",
+            "nodes": [
+              {
+                "name": "decompose",
+                "detail": "دالة على الحافة تحوّل الهدف إلى مهام"
+              },
+              {
+                "name": "clarify",
+                "detail": "دالة على الحافة تطرح أسئلة المتابعة"
+              }
+            ]
+          },
+          {
+            "label": "البيانات",
+            "nodes": [
+              {
+                "name": "Supabase Auth",
+                "detail": "الدخول بالبريد أو بحساب Google"
+              },
+              {
+                "name": "Postgres",
+                "detail": "المهام والجلسات والملفات والدوائر، مع أمان على مستوى الصف"
+              }
+            ]
+          }
+        ],
+        "notes": [
+          "مفتاح الذكاء الاصطناعي يبقى في الدوال على الحافة، ولا يراه المتصفح أبداً.",
+          "39 اختباراً شاملاً تعمل على بديل محلي لـ Supabase، إضافة إلى اختبارات SQL لسياسات الوصول."
+        ]
+      },
+      "limits": "جودة التقسيم بقدر وضوح الهدف الذي تكتبه، وكل تقسيم استدعاء لنموذج ذكاء اصطناعي مدفوع، فيحتاج الخادم مفتاح OpenAI."
+    }
+  },
+  {
+    "group": "product",
+    "slug": "ai-student",
+    "name": "AI Student",
+    "repo": "ibrahembuilds/ai-student",
+    "href": "https://github.com/ibrahembuilds/ai-student",
+    "live": "https://ai-student-omega.vercel.app/",
+    "category": "EducationalApplication",
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "Supabase",
+      "pgvector"
+    ],
+    "images": [
+      {
+        "file": "/work/ai-student/landing.webp",
+        "width": 1440,
+        "height": 900,
+        "en": "The landing page: 30 official textbooks, three middle school grades, answers from the books only.",
+        "ar": "الصفحة الرئيسية: 30 كتاباً رسمياً، وثلاثة صفوف متوسطة، وإجابات من الكتب فقط."
+      },
+      {
+        "file": "/work/ai-student/features.webp",
+        "width": 1280,
+        "height": 542,
+        "en": "Four tools: answers from the books only, tests across several books, ready-made drills and a saved progress board.",
+        "ar": "أربع أدوات: إجابات من الكتب فقط، واختبار أكثر من كتاب، وتدريبات جاهزة، ولوحة تقدّم محفوظة."
+      },
+      {
+        "file": "/work/ai-student/journey.webp",
+        "width": 1440,
+        "height": 492,
+        "en": "The student's path: choose a grade, pick one book or several, ask or generate drills, review results any time.",
+        "ar": "رحلة الطالب: اختر الصف، وحدد كتاباً أو عدة كتب، واسأل أو أنشئ تدريبات، وراجع نتائجك في أي وقت."
+      }
+    ],
+    "imageSource": {
+      "en": "Screenshots: the public pages of AI Student running locally. The tutor needs a signed-in student and AI keys, so no AI answer is shown.",
+      "ar": "الصور: الصفحات العامة من AI Student تعمل محلياً. المساعد يحتاج طالباً مسجّلاً ومفاتيح ذكاء اصطناعي، لذا لا تظهر فيها إجابة."
+    },
+    "en": {
+      "kind": "Curriculum-grounded AI tutor in Arabic",
+      "summary": "An Arabic AI tutor for Sudanese middle school students that answers only from their official textbooks, and turns the same pages into flashcards, quizzes, exams and summaries.",
+      "status": "Live demo at ai-student-omega.vercel.app. Source on GitHub.",
+      "problem": [
+        "General AI chatbots answer school questions from the whole internet. For a student in Sudan, that means answers that do not match the textbook, the terms the teacher uses, or what the exam asks.",
+        "Revision material is the other gap. Making flashcards and practice questions from a textbook by hand takes hours that most students and teachers do not have."
+      ],
+      "useCase": {
+        "who": "A middle school student in Sudan revising for an exam, or a teacher preparing revision material.",
+        "steps": [
+          "Choose the grade, then one textbook or several.",
+          "Ask a question in Arabic about a lesson.",
+          "The answer comes only from the selected books. If they do not contain it, the tutor says so instead of guessing.",
+          "Turn the same chapter into flashcards or multiple-choice questions.",
+          "Practise with an exam generated from the selected books."
+        ]
+      },
+      "how": [
+        {
+          "title": "Load the curriculum",
+          "body": "30 official textbooks across the three middle school grades are uploaded as PDFs, split into overlapping passages and indexed."
+        },
+        {
+          "title": "Find the right pages",
+          "body": "Each question searches only the books the student selected, combining search by meaning with search by keyword."
+        },
+        {
+          "title": "Answer from the book",
+          "body": "The model is told to answer only from those passages. When they do not hold the answer, it replies that the information is not in the selected book."
+        },
+        {
+          "title": "Revise",
+          "body": "Flashcards, multiple-choice questions, exams and summaries are generated from the same passages."
+        },
+        {
+          "title": "Manage the books",
+          "body": "An admin uploads and reprocesses books. AI requests are rate limited for each student."
+        }
+      ],
+      "architecture": {
+        "layers": [
+          {
+            "label": "App",
+            "nodes": [
+              {
+                "name": "Next.js 15",
+                "detail": "Student pages, admin pages and API routes"
+              }
+            ]
+          },
+          {
+            "label": "Retrieval",
+            "nodes": [
+              {
+                "name": "Embeddings",
+                "detail": "Gemini embeddings, with fallback providers"
+              },
+              {
+                "name": "pgvector",
+                "detail": "Passages and vectors in Postgres, searched per selected book"
+              }
+            ]
+          },
+          {
+            "label": "Generation",
+            "nodes": [
+              {
+                "name": "OpenRouter",
+                "detail": "The chat model that writes answers and revision material"
+              }
+            ]
+          },
+          {
+            "label": "Data",
+            "nodes": [
+              {
+                "name": "Supabase",
+                "detail": "Sign-in, Postgres, and storage for the PDFs"
+              }
+            ]
+          }
+        ],
+        "notes": [
+          "Passages are 1,200 characters with a 200-character overlap, so an answer that spans two passages is not cut in half.",
+          "AI requests are limited to 12 a minute per student by default."
+        ]
+      },
+      "limits": "Grounding reduces wrong answers but does not remove them: the search can still pick the wrong passage. The repository has no automated tests; its checks are type checking, linting and a deploy check."
+    },
+    "ar": {
+      "kind": "مساعد تعليمي بالذكاء الاصطناعي مستند إلى المنهج",
+      "summary": "مساعد تعليمي بالعربية لطلاب المرحلة المتوسطة في السودان، يجيب من كتبهم الرسمية فقط، ويحوّل الصفحات نفسها إلى بطاقات مراجعة واختبارات قصيرة وامتحانات وملخصات.",
+      "status": "نسخة تجريبية على ai-student-omega.vercel.app. الكود على GitHub.",
+      "problem": [
+        "روبوتات الدردشة العامة تجيب عن أسئلة المدرسة من الإنترنت كله. وللطالب في السودان، يعني ذلك إجابات لا تطابق الكتاب ولا مصطلحات المعلم ولا ما يسأل عنه الامتحان.",
+        "مواد المراجعة هي الفجوة الأخرى. إعداد بطاقات وأسئلة تدريب من الكتاب يدوياً يأخذ ساعات لا يملكها أغلب الطلاب والمعلمين."
+      ],
+      "useCase": {
+        "who": "طالب في المرحلة المتوسطة في السودان يراجع لامتحان، أو معلم يجهّز مواد مراجعة.",
+        "steps": [
+          "اختر الصف، ثم كتاباً واحداً أو عدة كتب.",
+          "اسأل بالعربية عن درس.",
+          "تأتي الإجابة من الكتب المحددة فقط. وإن لم تكن فيها، يقول المساعد ذلك بدل أن يخمّن.",
+          "حوّل الفصل نفسه إلى بطاقات مراجعة أو أسئلة اختيار من متعدد.",
+          "تدرّب بامتحان يُنشأ من الكتب المحددة."
+        ]
+      },
+      "how": [
+        {
+          "title": "تحميل المنهج",
+          "body": "30 كتاباً رسمياً للصفوف المتوسطة الثلاثة تُرفع بصيغة PDF، وتُقسّم إلى مقاطع متداخلة وتُفهرس."
+        },
+        {
+          "title": "إيجاد الصفحات الصحيحة",
+          "body": "كل سؤال يبحث في الكتب التي اختارها الطالب فقط، بالجمع بين البحث بالمعنى والبحث بالكلمات."
+        },
+        {
+          "title": "الإجابة من الكتاب",
+          "body": "يُطلب من النموذج أن يجيب من تلك المقاطع فقط. وإن لم تحمل الإجابة، يردّ بأن المعلومة غير موجودة في الكتاب المحدد."
+        },
+        {
+          "title": "المراجعة",
+          "body": "بطاقات المراجعة وأسئلة الاختيار من متعدد والامتحانات والملخصات تُنشأ من المقاطع نفسها."
+        },
+        {
+          "title": "إدارة الكتب",
+          "body": "يرفع المشرف الكتب ويعيد معالجتها، وطلبات الذكاء الاصطناعي محدودة لكل طالب."
+        }
+      ],
+      "architecture": {
+        "layers": [
+          {
+            "label": "التطبيق",
+            "nodes": [
+              {
+                "name": "Next.js 15",
+                "detail": "صفحات الطالب وصفحات المشرف وواجهات API"
+              }
+            ]
+          },
+          {
+            "label": "الاسترجاع",
+            "nodes": [
+              {
+                "name": "Embeddings",
+                "detail": "تضمينات Gemini مع مزوّدين احتياطيين"
+              },
+              {
+                "name": "pgvector",
+                "detail": "المقاطع ومتجهاتها في Postgres، يُبحث فيها حسب الكتاب المحدد"
+              }
+            ]
+          },
+          {
+            "label": "التوليد",
+            "nodes": [
+              {
+                "name": "OpenRouter",
+                "detail": "نموذج الدردشة الذي يكتب الإجابات ومواد المراجعة"
+              }
+            ]
+          },
+          {
+            "label": "البيانات",
+            "nodes": [
+              {
+                "name": "Supabase",
+                "detail": "تسجيل الدخول وPostgres وتخزين ملفات PDF"
+              }
+            ]
+          }
+        ],
+        "notes": [
+          "طول المقطع 1200 حرف بتداخل 200 حرف، فلا تنقسم إجابة تمتد بين مقطعين.",
+          "طلبات الذكاء الاصطناعي محدودة افتراضياً بـ 12 طلباً في الدقيقة لكل طالب."
+        ]
+      },
+      "limits": "الاستناد إلى الكتاب يقلّل الإجابات الخاطئة ولا يلغيها: قد يختار البحث مقطعاً غير مناسب. لا توجد في المستودع اختبارات آلية؛ الفحوص هي فحص الأنواع والتدقيق وفحص النشر."
+    }
+  },
+  {
+    "group": "product",
+    "slug": "boltfy",
+    "name": "Boltfy",
+    "repo": "ibrahembuilds/boltfy",
+    "href": "https://github.com/ibrahembuilds/boltfy",
+    "live": "https://boltfy-five.vercel.app/",
+    "category": "BusinessApplication",
+    "stack": [
+      "React",
+      "TypeScript",
+      "Supabase",
+      "Resend"
+    ],
+    "images": [
+      {
+        "file": "/work/boltfy/builder.webp",
+        "width": 1440,
+        "height": 900,
+        "en": "The form builder: form settings on the left, the fields on the right.",
+        "ar": "منشئ النماذج: إعدادات النموذج في جهة، والحقول في الجهة الأخرى."
+      },
+      {
+        "file": "/work/boltfy/preview.webp",
+        "width": 1440,
+        "height": 900,
+        "en": "A preview of the same form before it is saved.",
+        "ar": "معاينة النموذج نفسه قبل حفظه."
+      },
+      {
+        "file": "/work/boltfy/campaign.webp",
+        "width": 1440,
+        "height": 900,
+        "en": "Writing a campaign: the subject, a body personalised with {{first_name}}, and a test send to yourself.",
+        "ar": "كتابة حملة: العنوان، ونص مخصّص بـ {{first_name}}، وإرسال تجريبي إلى نفسك."
+      }
+    ],
+    "imageSource": {
+      "en": "Screenshots: Boltfy running locally against a stand-in test backend, with a sample account and no real subscribers.",
+      "ar": "الصور: Boltfy يعمل محلياً مع خادم اختبار بديل، بحساب تجريبي ودون مشتركين حقيقيين."
+    },
+    "en": {
+      "kind": "Form builder and email newsletter tool",
+      "summary": "Build a signup form, embed it on any site, collect subscribers with their consent, and send them email campaigns from the same place.",
+      "status": "Live demo at boltfy-five.vercel.app. Source on GitHub.",
+      "problem": [
+        "A small business that collects signups usually pays for a form tool and a newsletter tool, then moves a spreadsheet between them. Subscribers fall out in the gap, and nobody is sure who agreed to be emailed.",
+        "Public forms also attract bots and floods of fake submissions, and an exported spreadsheet can carry formulas that run when someone opens it."
+      ],
+      "useCase": {
+        "who": "A workshop host, small shop or community that needs a waitlist or signup form and a simple newsletter.",
+        "steps": [
+          "Build a \"Workshop waitlist\" form with a name, an email and a dropdown.",
+          "Publish it at its own link, or embed it on the website.",
+          "Signups land in the subscriber list, with their consent recorded.",
+          "Write a campaign that greets each subscriber by first name, and send a test to yourself.",
+          "Send it. Every email carries an unsubscribe link that works in one click."
+        ]
+      },
+      "how": [
+        {
+          "title": "Build the form",
+          "body": "Text, email, phone, dropdown, checkbox and text area fields, with style and branding, and a preview before saving."
+        },
+        {
+          "title": "Collect safely",
+          "body": "Each form has its own page and an iframe embed. A hidden field and a timing check catch bots, and the server refuses more than 60 responses a minute for one form."
+        },
+        {
+          "title": "Keep the list",
+          "body": "Subscribers come from forms or from an import with consent. Responses export to CSV or PDF, with spreadsheet formulas neutralised."
+        },
+        {
+          "title": "Send campaigns",
+          "body": "Plain text or HTML, personalised with {{first_name}}, a test send first, then delivery in batches through Resend."
+        },
+        {
+          "title": "Respect unsubscribes",
+          "body": "One-click unsubscribe in every email and in the List-Unsubscribe header. Without a Resend key the app runs in dry-run mode and sends nothing."
+        }
+      ],
+      "architecture": {
+        "layers": [
+          {
+            "label": "App",
+            "nodes": [
+              {
+                "name": "Web app",
+                "detail": "React and Vite: builder, subscribers, campaigns"
+              },
+              {
+                "name": "Public form",
+                "detail": "Its own page and an iframe embed"
+              }
+            ]
+          },
+          {
+            "label": "Backend",
+            "nodes": [
+              {
+                "name": "Postgres",
+                "detail": "Supabase, with row-level security and database functions"
+              },
+              {
+                "name": "Edge functions",
+                "detail": "Sending email and deleting accounts"
+              }
+            ]
+          },
+          {
+            "label": "Email",
+            "nodes": [
+              {
+                "name": "Resend",
+                "detail": "Delivers campaigns and notifications"
+              }
+            ]
+          }
+        ],
+        "notes": [
+          "The flood limit is enforced on the server, not in the browser.",
+          "About 60 SQL assertions test the access rules and database functions, alongside unit tests, and run in CI."
+        ]
+      },
+      "limits": "Not built yet: open and click tracking, scheduled sends, double opt-in and bounce handling. Whether mail reaches the inbox depends on the sending domain set up in Resend."
+    },
+    "ar": {
+      "kind": "أداة لبناء النماذج والنشرات البريدية",
+      "summary": "ابنِ نموذج تسجيل، وضعه في أي موقع، واجمع المشتركين بموافقتهم، وأرسل إليهم حملات بريدية من المكان نفسه.",
+      "status": "نسخة تجريبية على boltfy-five.vercel.app. الكود على GitHub.",
+      "problem": [
+        "الشركة الصغيرة التي تجمع التسجيلات تدفع عادةً لأداة نماذج وأداة نشرات بريدية، ثم تنقل جدول بيانات بينهما. يسقط مشتركون في الفجوة، ولا أحد متأكد من وافق على استلام البريد.",
+        "والنماذج العامة تجذب الروبوتات وسيلاً من التسجيلات المزيفة، وقد يحمل جدول البيانات المُصدَّر صيغاً تعمل عند فتحه."
+      ],
+      "useCase": {
+        "who": "منظّم ورش أو متجر صغير أو مجتمع يحتاج قائمة انتظار أو نموذج تسجيل ونشرة بريدية بسيطة.",
+        "steps": [
+          "ابنِ نموذج «قائمة انتظار الورشة» بالاسم والبريد وقائمة منسدلة.",
+          "انشره على رابطه الخاص، أو ضعه داخل موقعك.",
+          "تصل التسجيلات إلى قائمة المشتركين مع تسجيل موافقتهم.",
+          "اكتب حملة تحيّي كل مشترك باسمه الأول، وأرسل نسخة تجريبية إلى نفسك.",
+          "أرسلها. كل رسالة تحمل رابط إلغاء اشتراك يعمل بنقرة واحدة."
+        ]
+      },
+      "how": [
+        {
+          "title": "ابنِ النموذج",
+          "body": "حقول نص وبريد وهاتف وقائمة منسدلة ومربع اختيار ونص طويل، مع التنسيق والهوية، ومعاينة قبل الحفظ."
+        },
+        {
+          "title": "اجمع بأمان",
+          "body": "لكل نموذج صفحته الخاصة وكود تضمين iframe. حقل مخفي وفحص للتوقيت يكشفان الروبوتات، ويرفض الخادم أكثر من 60 رداً في الدقيقة للنموذج الواحد."
+        },
+        {
+          "title": "احفظ القائمة",
+          "body": "المشتركون من النماذج أو من استيراد بموافقتهم. الردود تُصدَّر بصيغة CSV أو PDF مع تعطيل صيغ جداول البيانات."
+        },
+        {
+          "title": "أرسل الحملات",
+          "body": "نص عادي أو HTML، مخصّص بـ {{first_name}}، وإرسال تجريبي أولاً، ثم التسليم على دفعات عبر Resend."
+        },
+        {
+          "title": "احترم إلغاء الاشتراك",
+          "body": "إلغاء بنقرة واحدة في كل رسالة وفي ترويسة List-Unsubscribe. ودون مفتاح Resend يعمل التطبيق في وضع التجربة ولا يرسل شيئاً."
+        }
+      ],
+      "architecture": {
+        "layers": [
+          {
+            "label": "التطبيق",
+            "nodes": [
+              {
+                "name": "Web app",
+                "detail": "React وVite: المنشئ والمشتركون والحملات"
+              },
+              {
+                "name": "Public form",
+                "detail": "صفحة خاصة وكود تضمين iframe"
+              }
+            ]
+          },
+          {
+            "label": "الخادم",
+            "nodes": [
+              {
+                "name": "Postgres",
+                "detail": "Supabase، مع أمان على مستوى الصف ودوال قاعدة البيانات"
+              },
+              {
+                "name": "Edge functions",
+                "detail": "إرسال البريد وحذف الحسابات"
+              }
+            ]
+          },
+          {
+            "label": "البريد",
+            "nodes": [
+              {
+                "name": "Resend",
+                "detail": "يسلّم الحملات والإشعارات"
+              }
+            ]
+          }
+        ],
+        "notes": [
+          "حد الردود يُطبَّق على الخادم، لا في المتصفح.",
+          "نحو 60 فحصاً بلغة SQL تختبر قواعد الوصول ودوال قاعدة البيانات، إلى جانب اختبارات الوحدة، وتعمل في CI."
+        ]
+      },
+      "limits": "لم يُبنَ بعد: تتبّع الفتح والنقر، والإرسال المجدول، والتأكيد المزدوج للاشتراك، ومعالجة الرسائل المرتدة. ووصول البريد إلى صندوق الوارد يعتمد على نطاق الإرسال المُعدّ في Resend."
+    }
+  },
+  {
+    "group": "product",
+    "slug": "truthcheck",
+    "name": "TruthCheck",
+    "repo": "ibrahembuilds/TruthCheck",
+    "href": "https://github.com/ibrahembuilds/TruthCheck",
+    "live": "https://truth-check-eta.vercel.app/",
+    "category": "ReferenceApplication",
+    "stack": [
+      "TanStack Start",
+      "React",
+      "TypeScript"
+    ],
+    "images": [
+      {
+        "file": "/work/truthcheck/claim.webp",
+        "width": 1440,
+        "height": 740,
+        "en": "A claim pasted into the text tab, ready to check.",
+        "ar": "ادعاء مُلصق في تبويب النص، جاهز للتحقق."
+      },
+      {
+        "file": "/work/truthcheck/document.webp",
+        "width": 1440,
+        "height": 740,
+        "en": "The document tab: drop a PDF, Word or text file.",
+        "ar": "تبويب المستند: أسقط ملف PDF أو Word أو ملفاً نصياً."
+      }
+    ],
+    "imageSource": {
+      "en": "Screenshots: the input screens of TruthCheck running locally. A real verdict needs paid search and AI keys, so none is shown here.",
+      "ar": "الصور: شاشات الإدخال في TruthCheck يعمل محلياً. الحكم الحقيقي يحتاج مفاتيح بحث وذكاء اصطناعي مدفوعة، لذا لا يظهر هنا."
+    },
+    "en": {
+      "kind": "Evidence-first fact-checking tool",
+      "summary": "Paste a claim, a link, an image or a document. TruthCheck searches the web for evidence and returns a verdict with its sources, which you can export as a PDF.",
+      "status": "Live demo at truth-check-eta.vercel.app. Source on GitHub.",
+      "problem": [
+        "When a claim spreads, most people check it by asking a chatbot, which answers from memory and often without a source you can open.",
+        "Claims also arrive as screenshots, links and PDFs rather than neat sentences, so checking one starts with pulling the claim out by hand."
+      ],
+      "useCase": {
+        "who": "A journalist, researcher or teacher, or anyone about to share something they have not checked.",
+        "steps": [
+          "Paste \"Drinking coffee stunts children's growth.\"",
+          "TruthCheck pulls out the claim and searches the web for evidence.",
+          "The model weighs the sources and returns one of five verdicts.",
+          "Read the reasoning and open each source it used.",
+          "Export the verdict card as a PDF to share."
+        ]
+      },
+      "how": [
+        {
+          "title": "Take any input",
+          "body": "Text, a link, an image or a document. PDF and Word files are converted to text before the claim is extracted."
+        },
+        {
+          "title": "Search for evidence",
+          "body": "Tavily web search finds current sources for the claim."
+        },
+        {
+          "title": "Weigh it",
+          "body": "An OpenAI model returns a structured verdict, True, False, Misleading, Partly True or Unverified, with its reasoning, word-for-word quotes for and against the claim, and the sources."
+        },
+        {
+          "title": "Check images",
+          "body": "An optional check through Hive estimates whether an image was made by AI."
+        },
+        {
+          "title": "Share it",
+          "body": "The verdict card exports as a PDF."
+        }
+      ],
+      "architecture": {
+        "layers": [
+          {
+            "label": "App",
+            "nodes": [
+              {
+                "name": "TanStack Start",
+                "detail": "React 19 pages and server routes"
+              }
+            ]
+          },
+          {
+            "label": "Server routes",
+            "nodes": [
+              {
+                "name": "/api/tavily",
+                "detail": "Web search"
+              },
+              {
+                "name": "/api/openai",
+                "detail": "Claim extraction and the verdict"
+              },
+              {
+                "name": "/api/hive-detect",
+                "detail": "Optional AI-image check"
+              }
+            ]
+          },
+          {
+            "label": "Output",
+            "nodes": [
+              {
+                "name": "Verdict card",
+                "detail": "Verdict, reasoning and sources, exported as a PDF"
+              }
+            ]
+          }
+        ],
+        "notes": [
+          "API keys live only in the server routes. The browser never holds them.",
+          "Requests are not stored."
+        ]
+      },
+      "limits": "A verdict is a model's reading of what the search returned, not a final ruling: open the sources before you rely on it. Every check costs paid API calls, and the repository has no automated tests."
+    },
+    "ar": {
+      "kind": "أداة تحقّق من الأخبار تبدأ بالأدلة",
+      "summary": "ألصق ادعاءً أو رابطاً أو صورة أو مستنداً. يبحث TruthCheck في الويب عن أدلة ويعيد حكماً مع مصادره، ويمكنك تصديره بصيغة PDF.",
+      "status": "نسخة تجريبية على truth-check-eta.vercel.app. الكود على GitHub.",
+      "problem": [
+        "حين ينتشر ادعاء، يتحقق منه أغلب الناس بسؤال روبوت دردشة يجيب من ذاكرته، وغالباً دون مصدر يمكن فتحه.",
+        "والادعاءات تصل كلقطات شاشة وروابط وملفات PDF لا كجمل مرتبة، فيبدأ التحقق باستخراج الادعاء يدوياً."
+      ],
+      "useCase": {
+        "who": "صحفي أو باحث أو معلم، أو أي شخص على وشك مشاركة شيء لم يتحقق منه.",
+        "steps": [
+          "ألصق: «شرب القهوة يعيق نمو الأطفال».",
+          "يستخرج TruthCheck الادعاء ويبحث في الويب عن أدلة.",
+          "يوازن النموذج المصادر ويعيد واحداً من خمسة أحكام.",
+          "اقرأ التعليل وافتح كل مصدر استخدمه.",
+          "صدّر بطاقة الحكم بصيغة PDF لمشاركتها."
+        ]
+      },
+      "how": [
+        {
+          "title": "أي مُدخل",
+          "body": "نص أو رابط أو صورة أو مستند. ملفات PDF وWord تُحوَّل إلى نص قبل استخراج الادعاء."
+        },
+        {
+          "title": "البحث عن أدلة",
+          "body": "بحث Tavily في الويب يجد مصادر حديثة للادعاء."
+        },
+        {
+          "title": "الموازنة",
+          "body": "يعيد نموذج من OpenAI حكماً منظماً: صحيح أو خاطئ أو مضلل أو صحيح جزئياً أو غير مؤكد، مع التعليل، واقتباسات حرفية مع الادعاء وضده، والمصادر."
+        },
+        {
+          "title": "فحص الصور",
+          "body": "فحص اختياري عبر Hive يقدّر إن كانت الصورة مصنوعة بالذكاء الاصطناعي."
+        },
+        {
+          "title": "المشاركة",
+          "body": "تُصدَّر بطاقة الحكم بصيغة PDF."
+        }
+      ],
+      "architecture": {
+        "layers": [
+          {
+            "label": "التطبيق",
+            "nodes": [
+              {
+                "name": "TanStack Start",
+                "detail": "صفحات React 19 ومسارات على الخادم"
+              }
+            ]
+          },
+          {
+            "label": "مسارات الخادم",
+            "nodes": [
+              {
+                "name": "/api/tavily",
+                "detail": "البحث في الويب"
+              },
+              {
+                "name": "/api/openai",
+                "detail": "استخراج الادعاء والحكم"
+              },
+              {
+                "name": "/api/hive-detect",
+                "detail": "فحص اختياري للصور المولّدة"
+              }
+            ]
+          },
+          {
+            "label": "المُخرج",
+            "nodes": [
+              {
+                "name": "Verdict card",
+                "detail": "الحكم والتعليل والمصادر، تُصدَّر بصيغة PDF"
+              }
+            ]
+          }
+        ],
+        "notes": [
+          "مفاتيح API موجودة في مسارات الخادم فقط، ولا يحملها المتصفح أبداً.",
+          "لا تُخزَّن الطلبات."
+        ]
+      },
+      "limits": "الحكم قراءة نموذج لما أعاده البحث، لا قرار نهائي: افتح المصادر قبل أن تعتمد عليه. كل فحص يكلّف استدعاءات API مدفوعة، ولا توجد في المستودع اختبارات آلية."
+    }
+  },
+  {
+    "group": "product",
+    "slug": "carousel-studio",
+    "name": "Carousel Studio",
+    "repo": "ibrahembuilds/carousel-studio",
+    "href": "https://github.com/ibrahembuilds/carousel-studio",
+    "category": "DesignApplication",
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "Konva",
+      "MIT"
+    ],
+    "images": [
+      {
+        "file": "/work/carousel-studio/templates.webp",
+        "width": 1440,
+        "height": 900,
+        "en": "Templates built around one job per slide: hook, problem, method, proof and reply.",
+        "ar": "قوالب مبنية على مهمة لكل شريحة: جذب، ومشكلة، وطريقة، ودليل، ورد."
+      },
+      {
+        "file": "/work/carousel-studio/brief.webp",
+        "width": 1440,
+        "height": 900,
+        "en": "The brief: choose the goal, then describe the topic, the reader and the next step.",
+        "ar": "الموجز: اختر الهدف، ثم صف الموضوع والقارئ والخطوة التالية."
+      },
+      {
+        "file": "/work/carousel-studio/editor.webp",
+        "width": 1440,
+        "height": 900,
+        "en": "The canvas editor with the five slides of the built-in example, ready to export.",
+        "ar": "محرّر اللوحة مع الشرائح الخمس للمثال المدمج، جاهزة للتصدير."
+      }
+    ],
+    "imageSource": {
+      "en": "Screenshots: Carousel Studio running locally with its built-in example. No AI-written slides are shown.",
+      "ar": "الصور: Carousel Studio يعمل محلياً بمثاله المدمج. لا تظهر فيها شرائح كتبها الذكاء الاصطناعي."
+    },
+    "en": {
+      "kind": "AI carousel builder for social media",
+      "summary": "Say what the carousel should get readers to do. AI writes the slides, you edit them on a canvas, and you export PNG, JPG, PDF or editable PowerPoint.",
+      "status": "Open source under MIT. Runs locally; no public demo.",
+      "problem": [
+        "A carousel post takes an afternoon: an outline, the copy for every slide, a layout in a design tool, then exports in the right size for each platform.",
+        "AI writing tools give you text but no slides, and design tools give you slides but no story. Moving between them is where the time goes."
+      ],
+      "useCase": {
+        "who": "A freelancer, consultant or small brand that posts carousels on LinkedIn or Instagram every week.",
+        "steps": [
+          "Choose the goal: get inquiries, earn saves or drive clicks.",
+          "Describe the topic, who it is for and what they should do next.",
+          "AI writes an outline, then the slides.",
+          "Edit text, shapes and images on the canvas.",
+          "Export PNG, JPG, PDF or editable PowerPoint, or plan it on the publishing calendar."
+        ]
+      },
+      "how": [
+        {
+          "title": "Start from the goal",
+          "body": "The brief begins with what readers should do, and templates give every slide a job: hook, problem, method, proof, reply."
+        },
+        {
+          "title": "Write with AI",
+          "body": "An outline first, then the copy, through OpenRouter, Anthropic or DeepSeek, whichever key you add."
+        },
+        {
+          "title": "Edit on a canvas",
+          "body": "Layers, text, shapes and images, sized for Instagram, LinkedIn, X, TikTok or Pinterest."
+        },
+        {
+          "title": "Export",
+          "body": "PNG, JPG, PDF, or a PowerPoint file in which every element stays editable."
+        },
+        {
+          "title": "Publish and connect",
+          "body": "A publishing calendar, direct posting to LinkedIn, and an MCP endpoint so an AI assistant can prepare and save carousels."
+        }
+      ],
+      "architecture": {
+        "layers": [
+          {
+            "label": "App",
+            "nodes": [
+              {
+                "name": "Next.js 16",
+                "detail": "Studio pages and API routes"
+              },
+              {
+                "name": "Canvas",
+                "detail": "The Konva editor"
+              }
+            ]
+          },
+          {
+            "label": "AI",
+            "nodes": [
+              {
+                "name": "Writer",
+                "detail": "OpenRouter, Anthropic or DeepSeek"
+              },
+              {
+                "name": "MCP server",
+                "detail": "Lists formats, prepares and saves carousels"
+              }
+            ]
+          },
+          {
+            "label": "Storage",
+            "nodes": [
+              {
+                "name": "Local",
+                "detail": "A workspace folder on your own disk"
+              },
+              {
+                "name": "Hosted",
+                "detail": "Postgres on Neon, deployed to Vercel or Cloudflare"
+              }
+            ]
+          },
+          {
+            "label": "Export",
+            "nodes": [
+              {
+                "name": "Files",
+                "detail": "PNG, JPG, PDF and editable PPTX"
+              }
+            ]
+          }
+        ],
+        "notes": [
+          "Run locally, projects, images and settings stay in a folder on your own computer. The hosted mode is for a team.",
+          "Open source under MIT."
+        ]
+      },
+      "limits": "There is no public demo, and AI writing needs your own provider key. Only LinkedIn posting is connected; for other platforms you export and upload. The repository has no automated tests."
+    },
+    "ar": {
+      "kind": "أداة لبناء منشورات Carousel بالذكاء الاصطناعي",
+      "summary": "قل ما الذي يجب أن يفعله القارئ بعد المنشور. يكتب الذكاء الاصطناعي الشرائح، وتعدّلها على لوحة، وتصدّرها بصيغة PNG أو JPG أو PDF أو PowerPoint قابل للتعديل.",
+      "status": "مفتوح المصدر برخصة MIT. يعمل محلياً؛ لا نسخة تجريبية عامة.",
+      "problem": [
+        "منشور Carousel يأخذ عصراً كاملاً: مخطط، ونص لكل شريحة، وتصميم في أداة تصميم، ثم تصدير بالمقاس الصحيح لكل منصة.",
+        "أدوات الكتابة بالذكاء الاصطناعي تعطيك نصاً بلا شرائح، وأدوات التصميم تعطيك شرائح بلا قصة، والوقت يضيع في التنقل بينهما."
+      ],
+      "useCase": {
+        "who": "مستقل أو مستشار أو علامة تجارية صغيرة تنشر Carousel على LinkedIn أو Instagram كل أسبوع.",
+        "steps": [
+          "اختر الهدف: استفسارات، أو حفظ المنشور، أو نقرات.",
+          "صف الموضوع، ولمن هو، وما الذي يجب أن يفعله القارئ بعده.",
+          "يكتب الذكاء الاصطناعي مخططاً، ثم الشرائح.",
+          "عدّل النصوص والأشكال والصور على اللوحة.",
+          "صدّر PNG أو JPG أو PDF أو PowerPoint قابلاً للتعديل، أو ضعه في تقويم النشر."
+        ]
+      },
+      "how": [
+        {
+          "title": "ابدأ من الهدف",
+          "body": "يبدأ الموجز بما يجب أن يفعله القارئ، والقوالب تعطي كل شريحة مهمة: جذب، مشكلة، طريقة، دليل، رد."
+        },
+        {
+          "title": "اكتب بالذكاء الاصطناعي",
+          "body": "مخطط أولاً ثم النص، عبر OpenRouter أو Anthropic أو DeepSeek، بحسب المفتاح الذي تضيفه."
+        },
+        {
+          "title": "عدّل على اللوحة",
+          "body": "طبقات ونصوص وأشكال وصور، بمقاسات Instagram وLinkedIn وX وTikTok وPinterest."
+        },
+        {
+          "title": "صدّر",
+          "body": "PNG أو JPG أو PDF، أو ملف PowerPoint يبقى فيه كل عنصر قابلاً للتعديل."
+        },
+        {
+          "title": "انشر واربط",
+          "body": "تقويم للنشر، ونشر مباشر على LinkedIn، ونقطة MCP ليجهّز مساعد ذكاء اصطناعي المنشورات ويحفظها."
+        }
+      ],
+      "architecture": {
+        "layers": [
+          {
+            "label": "التطبيق",
+            "nodes": [
+              {
+                "name": "Next.js 16",
+                "detail": "صفحات الاستوديو وواجهات API"
+              },
+              {
+                "name": "Canvas",
+                "detail": "محرّر Konva"
+              }
+            ]
+          },
+          {
+            "label": "الذكاء الاصطناعي",
+            "nodes": [
+              {
+                "name": "Writer",
+                "detail": "OpenRouter أو Anthropic أو DeepSeek"
+              },
+              {
+                "name": "MCP server",
+                "detail": "يعرض المقاسات ويجهّز المنشورات ويحفظها"
+              }
+            ]
+          },
+          {
+            "label": "التخزين",
+            "nodes": [
+              {
+                "name": "Local",
+                "detail": "مجلد عمل على قرصك"
+              },
+              {
+                "name": "Hosted",
+                "detail": "Postgres على Neon، منشور على Vercel أو Cloudflare"
+              }
+            ]
+          },
+          {
+            "label": "التصدير",
+            "nodes": [
+              {
+                "name": "Files",
+                "detail": "PNG وJPG وPDF وPPTX قابل للتعديل"
+              }
+            ]
+          }
+        ],
+        "notes": [
+          "عند التشغيل المحلي تبقى المشاريع والصور والإعدادات في مجلد على جهازك. والوضع المستضاف للفرق.",
+          "مفتوح المصدر برخصة MIT."
+        ]
+      },
+      "limits": "لا توجد نسخة تجريبية عامة، والكتابة بالذكاء الاصطناعي تحتاج مفتاحك الخاص. النشر المباشر متصل بـ LinkedIn فقط؛ وللمنصات الأخرى تصدّر ثم ترفع. ولا توجد في المستودع اختبارات آلية."
+    }
+  },
+  {
+    "group": "product",
+    "slug": "ai-web-builder",
+    "name": "AI Web Builder",
+    "repo": "ibrahembuilds/AI-web-builder-",
+    "href": "https://github.com/ibrahembuilds/AI-web-builder-",
+    "category": "DeveloperApplication",
+    "stack": [
+      "React",
+      "TypeScript",
+      "Supabase",
+      "MIT"
+    ],
+    "images": [
+      {
+        "file": "/work/ai-web-builder/brief.webp",
+        "width": 1440,
+        "height": 900,
+        "en": "Step one of the brief: describe the site, pick a type, add images if you want.",
+        "ar": "الخطوة الأولى من الموجز: صف الموقع، واختر نوعه، وأضف صوراً إن أردت."
+      },
+      {
+        "file": "/work/ai-web-builder/playground.webp",
+        "width": 1440,
+        "height": 900,
+        "en": "The playground: HTML, CSS and JavaScript on one side, a live preview on the other.",
+        "ar": "ساحة التجربة: HTML وCSS وJavaScript في جهة، ومعاينة مباشرة في الأخرى."
+      },
+      {
+        "file": "/work/ai-web-builder/dashboard.webp",
+        "width": 1440,
+        "height": 900,
+        "en": "The dashboard of a new account, before any project.",
+        "ar": "لوحة التحكم لحساب جديد، قبل أي مشروع."
+      }
+    ],
+    "imageSource": {
+      "en": "Screenshots: AI Web Builder running locally against a stand-in test backend, with a new, empty account. No generated site is shown.",
+      "ar": "الصور: AI Web Builder يعمل محلياً مع خادم اختبار بديل، بحساب جديد فارغ. لا يظهر فيها موقع مولَّد."
+    },
+    "en": {
+      "kind": "AI website generator with a code playground",
+      "summary": "Describe a website in plain words, pick a type and optional images, and get a page you can edit in a live HTML, CSS and JavaScript playground and download as plain files.",
+      "status": "Open source under MIT. No public demo.",
+      "problem": [
+        "A small business that needs a landing page faces a choice: a template that looks like everyone else's, or a developer it cannot justify for a one-page job.",
+        "Many AI site generators keep the result inside their own editor, so the owner cannot take the code elsewhere."
+      ],
+      "useCase": {
+        "who": "A founder, freelancer or small business that needs a first landing page and wants to own the code.",
+        "steps": [
+          "Describe the site: \"Landing page for a project management tool, dark tech feel, feature grid, pricing table, sign-up.\"",
+          "Pick the site type, such as SaaS, and optionally generate an AI hero image.",
+          "Generate the page.",
+          "Adjust the HTML, CSS and JavaScript in the playground, and preview it on desktop, tablet and mobile.",
+          "Export the files as a ZIP."
+        ]
+      },
+      "how": [
+        {
+          "title": "Brief in three steps",
+          "body": "Describe, details, launch. Only the description is required; the site type and images are optional."
+        },
+        {
+          "title": "Generate",
+          "body": "A server function sends the brief to the chosen text model from OpenAI, xAI or DeepSeek. A follow-up request edits the page and changes only what it asks for."
+        },
+        {
+          "title": "Add images",
+          "body": "Upload your own, or generate a hero image with AI that is saved to your image library."
+        },
+        {
+          "title": "Edit live",
+          "body": "A playground with HTML, CSS and JavaScript tabs, starter templates, and a preview that updates as you type."
+        },
+        {
+          "title": "Take the code",
+          "body": "Projects are saved to your account and export as a ZIP of plain files."
+        }
+      ],
+      "architecture": {
+        "layers": [
+          {
+            "label": "App",
+            "nodes": [
+              {
+                "name": "Web app",
+                "detail": "React 19, Vite and Tailwind"
+              }
+            ]
+          },
+          {
+            "label": "Server functions",
+            "nodes": [
+              {
+                "name": "generate",
+                "detail": "Writes the site"
+              },
+              {
+                "name": "generate-image",
+                "detail": "Creates the hero image"
+              },
+              {
+                "name": "auth-signup",
+                "detail": "Creates accounts"
+              }
+            ]
+          },
+          {
+            "label": "Data",
+            "nodes": [
+              {
+                "name": "Supabase",
+                "detail": "Sign-in and saved projects"
+              }
+            ]
+          }
+        ],
+        "notes": [
+          "Model keys stay in the server functions. The browser never sees them.",
+          "Open source under MIT."
+        ]
+      },
+      "limits": "There is no public demo, and generation needs your own model keys. A generated page is a first draft: review the copy, the links and the accessibility before you publish it."
+    },
+    "ar": {
+      "kind": "مولّد مواقع بالذكاء الاصطناعي مع ساحة لتجربة الكود",
+      "summary": "صف الموقع بكلمات عادية، واختر نوعه وصوراً إن أردت، واحصل على صفحة تعدّلها في ساحة HTML وCSS وJavaScript مباشرة وتنزّلها كملفات عادية.",
+      "status": "مفتوح المصدر برخصة MIT. لا نسخة تجريبية عامة.",
+      "problem": [
+        "الشركة الصغيرة التي تحتاج صفحة هبوط أمام خيارين: قالب يشبه مواقع الجميع، أو مطوّر لا تبرّر تكلفته لصفحة واحدة.",
+        "وكثير من مولّدات المواقع بالذكاء الاصطناعي تُبقي النتيجة داخل محرّرها، فلا يستطيع صاحب الموقع أخذ الكود إلى مكان آخر."
+      ],
+      "useCase": {
+        "who": "مؤسس أو مستقل أو شركة صغيرة تحتاج أول صفحة هبوط وتريد امتلاك الكود.",
+        "steps": [
+          "صف الموقع: «صفحة هبوط لأداة إدارة مشاريع، بطابع تقني داكن، وشبكة مزايا، وجدول أسعار، وتسجيل».",
+          "اختر نوع الموقع، مثل SaaS، وأنشئ صورة رئيسية بالذكاء الاصطناعي إن أردت.",
+          "أنشئ الصفحة.",
+          "عدّل HTML وCSS وJavaScript في ساحة التجربة، وعاينها على الحاسوب واللوحي والجوال.",
+          "صدّر الملفات في ملف ZIP."
+        ]
+      },
+      "how": [
+        {
+          "title": "موجز من ثلاث خطوات",
+          "body": "الوصف، ثم التفاصيل، ثم الإطلاق. الوصف وحده مطلوب؛ ونوع الموقع والصور اختيارية."
+        },
+        {
+          "title": "التوليد",
+          "body": "دالة على الخادم ترسل الموجز إلى نموذج النص المختار من OpenAI أو xAI أو DeepSeek. وطلب تعديل لاحق يغيّر الصفحة في ما يطلبه فقط."
+        },
+        {
+          "title": "إضافة الصور",
+          "body": "ارفع صورك، أو أنشئ صورة رئيسية بالذكاء الاصطناعي تُحفظ في مكتبة صورك."
+        },
+        {
+          "title": "التعديل المباشر",
+          "body": "ساحة تجربة بتبويبات HTML وCSS وJavaScript، وقوالب للبدء، ومعاينة تتحدث أثناء الكتابة."
+        },
+        {
+          "title": "خذ الكود",
+          "body": "تُحفظ المشاريع في حسابك وتُصدَّر كملف ZIP من ملفات عادية."
+        }
+      ],
+      "architecture": {
+        "layers": [
+          {
+            "label": "التطبيق",
+            "nodes": [
+              {
+                "name": "Web app",
+                "detail": "React 19 وVite وTailwind"
+              }
+            ]
+          },
+          {
+            "label": "دوال الخادم",
+            "nodes": [
+              {
+                "name": "generate",
+                "detail": "تكتب الموقع"
+              },
+              {
+                "name": "generate-image",
+                "detail": "تنشئ الصورة الرئيسية"
+              },
+              {
+                "name": "auth-signup",
+                "detail": "تنشئ الحسابات"
+              }
+            ]
+          },
+          {
+            "label": "البيانات",
+            "nodes": [
+              {
+                "name": "Supabase",
+                "detail": "تسجيل الدخول والمشاريع المحفوظة"
+              }
+            ]
+          }
+        ],
+        "notes": [
+          "مفاتيح النماذج تبقى في دوال الخادم، ولا يراها المتصفح أبداً.",
+          "مفتوح المصدر برخصة MIT."
+        ]
+      },
+      "limits": "لا توجد نسخة تجريبية عامة، والتوليد يحتاج مفاتيح النماذج الخاصة بك. والصفحة المولَّدة مسودة أولى: راجع النص والروابط وسهولة الوصول قبل نشرها."
+    }
+  },
+  {
+    "group": "product",
+    "slug": "grabbox",
+    "name": "GrabBox",
+    "repo": "ibrahembuilds/GrabBox",
+    "href": "https://github.com/ibrahembuilds/GrabBox",
+    "category": "UtilitiesApplication",
+    "stack": [
+      "Node.js",
+      "SQLite",
+      "No dependencies"
+    ],
+    "images": [
+      {
+        "file": "/work/grabbox/shared-page.webp",
+        "width": 1440,
+        "height": 900,
+        "en": "A shared page: a checklist, a password option, an edit lock and deletion after 48 hours.",
+        "ar": "صفحة مشتركة: قائمة مهام، وخيار كلمة مرور، وقفل للتعديل، وحذف بعد 48 ساعة."
+      },
+      {
+        "file": "/work/grabbox/studio.webp",
+        "width": 1440,
+        "height": 900,
+        "en": "The HTML studio: code on one side, a sandboxed preview and console on the other.",
+        "ar": "استوديو HTML: الكود في جهة، ومعاينة معزولة ووحدة تحكم في الأخرى."
+      },
+      {
+        "file": "/work/grabbox/vault.webp",
+        "width": 1440,
+        "height": 900,
+        "en": "The key vault, unlocked, with three placeholder keys for one app.",
+        "ar": "خزنة المفاتيح مفتوحة، وفيها ثلاثة مفاتيح وهمية لتطبيق واحد."
+      }
+    ],
+    "imageSource": {
+      "en": "Screenshots: GrabBox running locally. The vault holds placeholder keys, not real ones.",
+      "ar": "الصور: GrabBox يعمل محلياً. الخزنة تحوي مفاتيح وهمية، لا مفاتيح حقيقية."
+    },
+    "en": {
+      "kind": "Shared pages, an HTML studio and a key vault",
+      "summary": "One small server with three tools: pages you share with a link, an HTML studio with a live preview, and an encrypted vault for API keys. No account, no tracking, no dependencies.",
+      "status": "Source on GitHub. Runs on your own computer or server; no public demo.",
+      "problem": [
+        "Small, everyday jobs get scattered: a checklist pasted into a chat, a file sent through a transfer site, a snippet tried in a public playground, and API keys kept in a notes app.",
+        "Each of those services wants an account, shows ads or keeps the data, and keys in a notes app are one leak away from someone else's bill."
+      ],
+      "useCase": {
+        "who": "A developer or small team that wants to share notes and files quickly and keep API keys on their own machine.",
+        "steps": [
+          "Open a page called launch-checklist, write the list and attach a file.",
+          "Set a password, lock editing, and let it delete itself after 48 hours.",
+          "Send the link. The other person opens it without an account.",
+          "Try a snippet in the HTML studio with a live preview.",
+          "Unlock the vault and copy the project's keys as a .env file."
+        ]
+      },
+      "how": [
+        {
+          "title": "Share a page",
+          "body": "Tabs of text, up to 5 files of 100 MB each, an optional password and edit lock, and deletion after 48 hours by default."
+        },
+        {
+          "title": "Protect it",
+          "body": "Passwords are stored as scrypt hashes, with limits on repeated guesses. A save made from an out-of-date copy is refused, so two people do not overwrite each other."
+        },
+        {
+          "title": "Build in the studio",
+          "body": "HTML, CSS and JavaScript with a sandboxed preview and a console. Projects save in the browser."
+        },
+        {
+          "title": "Keep keys in the vault",
+          "body": "Encrypted with AES-256-GCM, using a key derived with PBKDF2-SHA256 at 600,000 rounds. It locks after 15 minutes idle and copies keys as .env or JSON."
+        }
+      ],
+      "architecture": {
+        "layers": [
+          {
+            "label": "Server",
+            "nodes": [
+              {
+                "name": "server.js",
+                "detail": "Node.js with no installed packages"
+              },
+              {
+                "name": "node:sqlite",
+                "detail": "Pages and file records"
+              }
+            ]
+          },
+          {
+            "label": "Browser",
+            "nodes": [
+              {
+                "name": "Studio",
+                "detail": "Sandboxed preview, saved in the browser"
+              },
+              {
+                "name": "Vault",
+                "detail": "Encrypted and stored in the browser, never sent to the server"
+              }
+            ]
+          }
+        ],
+        "notes": [
+          "GrabBox makes no requests to outside services.",
+          "21 automated tests run with Node's built-in test runner."
+        ]
+      },
+      "limits": "Page text and files are stored on the server without encryption, and a page without a password can be opened by anyone who guesses its name. Clearing browser data deletes the vault, so download a backup."
+    },
+    "ar": {
+      "kind": "صفحات مشتركة واستوديو HTML وخزنة مفاتيح",
+      "summary": "خادم صغير واحد بثلاث أدوات: صفحات تشاركها برابط، واستوديو HTML بمعاينة مباشرة، وخزنة مشفّرة لمفاتيح API. بلا حساب، وبلا تتبّع، وبلا اعتماديات.",
+      "status": "الكود على GitHub. يعمل على جهازك أو خادمك؛ لا نسخة تجريبية عامة.",
+      "problem": [
+        "المهام اليومية الصغيرة تتبعثر: قائمة مهام في محادثة، وملف عبر موقع نقل ملفات، ومقطع كود يُجرَّب في ساحة عامة، ومفاتيح API في تطبيق ملاحظات.",
+        "كل خدمة من هذه تطلب حساباً أو تعرض إعلانات أو تحتفظ بالبيانات، والمفاتيح في تطبيق ملاحظات على بُعد تسريب واحد من فاتورة يدفعها غيرك."
+      ],
+      "useCase": {
+        "who": "مطوّر أو فريق صغير يريد مشاركة الملاحظات والملفات بسرعة وإبقاء مفاتيح API على جهازه.",
+        "steps": [
+          "افتح صفحة باسم launch-checklist، واكتب القائمة وأرفق ملفاً.",
+          "ضع كلمة مرور، واقفل التعديل، واجعلها تُحذف تلقائياً بعد 48 ساعة.",
+          "أرسل الرابط، فيفتحه الطرف الآخر دون حساب.",
+          "جرّب مقطع كود في استوديو HTML بمعاينة مباشرة.",
+          "افتح الخزنة وانسخ مفاتيح المشروع كملف ‎.env."
+        ]
+      },
+      "how": [
+        {
+          "title": "شارك صفحة",
+          "body": "تبويبات نصية، وحتى 5 ملفات بحجم 100 ميغابايت لكل منها، وكلمة مرور وقفل تعديل اختياريان، وحذف بعد 48 ساعة افتراضياً."
+        },
+        {
+          "title": "احمِها",
+          "body": "كلمات المرور تُخزَّن كتجزئة scrypt مع حدود للمحاولات المتكررة. والحفظ من نسخة قديمة يُرفض، فلا يكتب شخصان فوق عمل بعضهما."
+        },
+        {
+          "title": "ابنِ في الاستوديو",
+          "body": "HTML وCSS وJavaScript بمعاينة معزولة ووحدة تحكم، والمشاريع تُحفظ في المتصفح."
+        },
+        {
+          "title": "احفظ المفاتيح في الخزنة",
+          "body": "تشفير AES-256-GCM بمفتاح مشتق عبر PBKDF2-SHA256 بـ 600,000 دورة. تُقفل بعد 15 دقيقة خمول، وتنسخ المفاتيح بصيغة ‎.env أو JSON."
+        }
+      ],
+      "architecture": {
+        "layers": [
+          {
+            "label": "الخادم",
+            "nodes": [
+              {
+                "name": "server.js",
+                "detail": "Node.js دون أي حزم مثبّتة"
+              },
+              {
+                "name": "node:sqlite",
+                "detail": "الصفحات وسجلات الملفات"
+              }
+            ]
+          },
+          {
+            "label": "المتصفح",
+            "nodes": [
+              {
+                "name": "Studio",
+                "detail": "معاينة معزولة، تُحفظ في المتصفح"
+              },
+              {
+                "name": "Vault",
+                "detail": "مشفّرة ومحفوظة في المتصفح، لا تُرسل إلى الخادم أبداً"
+              }
+            ]
+          }
+        ],
+        "notes": [
+          "لا يرسل GrabBox أي طلب إلى خدمات خارجية.",
+          "21 اختباراً آلياً تعمل بأداة الاختبار المدمجة في Node."
+        ]
+      },
+      "limits": "نص الصفحات والملفات يُخزَّن على الخادم دون تشفير، والصفحة بلا كلمة مرور يفتحها كل من يخمّن اسمها. ومسح بيانات المتصفح يحذف الخزنة، فنزّل نسخة احتياطية."
+    }
+  },
+  {
+    "group": "product",
+    "slug": "agencyos",
+    "name": "AgencyOS",
+    "repo": "ibrahembuilds/agencyos-firebase",
+    "href": "https://github.com/ibrahembuilds/agencyos-firebase",
+    "category": "BusinessApplication",
+    "stack": [
+      "React",
+      "TypeScript",
+      "Supabase"
+    ],
+    "images": [
+      {
+        "file": "/work/agencyos/dashboard.webp",
+        "width": 1440,
+        "height": 900,
+        "en": "The dashboard of a new install: revenue, clients, projects and tasks, all at zero.",
+        "ar": "لوحة التحكم بعد تثبيت جديد: الإيرادات والعملاء والمشاريع والمهام، كلها صفر."
+      },
+      {
+        "file": "/work/agencyos/branding.webp",
+        "width": 1440,
+        "height": 900,
+        "en": "Settings and branding: the logo, colour presets and a live preview.",
+        "ar": "الإعدادات والهوية: الشعار، وألوان جاهزة، ومعاينة مباشرة."
+      }
+    ],
+    "imageSource": {
+      "en": "Screenshots: AgencyOS running locally against a stand-in test backend, on a new, empty install.",
+      "ar": "الصور: AgencyOS يعمل محلياً مع خادم اختبار بديل، بعد تثبيت جديد فارغ."
+    },
+    "en": {
+      "kind": "Operating system for a small agency",
+      "summary": "One private workspace for an agency owner: leads, clients, projects, tasks, proposals, basic invoices and branding, on a Supabase project you own.",
+      "status": "Working MVP. Source on GitHub; no public demo.",
+      "problem": [
+        "A small agency runs on a CRM, a project tool, an invoicing app, a proposal tool and a folder of templates, each billed per seat, none sharing the same client record.",
+        "The owner copies the same client name, scope and price between tools, and still cannot see in one place what is paid, what is late and what comes next."
+      ],
+      "useCase": {
+        "who": "A solo agency owner or freelancer who wants one private workspace instead of five subscriptions.",
+        "steps": [
+          "Install it on your own Supabase project. The first account to sign up becomes the owner.",
+          "Put a lead form on the website; new enquiries arrive under Leads.",
+          "Turn a lead into a client, write a proposal from a template and open a project.",
+          "Track the tasks on the calendar and raise a basic invoice.",
+          "Export everything as JSON whenever you want."
+        ]
+      },
+      "how": [
+        {
+          "title": "Own the install",
+          "body": "One owner: the first account claims the workspace, and row-level security keeps every table private to it."
+        },
+        {
+          "title": "Win the work",
+          "body": "Leads, lead forms, clients, services, and proposals built from templates."
+        },
+        {
+          "title": "Do the work",
+          "body": "Projects, tasks and a calendar, with a dashboard of revenue, active clients and completed tasks."
+        },
+        {
+          "title": "Present and get paid",
+          "body": "Basic invoices, a portfolio, and brand settings for the logo and colours."
+        },
+        {
+          "title": "Leave any time",
+          "body": "A JSON export of all your data."
+        }
+      ],
+      "architecture": {
+        "layers": [
+          {
+            "label": "App",
+            "nodes": [
+              {
+                "name": "Web app",
+                "detail": "React and Vite, one module per area"
+              }
+            ]
+          },
+          {
+            "label": "Backend",
+            "nodes": [
+              {
+                "name": "Supabase Auth",
+                "detail": "Sign-in for the owner"
+              },
+              {
+                "name": "Postgres",
+                "detail": "Every module in one schema, with row-level security"
+              }
+            ]
+          },
+          {
+            "label": "Access",
+            "nodes": [
+              {
+                "name": "installation_owner_id",
+                "detail": "A database function that ties the workspace to its first account"
+              }
+            ]
+          }
+        ],
+        "notes": [
+          "The whole schema ships as one SQL migration.",
+          "CI runs linting, type checking and a build on every push and pull request."
+        ]
+      },
+      "limits": "A working MVP for one owner, not a multi-team product. Not built yet: e-signatures, online payments and calendar sync, and the automated tests on its roadmap are still to be written."
+    },
+    "ar": {
+      "kind": "نظام تشغيل لوكالة صغيرة",
+      "summary": "مساحة عمل خاصة واحدة لصاحب الوكالة: العملاء المحتملون والعملاء والمشاريع والمهام والعروض والفواتير البسيطة والهوية، على مشروع Supabase تملكه.",
+      "status": "نسخة أولى عاملة. الكود على GitHub؛ لا نسخة تجريبية عامة.",
+      "problem": [
+        "الوكالة الصغيرة تعمل على نظام CRM وأداة مشاريع وتطبيق فواتير وأداة عروض ومجلد قوالب، كلٌّ منها يُدفع عنه لكل مستخدم، ولا يتشاركون سجل العميل نفسه.",
+        "فينسخ صاحب الوكالة اسم العميل والنطاق والسعر بين الأدوات، ولا يزال لا يرى في مكان واحد ما دُفع وما تأخر وما التالي."
+      ],
+      "useCase": {
+        "who": "صاحب وكالة يعمل وحده أو مستقل يريد مساحة عمل خاصة واحدة بدل خمسة اشتراكات.",
+        "steps": [
+          "ثبّته على مشروع Supabase خاص بك. أول حساب يسجّل يصبح المالك.",
+          "ضع نموذج عملاء محتملين في موقعك؛ تصل الاستفسارات الجديدة إلى قسم العملاء المحتملين.",
+          "حوّل العميل المحتمل إلى عميل، واكتب عرضاً من قالب، وافتح مشروعاً.",
+          "تابع المهام على التقويم وأصدر فاتورة بسيطة.",
+          "صدّر كل شيء بصيغة JSON متى أردت."
+        ]
+      },
+      "how": [
+        {
+          "title": "امتلك التثبيت",
+          "body": "مالك واحد: أول حساب يستلم مساحة العمل، والأمان على مستوى الصف يُبقي كل جدول خاصاً به."
+        },
+        {
+          "title": "اكسب العمل",
+          "body": "العملاء المحتملون، ونماذجهم، والعملاء، والخدمات، وعروض مبنية من قوالب."
+        },
+        {
+          "title": "أنجز العمل",
+          "body": "مشاريع ومهام وتقويم، مع لوحة للإيرادات والعملاء النشطين والمهام المنجزة."
+        },
+        {
+          "title": "اعرض واحصل على أجرك",
+          "body": "فواتير بسيطة، ومعرض أعمال، وإعدادات للهوية من شعار وألوان."
+        },
+        {
+          "title": "غادر متى شئت",
+          "body": "تصدير كل بياناتك بصيغة JSON."
+        }
+      ],
+      "architecture": {
+        "layers": [
+          {
+            "label": "التطبيق",
+            "nodes": [
+              {
+                "name": "Web app",
+                "detail": "React وVite، وحدة لكل قسم"
+              }
+            ]
+          },
+          {
+            "label": "الخادم",
+            "nodes": [
+              {
+                "name": "Supabase Auth",
+                "detail": "تسجيل دخول المالك"
+              },
+              {
+                "name": "Postgres",
+                "detail": "كل الوحدات في مخطط واحد، مع أمان على مستوى الصف"
+              }
+            ]
+          },
+          {
+            "label": "الصلاحيات",
+            "nodes": [
+              {
+                "name": "installation_owner_id",
+                "detail": "دالة في قاعدة البيانات تربط مساحة العمل بأول حساب"
+              }
+            ]
+          }
+        ],
+        "notes": [
+          "المخطط كله يأتي في ملف ترحيل SQL واحد.",
+          "يشغّل CI التدقيق وفحص الأنواع والبناء مع كل دفع وطلب دمج."
+        ]
+      },
+      "limits": "نسخة أولى عاملة لمالك واحد، لا منتج لفرق متعددة. لم يُبنَ بعد: التوقيع الإلكتروني والدفع الإلكتروني ومزامنة التقويم، والاختبارات الآلية المذكورة في خطته لم تُكتب بعد."
     }
   }
 ]
