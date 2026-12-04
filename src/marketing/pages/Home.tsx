@@ -14,6 +14,8 @@ import {
   PRODUCTS,
   PRODUCTS_INTRO,
   SERVICES,
+  SYSTEM_SERVICES,
+  SYSTEM_SERVICES_INTRO,
   SYSTEMS,
   SYSTEMS_INTRO,
   TEARDOWN_STEPS,
@@ -22,6 +24,7 @@ import { SectionHeader } from "../components/Section";
 import { TechMarquee } from "../components/TechMarquee";
 import { CountUp } from "../components/CountUp";
 import { SystemsGrid } from "../components/SystemsGrid";
+import { SystemServices } from "../components/SystemServices";
 import portrait640 from "../../assets/portrait-640.webp";
 import portrait960 from "../../assets/portrait-960.webp";
 import portrait1280 from "../../assets/portrait-1280.webp";
@@ -245,7 +248,7 @@ const Systems = () => (
   <section className="section border-b border-border" id="systems">
     <div className="shell">
       <SectionHeader eyebrow="Systems & agents" title="Systems and AI agents I built end to end." body={SYSTEMS_INTRO} />
-      <SystemsGrid systems={SYSTEMS} sourceLabel="Read the source" />
+      <SystemsGrid systems={SYSTEMS} caseLabel="How it works" />
     </div>
   </section>
 );
@@ -384,7 +387,9 @@ const Offers = () => (
         ))}
       </div>
 
-      <div className="mt-8 max-w-prose" data-reveal>
+      <SystemServices intro={SYSTEM_SERVICES_INTRO} services={SYSTEM_SERVICES} />
+
+      <div className="mt-12 max-w-prose" data-reveal>
         <h3 className="h-card">On price</h3>
         <p className="mt-3 text-[15px] leading-relaxed text-muted">{PRICING_NOTE}</p>
       </div>

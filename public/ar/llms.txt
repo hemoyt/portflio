@@ -10,8 +10,9 @@
 
 - https://ibrahemahmed.com/ar/#experience — الخبرة والخلفية ولمن هذا مناسب
 - https://ibrahemahmed.com/ar/#projects — أنظمة عملاء مُسلَّمة وكود عام
+- https://ibrahemahmed.com/ar/#systems — أنظمة ووكلاء ذكاء اصطناعي بناها، لكل منها دراسة حالة
 - https://ibrahemahmed.com/ar/#products — منتجاته الخاصة، مبنية ومُطلَقة باستقلالية
-- https://ibrahemahmed.com/ar/#services — الخدمات الأربع
+- https://ibrahemahmed.com/ar/#services — الخدمات الأربع، ونظامان من أنظمته يُثبَّتان لشركة واحدة
 - https://ibrahemahmed.com/ar/#how-i-work — طريقة العمل: الرسم، التسعير، البناء، التسليم
 - https://ibrahemahmed.com/ar/#faq — أسئلة يطرحها أصحاب الشركات
 
@@ -57,6 +58,11 @@
 3. جولة الأتمتة — ربط الأنظمة الحالية لإيقاف النسخ اليدوي والمتابعة المتكررة، مع دليل تشغيل. https://ibrahemahmed.com/ar/#automation-sprint
 4. خطة الرعاية — مراقبة وإصلاحات وتعديلات صغيرة وتحسين واحد شهرياً، بعد البناء. https://ibrahemahmed.com/ar/#care-plan
 
+أنظمة جاهزة، تُثبَّت على حسابات باسم العميل:
+
+5. نظام التواصل البريدي (Homing) — تثبيت Homing على خادم ونطاق باسم العميل، وإعداد SPF وDKIM وDMARC وفحصها، وكتابة العرض وأول تسلسل رسائل مع العميل، وجولة تعريفية للفريق ودليل تشغيل. https://ibrahemahmed.com/ar/#homing-setup
+6. نظام وكلاء الرسائل (DM AI Chat) — تثبيت DM AI Chat على خادم باسم العميل وبمفتاح الذكاء الاصطناعي الخاص به: دردشة الموقع، ووكلاء متعلّمون من موقعه ومستنداته، وأسئلة التأهيل والمتابعات وحجز المواعيد، وجولة تعريفية ودليل تشغيل. إنستغرام وماسنجر وواتساب غير مشمولة: تحتاج تطبيق مطوّر من Meta وموصّلاً يُحدَّد نطاقه بشكل منفصل. https://ibrahemahmed.com/ar/#dm-agent-setup
+
 الأسعار غير منشورة. كل بناء يُسعَّر بنطاق ثابت وسعر ثابت وتاريخ ثابت بعد تفكيك الأنظمة.
 
 ## طريقة العمل
@@ -85,11 +91,13 @@
 
 ## أنظمة ووكلاء ذكاء اصطناعي (خاصة به، كود مصدري عام، استضافة ذاتية)
 
-- Homing (https://github.com/ibrahembuilds/homing-mail) — خادم بريد تستضيفه بنفسك مع حملات تواصل بالذكاء الاصطناعي: عملاء محتملون، ورسائل يكتبها الذكاء الاصطناعي، ومتابعات، وصندوق وارد واحد، وتحليلات
-- DM AI Chat (https://github.com/ibrahembuilds/DM-Chat-ai) — وكلاء ذكاء اصطناعي يردّون ويؤهّلون ويبيعون في الرسائل ودردشة الموقع، مع لوحة أتمتة ومكتبة معرفة
-- CrewBot (https://github.com/ibrahembuilds/CrewBot) — مساحة عمل يقترح فيها مرشد موظفين بالذكاء الاصطناعي ويحوّل الأهداف إلى عمل متابَع
-- ScrapeX (https://github.com/ibrahembuilds/ScrapeX) — وكيل بحث في الويب المباشر و10 منصات تواصل يجيب بمصادر قابلة للفتح
-- ARDA (https://github.com/ibrahembuilds/arda-agent) — وكيل بحث وقرار يقدّم توصية موثّقة بدرجة ثقة معايَرة، أو يمتنع حين لا تكفي الأدلة
+لكل منها دراسة حالة (المشكلة، مثال استخدام، كيف يعمل، البنية، لقطات حقيقية، الحدود) على الرابط الأول، والكود على الرابط الثاني.
+
+- Homing — https://ibrahemahmed.com/ar/work/homing/ — https://github.com/ibrahembuilds/homing-mail — خادم بريد تستضيفه بنفسك مع حملات تواصل بالذكاء الاصطناعي: عملاء محتملون، ورسائل يكتبها الذكاء الاصطناعي، ومتابعات في السلسلة نفسها، وصندوق وارد واحد، وتحليلات
+- DM AI Chat — https://ibrahemahmed.com/ar/work/dm-ai-chat/ — https://github.com/ibrahembuilds/DM-Chat-ai — وكلاء ذكاء اصطناعي يردّون ويؤهّلون ويحجزون المكالمات في دردشة الموقع، مع لوحة أتمتة ومكتبة معرفة. المحرك مستقل عن القناة، لكن المستودع لا يتضمن موصّل webhook لإنستغرام أو ماسنجر أو واتساب.
+- CrewBot — https://ibrahemahmed.com/ar/work/crewbot/ — https://github.com/ibrahembuilds/CrewBot — مساحة عمل محلية يقترح فيها مرشد موظفين بالذكاء الاصطناعي ويحوّل الأهداف إلى عمل متابَع
+- ScrapeX — https://ibrahemahmed.com/ar/work/scrapex/ — https://github.com/ibrahembuilds/ScrapeX — وكيل بحث في الويب المباشر و10 منصات تواصل يجيب بمصادر قابلة للفتح؛ 4 منصات موثوقة و6 بأفضل جهد
+- ARDA — https://ibrahemahmed.com/ar/work/arda/ — https://github.com/ibrahembuilds/arda-agent — وكيل بحث وقرار يقدّم توصية موثّقة بدرجة ثقة معايَرة، أو يمتنع حين لا تكفي الأدلة؛ بُني لتحدٍّ على مجموعة مستندات اصطناعية
 
 ## التواصل
 

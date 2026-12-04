@@ -185,6 +185,65 @@ export const SERVICES: Service[] = [
   },
 ];
 
+/* -------------------------------------------------------------------------- */
+/* Ready-built systems — two of my own systems, installed for one business.     */
+/* Each links to its case study in src/config/work.json via the same id.        */
+/* -------------------------------------------------------------------------- */
+
+export type SystemService = {
+  id: string;
+  slug: string;
+  name: string;
+  system: string;
+  body: string;
+  forYouIf: string[];
+  deliverables: string[];
+  note?: string;
+};
+
+export const SYSTEM_SERVICES_INTRO =
+  "Two systems I built and published are ready to run. Instead of building from scratch, I install one on accounts in your name and set it up around how you sell. Same rules as everything else: it starts with a Teardown, the scope and price are fixed, and the data is yours.";
+
+export const SYSTEM_SERVICES: SystemService[] = [
+  {
+    id: "homing-setup",
+    slug: "homing",
+    name: "Outreach System",
+    system: "Homing",
+    body: "Your own email server with outreach built in: leads uploaded, each email written from your offer, follow-ups sent in the same thread, and every reply in one inbox.",
+    forYouIf: [
+      "You sell by email and follow-up depends on someone remembering",
+      "You pay per contact or per seat for outreach tools",
+      "You want leads, mail and replies on a server you own",
+    ],
+    deliverables: [
+      "Homing installed on a server in your name, on your domain",
+      "SPF, DKIM and DMARC records set up and checked",
+      "Your offer and first sequence written with you",
+      "Team walkthrough and a written runbook",
+    ],
+  },
+  {
+    id: "dm-agent-setup",
+    slug: "dm-ai-chat",
+    name: "DM Agent System",
+    system: "DM AI Chat",
+    body: "AI agents that answer enquiries from your own information, ask the qualifying questions, book the call into your calendar, and hand anything tricky to a person.",
+    forYouIf: [
+      "Enquiries arrive by message and wait until someone is free",
+      "Out-of-hours messages go unanswered",
+      "You want calls booked without someone watching the inbox",
+    ],
+    deliverables: [
+      "DM AI Chat installed on a server in your name, with your own AI key",
+      "Website chat live, with agents taught from your site and documents",
+      "Qualifying questions, follow-ups and calendar booking set up",
+      "Team walkthrough and a written runbook",
+    ],
+    note: "Instagram, Messenger and WhatsApp need a Meta developer app and a connector built for your account, scoped separately.",
+  },
+];
+
 /** Pricing is deliberately not published anywhere on the site. */
 export const PRICING_NOTE =
   "I don't publish prices for work I haven't scoped. You get a fixed price after the Teardown, once I know what the fix actually involves.";
@@ -333,6 +392,7 @@ export const PRODUCTS: Product[] = [
 /* -------------------------------------------------------------------------- */
 
 export type BuiltSystem = {
+  slug: string;
   name: string;
   href: string;
   repo: string;
@@ -343,10 +403,11 @@ export type BuiltSystem = {
 };
 
 export const SYSTEMS_INTRO =
-  "Bigger builds: complete systems and AI agents, built end to end and published with their source code. They run on your own server or computer, so the data stays with you, and each one ships with its own automated tests.";
+  "Bigger builds: complete systems and AI agents, built end to end and published with their source code. They run on your own server or computer, so the data stays with you, and each one ships with its own automated tests. Open any of them for the problem, a real use case, how it works and the architecture.";
 
 export const SYSTEMS: BuiltSystem[] = [
   {
+    slug: "homing",
     name: "Homing",
     href: "https://github.com/ibrahembuilds/homing-mail",
     repo: "ibrahembuilds/homing-mail",
@@ -360,19 +421,21 @@ export const SYSTEMS: BuiltSystem[] = [
     stack: ["Python", "Docker", "MIT"],
   },
   {
+    slug: "dm-ai-chat",
     name: "DM AI Chat",
     href: "https://github.com/ibrahembuilds/DM-Chat-ai",
     repo: "ibrahembuilds/DM-Chat-ai",
-    kind: "AI agents that answer, qualify and sell in your DMs",
+    kind: "AI chat agents that answer, qualify and sell",
     body: "A setter that asks qualifying questions and books the call, a support agent that answers from your business information, and a sales agent that shares the checkout link. Bring your own AI key.",
     highlights: [
-      "Website chat in one script tag; Instagram, Messenger and WhatsApp on the same engine",
+      "Website chat in one script tag; the engine is ready for Instagram, Messenger and WhatsApp connectors",
       "Drag-and-drop automation canvas with branches, follow-ups and hand-off to a person",
       "Knowledge library from your website, PDFs and text, with sources shown on every answer",
     ],
     stack: ["Next.js", "TypeScript", "Docker", "MIT"],
   },
   {
+    slug: "crewbot",
     name: "CrewBot",
     href: "https://github.com/ibrahembuilds/CrewBot",
     repo: "ibrahembuilds/CrewBot",
@@ -386,6 +449,7 @@ export const SYSTEMS: BuiltSystem[] = [
     stack: ["Python", "No dependencies"],
   },
   {
+    slug: "scrapex",
     name: "ScrapeX",
     href: "https://github.com/ibrahembuilds/ScrapeX",
     repo: "ibrahembuilds/ScrapeX",
@@ -399,6 +463,7 @@ export const SYSTEMS: BuiltSystem[] = [
     stack: ["Python", "MIT"],
   },
   {
+    slug: "arda",
     name: "ARDA",
     href: "https://github.com/ibrahembuilds/arda-agent",
     repo: "ibrahembuilds/arda-agent",

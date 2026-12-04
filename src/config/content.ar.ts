@@ -263,6 +263,7 @@ export const PRODUCTS_AR: ProductAr[] = [
 ];
 
 export type BuiltSystemAr = {
+  slug: string;
   name: string;
   href: string;
   repo: string;
@@ -273,10 +274,11 @@ export type BuiltSystemAr = {
 };
 
 export const SYSTEMS_INTRO_AR =
-  "أعمال أكبر: أنظمة كاملة ووكلاء ذكاء اصطناعي، بنيتها من البداية إلى النهاية ونشرت كودها المصدري. تعمل على خادمك أو جهازك، فتبقى البيانات عندك، ولكل منها اختباراته الآلية الخاصة.";
+  "أعمال أكبر: أنظمة كاملة ووكلاء ذكاء اصطناعي، بنيتها من البداية إلى النهاية ونشرت كودها المصدري. تعمل على خادمك أو جهازك، فتبقى البيانات عندك، ولكل منها اختباراته الآلية الخاصة. افتح أياً منها لترى المشكلة، ومثالاً حقيقياً، وكيف يعمل، وبنيته.";
 
 export const SYSTEMS_AR: BuiltSystemAr[] = [
   {
+    slug: "homing",
     name: "Homing",
     href: "https://github.com/ibrahembuilds/homing-mail",
     repo: "ibrahembuilds/homing-mail",
@@ -290,19 +292,21 @@ export const SYSTEMS_AR: BuiltSystemAr[] = [
     stack: ["Python", "Docker", "MIT"],
   },
   {
+    slug: "dm-ai-chat",
     name: "DM AI Chat",
     href: "https://github.com/ibrahembuilds/DM-Chat-ai",
     repo: "ibrahembuilds/DM-Chat-ai",
-    kind: "وكلاء ذكاء اصطناعي يردّون ويؤهّلون ويبيعون في الرسائل",
+    kind: "وكلاء محادثة بالذكاء الاصطناعي يردّون ويؤهّلون ويبيعون",
     body: "وكيل يطرح أسئلة التأهيل ويحجز المكالمة، ووكيل دعم يجيب من معلومات نشاطك، ووكيل مبيعات يرسل رابط الدفع. استخدم مفتاح الذكاء الاصطناعي الخاص بك.",
     highlights: [
-      "دردشة للموقع بسطر واحد، وإنستغرام وماسنجر وواتساب على المحرك نفسه",
+      "دردشة للموقع بسطر واحد، والمحرك جاهز لموصّلات إنستغرام وماسنجر وواتساب",
       "لوحة أتمتة بالسحب والإفلات مع تفرّعات ومتابعات وتحويل المحادثة إلى شخص",
       "مكتبة معرفة من موقعك وملفات PDF والنصوص، مع ظهور المصادر في كل إجابة",
     ],
     stack: ["Next.js", "TypeScript", "Docker", "MIT"],
   },
   {
+    slug: "crewbot",
     name: "CrewBot",
     href: "https://github.com/ibrahembuilds/CrewBot",
     repo: "ibrahembuilds/CrewBot",
@@ -316,6 +320,7 @@ export const SYSTEMS_AR: BuiltSystemAr[] = [
     stack: ["Python", "بلا اعتماديات"],
   },
   {
+    slug: "scrapex",
     name: "ScrapeX",
     href: "https://github.com/ibrahembuilds/ScrapeX",
     repo: "ibrahembuilds/ScrapeX",
@@ -329,6 +334,7 @@ export const SYSTEMS_AR: BuiltSystemAr[] = [
     stack: ["Python", "MIT"],
   },
   {
+    slug: "arda",
     name: "ARDA",
     href: "https://github.com/ibrahembuilds/arda-agent",
     repo: "ibrahembuilds/arda-agent",
@@ -340,6 +346,60 @@ export const SYSTEMS_AR: BuiltSystemAr[] = [
       "نموذج اللغة الاختياري يعيد صياغة النتائج فقط، ولا يستطيع تغيير القرار",
     ],
     stack: ["Python", "بلا اعتماديات"],
+  },
+];
+
+export type SystemServiceAr = {
+  id: string;
+  slug: string;
+  name: string;
+  system: string;
+  body: string;
+  forYouIf: string[];
+  deliverables: string[];
+  note?: string;
+};
+
+export const SYSTEM_SERVICES_INTRO_AR =
+  "نظامان بنيتهما ونشرتهما جاهزان للتشغيل. بدل البناء من الصفر، أثبّت أحدهما على حسابات باسمك وأُعدّه حول طريقة بيعك. القواعد نفسها كما في كل شيء آخر: البداية بتفكيك الأنظمة، والنطاق والسعر ثابتان، والبيانات ملكك.";
+
+export const SYSTEM_SERVICES_AR: SystemServiceAr[] = [
+  {
+    id: "homing-setup",
+    slug: "homing",
+    name: "نظام التواصل البريدي",
+    system: "Homing",
+    body: "خادم بريد خاص بك مع حملات التواصل مدمجة فيه: قائمة العملاء مرفوعة، وكل رسالة مكتوبة من عرضك، والمتابعات في السلسلة نفسها، وكل الردود في صندوق واحد.",
+    forYouIf: [
+      "تبيع عبر البريد والمتابعة تعتمد على أن يتذكّر أحدهم",
+      "تدفع عن كل جهة اتصال أو كل مقعد في أدوات التواصل",
+      "تريد العملاء والبريد والردود على خادم تملكه",
+    ],
+    deliverables: [
+      "Homing مثبَّت على خادم باسمك، وعلى نطاقك",
+      "سجلات SPF وDKIM وDMARC مُعدّة ومفحوصة",
+      "عرضك وأول تسلسل رسائل مكتوبان معك",
+      "جولة تعريفية للفريق ودليل تشغيل مكتوب",
+    ],
+  },
+  {
+    id: "dm-agent-setup",
+    slug: "dm-ai-chat",
+    name: "نظام وكلاء الرسائل",
+    system: "DM AI Chat",
+    body: "وكلاء ذكاء اصطناعي يجيبون عن الاستفسارات من معلوماتك أنت، ويطرحون أسئلة التأهيل، ويحجزون المكالمة في تقويمك، ويحوّلون أي حالة صعبة إلى شخص.",
+    forYouIf: [
+      "الاستفسارات تصل عبر الرسائل وتنتظر حتى يتفرّغ أحد",
+      "رسائل ما بعد الدوام تبقى بلا رد",
+      "تريد حجز المكالمات دون أن يراقب أحدٌ الصندوق",
+    ],
+    deliverables: [
+      "DM AI Chat مثبَّت على خادم باسمك، بمفتاح الذكاء الاصطناعي الخاص بك",
+      "دردشة الموقع تعمل، والوكلاء متعلّمون من موقعك ومستنداتك",
+      "أسئلة التأهيل والمتابعات وحجز المواعيد مُعدّة",
+      "جولة تعريفية للفريق ودليل تشغيل مكتوب",
+    ],
+    note: "إنستغرام وماسنجر وواتساب تحتاج تطبيق مطوّر من Meta وموصّلاً يُبنى لحسابك، ويُحدَّد نطاقه بشكل منفصل.",
   },
 ];
 

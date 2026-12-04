@@ -112,12 +112,18 @@ test.describe("marketing site", () => {
     expect(text.toLowerCase(), "testimonial marker on /").not.toContain("clients served");
   });
 
-  test("the services section lists exactly the four offers with no pricing", async ({ page }) => {
+  test("the services section lists the four offers and two ready-built systems, with no pricing", async ({ page }) => {
     await page.goto("/");
 
     for (const id of ["systems-teardown", "core-system-build", "automation-sprint", "care-plan"]) {
       await expect(page.locator(`#${id}`)).toBeVisible();
     }
+
+    // Each ready-built system links to its case study, and the DM agent says
+    // plainly that the Meta channels are not part of the install.
+    await expect(page.locator('#homing-setup a[href="/work/homing"]').first()).toBeAttached();
+    await expect(page.locator('#dm-agent-setup a[href="/work/dm-ai-chat"]').first()).toBeAttached();
+    await expect(page.locator("#dm-agent-setup")).toContainText("scoped separately");
 
     const text = await page.locator("#services").innerText();
     expect(text).toContain("I don't publish prices for work I haven't scoped.");
@@ -166,13 +172,68 @@ test.describe("marketing site", () => {
     );
   });
 
-  test("the systems section links every system and agent to its source", async ({ page }) => {
+  test("the systems section links every system and agent to its case study", async ({ page }) => {
     await page.goto("/");
     const systems = page.locator("#systems");
 
-    for (const repo of ["homing-mail", "DM-Chat-ai", "CrewBot", "ScrapeX", "arda-agent"]) {
-      await expect(systems.locator(`a[href="https://github.com/ibrahembuilds/${repo}"]`)).toBeVisible();
+    for (const slug of ["homing", "dm-ai-chat", "crewbot", "scrapex", "arda"]) {
+      await expect(systems.locator(`a[href="/work/${slug}"]`)).toBeVisible();
     }
+
+    await page.goto("/ar/");
+    for (const slug of ["homing", "dm-ai-chat", "crewbot", "scrapex", "arda"]) {
+      await expect(page.locator(`#systems a[href="/ar/work/${slug}/"]`)).toBeVisible();
+    }
+  });
+
+  const CASES: [string, string][] = [
+    ["homing", "homing-mail"],
+    ["dm-ai-chat", "DM-Chat-ai"],
+    ["crewbot", "CrewBot"],
+    ["scrapex", "ScrapeX"],
+    ["arda", "arda-agent"],
+  ];
+
+  for (const [slug, repo] of CASES) {
+    test(`the ${slug} case study explains the problem, use case, how it works and architecture`, async ({ page }) => {
+      for (const [path, headings, back] of [
+        [`/work/${slug}`, ["The problem", "Use case", "How it works", "Architecture", "Screenshots"], "/#systems"],
+        [`/ar/work/${slug}/`, ["المشكلة", "مثال استخدام", "كيف يعمل", "البنية", "لقطات الشاشة"], "/ar/#systems"],
+      ] as const) {
+        await page.goto(path);
+        await expect(page.locator("h1")).toHaveCount(1);
+        for (const name of headings) {
+          await expect(page.getByRole("heading", { level: 2, name, exact: true })).toBeVisible();
+        }
+        await expect(page.locator(`main a[href="https://github.com/ibrahembuilds/${repo}"]`).first()).toBeVisible();
+        await expect(page.locator(`main a[href="${back}"]`).first()).toBeVisible();
+
+        // Every screenshot actually loads.
+        const images = page.locator(`main img[src^="/work/${slug}/"]`);
+        expect(await images.count()).toBeGreaterThan(1);
+        for (const image of await images.all()) {
+          await image.scrollIntoViewIfNeeded();
+          await expect
+            .poll(() => image.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0))
+            .toBe(true);
+        }
+      }
+    });
+  }
+
+  test("case studies are declared to search engines in both languages", async ({ request }) => {
+    const html = await (await request.get("/work/homing")).text();
+    expect(html).toContain('<link rel="canonical" href="https://ibrahemahmed.com/work/homing"');
+    expect(html).toContain('hreflang="ar" href="https://ibrahemahmed.com/ar/work/homing/"');
+    expect(html).toMatch(/"@type":\s*"SoftwareSourceCode"/);
+    expect(html).toMatch(/"codeRepository":\s*"https:\/\/github\.com\/ibrahembuilds\/homing-mail"/);
+
+    const sitemap = await (await request.get("/sitemap.xml")).text();
+    for (const [slug] of CASES) {
+      expect(sitemap).toContain(`<loc>https://ibrahemahmed.com/work/${slug}</loc>`);
+      expect(sitemap).toContain(`<loc>https://ibrahemahmed.com/ar/work/${slug}/</loc>`);
+    }
+    expect(sitemap).toContain("https://ibrahemahmed.com/work/arda/answer.webp");
   });
 
   test("the experience section carries only verified facts", async ({ page }) => {
@@ -479,7 +540,7 @@ test.describe("marketing site", () => {
   test("layout does not scroll horizontally at phone width", async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 780 });
 
-    for (const path of ["/", "/ar/", "/press", "/ar/press/"]) {
+    for (const path of ["/", "/ar/", "/press", "/ar/press/", "/work/homing", "/ar/work/dm-ai-chat/"]) {
       await page.goto(path);
       const overflows = await page.evaluate(
         () => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,

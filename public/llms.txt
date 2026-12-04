@@ -10,8 +10,9 @@ Systems Teardown assessment: https://audit.ibrahemahmed.com/
 
 - https://ibrahemahmed.com/#experience — role, background, who this is for
 - https://ibrahemahmed.com/#projects — delivered client systems and public code
+- https://ibrahemahmed.com/#systems — systems and AI agents he built, each with a case study
 - https://ibrahemahmed.com/#products — his own SaaS products, built and shipped independently
-- https://ibrahemahmed.com/#services — the four offers
+- https://ibrahemahmed.com/#services — the four offers, plus two of his systems installed for one business
 - https://ibrahemahmed.com/#how-i-work — Map, Quote, Build, Hand over
 - https://ibrahemahmed.com/#faq — questions owners ask
 
@@ -57,6 +58,11 @@ Systems Teardown assessment: https://audit.ibrahemahmed.com/
 3. Automation Sprint — connecting existing systems so repeated manual copying and follow-up stops, delivered as live tested automations plus a runbook. https://ibrahemahmed.com/#automation-sprint
 4. Care Plan — ongoing monitoring, fixes, small changes and one improvement per month, after a build. https://ibrahemahmed.com/#care-plan
 
+Ready-built systems, installed on accounts in the client's name:
+
+5. Outreach System (Homing) — Homing installed on a server and domain in the client's name, SPF, DKIM and DMARC set up and checked, the offer and first sequence written with the client, a team walkthrough and a runbook. https://ibrahemahmed.com/#homing-setup
+6. DM Agent System (DM AI Chat) — DM AI Chat installed on a server in the client's name with the client's own AI key: website chat, agents taught from the client's site and documents, qualifying questions, follow-ups and calendar booking, a team walkthrough and a runbook. Instagram, Messenger and WhatsApp are not included: they need a Meta developer app and a connector, scoped separately. https://ibrahemahmed.com/#dm-agent-setup
+
 Prices are not published. Every build is quoted as fixed scope, fixed price and fixed date after the Systems Teardown.
 
 ## How he works
@@ -85,11 +91,13 @@ Prices are not published. Every build is quoted as fixed scope, fixed price and 
 
 ## Systems and AI agents (his own, public source code, self-hosted)
 
-- Homing (https://github.com/ibrahembuilds/homing-mail) — self-hosted email server with AI outreach: leads, AI-written emails, follow-ups in the same thread, one inbox for replies, analytics
-- DM AI Chat (https://github.com/ibrahembuilds/DM-Chat-ai) — AI agents that answer, qualify and sell in DMs and website chat, with an automation canvas and a knowledge library
-- CrewBot (https://github.com/ibrahembuilds/CrewBot) — workspace where a Mentor proposes AI employees for a business and turns goals into tracked work
-- ScrapeX (https://github.com/ibrahembuilds/ScrapeX) — research agent over the live web and 10 social platforms that answers with clickable citations
-- ARDA (https://github.com/ibrahembuilds/arda-agent) — research and decision agent that gives a cited recommendation with calibrated confidence, or refuses when evidence is insufficient
+Each has a case study (problem, use case, how it works, architecture, real screenshots, limits) at the first URL; the source is at the second.
+
+- Homing — https://ibrahemahmed.com/work/homing — https://github.com/ibrahembuilds/homing-mail — self-hosted email server with AI outreach: leads, AI-written emails, follow-ups in the same thread, one inbox for replies, analytics
+- DM AI Chat — https://ibrahemahmed.com/work/dm-ai-chat — https://github.com/ibrahembuilds/DM-Chat-ai — AI agents that answer, qualify and book calls in website chat, with an automation canvas and a knowledge library. The engine is channel-agnostic, but the repository ships no Instagram, Messenger or WhatsApp webhook connector.
+- CrewBot — https://ibrahemahmed.com/work/crewbot — https://github.com/ibrahembuilds/CrewBot — local workspace where a Mentor proposes AI employees for a business and turns goals into tracked work
+- ScrapeX — https://ibrahemahmed.com/work/scrapex — https://github.com/ibrahembuilds/ScrapeX — research agent over the live web and 10 social platforms that answers with clickable citations; 4 platforms are reliable, 6 are best effort
+- ARDA — https://ibrahemahmed.com/work/arda — https://github.com/ibrahembuilds/arda-agent — research and decision agent that gives a cited recommendation with calibrated confidence, or refuses when evidence is insufficient; built for a challenge on a synthetic document corpus
 
 ## Contact
 
