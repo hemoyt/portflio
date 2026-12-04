@@ -12,6 +12,10 @@ import registry from "./work.json";
  * Every claim in the JSON comes from the project's own repository: its README,
  * its code, or the app running locally. Screenshots are real; where they show
  * demo or synthetic data, imageSource says so on the page.
+ *
+ * "client" entries are systems built for a client whose code and deployment
+ * belong to that client. They carry no repo or live link, appear under a demo
+ * brand, and never name the client; imageSource says how they were shot.
  */
 export type Locale = "en" | "ar";
 
@@ -32,15 +36,19 @@ export type WorkCopy = {
   limits: string;
 };
 
-/** "system": self-hosted systems and agents (#systems). "product": my own products (#products). */
-export type WorkGroup = "system" | "product";
+/**
+ * "system": self-hosted systems and agents (#systems). "product": my own products (#products).
+ * "client": private systems built for a client, shown rebranded (#projects).
+ */
+export type WorkGroup = "system" | "product" | "client";
 
 export type Work = {
   group: WorkGroup;
   slug: string;
   name: string;
-  repo: string;
-  href: string;
+  /** Public GitHub repository. Absent for client work, whose source is the client's. */
+  repo?: string;
+  href?: string;
   /** Public deployment, where there is one. Products without it say so in their status line. */
   live?: string;
   /** schema.org applicationCategory for products, e.g. "EducationalApplication". */

@@ -79,6 +79,11 @@ Prices are not published. Every build is quoted as fixed scope, fixed price and 
 - Al-Ghufran (https://al-ghufran.com/) — Arabic-first education consultancy website
 - Abdul Hai Trading (https://abdulhaitrading.com/) — bilingual corporate and product website for an agricultural commodities business
 
+Private client systems. The code and the live systems belong to the client, who is not named. Each case study shows a copy under a demo brand, Mentora, with sample data:
+
+- Mentora CRM — https://ibrahemahmed.com/work/training-crm — events and marketing CRM built for a training academy: registration forms, contacts, AI import of spreadsheets and documents, tracked email campaigns with suppression, Meta ads and lead forms
+- Mentora OS — https://ibrahemahmed.com/work/consulting-os — operating system built for a management consulting firm: pipeline, client health, projects with profitability, tasks, VAT invoices, booking, a client portal and a permission-aware AI assistant
+
 ## Products (his own, shipped under KanyouAI)
 
 Each has a case study (problem, use case, how it works, architecture, real screenshots, limits) at the first URL, the source at the second and, where there is one, the live app at the third.

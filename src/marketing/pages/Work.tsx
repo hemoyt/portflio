@@ -1,6 +1,6 @@
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpLeft, ArrowUpRight, Check, TriangleAlert } from "lucide-react";
 import { AUDIT_URL } from "../../config/site";
-import { workInGroup, workPath, type Locale, type Work, type WorkGroup, type WorkImage } from "../../config/work";
+import { findWork, workInGroup, workPath, type Locale, type Work, type WorkGroup, type WorkImage } from "../../config/work";
 
 /** Where a case study sits on the homepage, and how its page names that section. */
 const GROUPS: Record<WorkGroup, Record<Locale, { eyebrow: string; back: string; backHref: string }>> = {
@@ -11,6 +11,10 @@ const GROUPS: Record<WorkGroup, Record<Locale, { eyebrow: string; back: string; 
   product: {
     en: { eyebrow: "Products", back: "All products", backHref: "/#products" },
     ar: { eyebrow: "المنتجات", back: "كل المنتجات", backHref: "/ar/#products" },
+  },
+  client: {
+    en: { eyebrow: "Client work", back: "All projects", backHref: "/#projects" },
+    ar: { eyebrow: "أعمال للعملاء", back: "كل المشاريع", backHref: "/ar/#projects" },
   },
 };
 
@@ -30,6 +34,7 @@ const LABELS = {
     live: "Open the live app",
     glance: "At a glance",
     facts: { type: "What it is", status: "Status", stack: "Built with", source: "Source code", live: "Live app" },
+    privateSource: "Private: the code belongs to the client",
     problem: "The problem",
     useCase: "Use case",
     example: "An example, step by step",
@@ -57,6 +62,7 @@ const LABELS = {
     live: "افتح التطبيق",
     glance: "نظرة سريعة",
     facts: { type: "ما هو", status: "الحالة", stack: "مبني بـ", source: "الكود المصدري", live: "التطبيق" },
+    privateSource: "خاص: الكود ملك للعميل",
     problem: "المشكلة",
     useCase: "مثال استخدام",
     example: "مثال، خطوة بخطوة",
@@ -155,16 +161,19 @@ const Facts = ({ work, locale }: { work: Work; locale: Locale }) => {
     { label: t.facts.stack, value: <bdi>{work.stack.join(", ")}</bdi> },
     {
       label: t.facts.source,
-      value: (
-        <a href={work.href} target="_blank" rel="noopener noreferrer" className="font-mono text-[13px] text-[var(--primary)] underline-offset-4 hover:underline" dir="ltr">
-          {/* <wbr> lets the path wrap at its slashes on a phone, not mid-word. */}
-          github.com/
-          <wbr />
-          {work.repo.split("/")[0]}/
-          <wbr />
-          {work.repo.split("/")[1]}
-        </a>
-      ),
+      value:
+        work.href && work.repo ? (
+          <a href={work.href} target="_blank" rel="noopener noreferrer" className="font-mono text-[13px] text-[var(--primary)] underline-offset-4 hover:underline" dir="ltr">
+            {/* <wbr> lets the path wrap at its slashes on a phone, not mid-word. */}
+            github.com/
+            <wbr />
+            {work.repo.split("/")[0]}/
+            <wbr />
+            {work.repo.split("/")[1]}
+          </a>
+        ) : (
+          t.privateSource
+        ),
     },
   ];
   if (work.live) {
@@ -202,7 +211,7 @@ const Facts = ({ work, locale }: { work: Work; locale: Locale }) => {
 };
 
 export const CaseStudy = ({ slug, locale }: { slug: string; locale: Locale }) => {
-  const work = [...workInGroup("system"), ...workInGroup("product")].find((item) => item.slug === slug);
+  const work = findWork(slug);
   if (!work) return null;
 
   // Previous and next stay inside the same homepage section.
@@ -236,18 +245,22 @@ export const CaseStudy = ({ slug, locale }: { slug: string; locale: Locale }) =>
           <p className="mt-3 text-[15px] font-medium text-[var(--primary-strong)]">{copy.kind}</p>
           <p className={`lede mt-6 max-w-prose text-pretty ${rtl ? "leading-[1.9]" : ""}`}>{copy.summary}</p>
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-            {work.live && (
-              <a href={work.live} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-                {t.live}
-                <External size={16} aria-hidden="true" />
-              </a>
-            )}
-            <a href={work.href} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
-              {t.source}
-              <External size={16} aria-hidden="true" />
-            </a>
-          </div>
+          {(work.live || work.href) && (
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              {work.live && (
+                <a href={work.live} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+                  {t.live}
+                  <External size={16} aria-hidden="true" />
+                </a>
+              )}
+              {work.href && (
+                <a href={work.href} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
+                  {t.source}
+                  <External size={16} aria-hidden="true" />
+                </a>
+              )}
+            </div>
+          )}
 
           <div className="mt-12">
             <Shot image={cover} locale={locale} eager />
@@ -348,10 +361,10 @@ export const CaseStudy = ({ slug, locale }: { slug: string; locale: Locale }) =>
         <div className="shell">
           <div className="panel-accent overflow-hidden rounded-xl p-8 md:p-12">
             <h2 className={`h-section max-w-[24ch] ${heading}`}>
-              {work.service ? t.serviceTitle(work.name) : work.group === "product" ? t.productTitle : t.teardownTitle}
+              {work.service ? t.serviceTitle(work.name) : work.group !== "system" ? t.productTitle : t.teardownTitle}
             </h2>
             <p className={`mt-4 max-w-prose text-[1.0625rem] text-ink/80 ${prose}`}>
-              {work.service ? t.serviceBody(work.name) : work.group === "product" ? t.productBody : t.teardownBody}
+              {work.service ? t.serviceBody(work.name) : work.group !== "system" ? t.productBody : t.teardownBody}
             </p>
             <a href={work.service ? `${home}#${work.service}` : AUDIT_URL} className="btn btn-primary mt-8">
               {work.service ? t.serviceCta : t.teardownCta}

@@ -3104,5 +3104,531 @@
       },
       "limits": "نسخة أولى عاملة لمالك واحد، لا منتج لفرق متعددة. لم يُبنَ بعد: التوقيع الإلكتروني والدفع الإلكتروني ومزامنة التقويم، والاختبارات الآلية المذكورة في خطته لم تُكتب بعد."
     }
+  },
+  {
+    "group": "client",
+    "slug": "training-crm",
+    "name": "Mentora CRM",
+    "category": "BusinessApplication",
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "Supabase",
+      "Resend",
+      "OpenRouter",
+      "Meta Marketing API",
+      "GitHub Actions"
+    ],
+    "images": [
+      {
+        "file": "/work/training-crm/dashboard.webp",
+        "width": 1440,
+        "height": 900,
+        "en": "Dashboard: upcoming events, registrations, campaigns sent, attendance rate and how engaged the contacts are.",
+        "ar": "لوحة التحكم: الفعاليات القادمة، والتسجيلات، والحملات المرسلة، ونسبة الحضور، ومدى تفاعل جهات الاتصال."
+      },
+      {
+        "file": "/work/training-crm/ai-import.webp",
+        "width": 1440,
+        "height": 900,
+        "en": "AI Import: drop in a spreadsheet, PDF, Word file or a photo of a business card; nothing is saved until the table is checked.",
+        "ar": "الاستيراد الذكي: ارفع جدولاً أو ملف PDF أو Word أو صورة بطاقة عمل؛ لا يُحفظ شيء قبل مراجعة الجدول."
+      },
+      {
+        "file": "/work/training-crm/event.webp",
+        "width": 1440,
+        "height": 900,
+        "en": "An event: registrations, attendance and no-shows, the attendee list, and the email sequence that follows up with registrants.",
+        "ar": "فعالية: التسجيلات والحضور والغياب، وقائمة المسجلين، وسلسلة الرسائل التي تتابع معهم."
+      },
+      {
+        "file": "/work/training-crm/campaign.webp",
+        "width": 1440,
+        "height": 900,
+        "en": "Sending a campaign: pick contacts, write the email, choose left-to-right or right-to-left for Arabic.",
+        "ar": "إرسال حملة: اختر جهات الاتصال، واكتب الرسالة، واختر اتجاه النص من اليمين لليسار للعربية."
+      }
+    ],
+    "imageSource": {
+      "en": "Screenshots: a copy of the CRM running locally in its demo mode with sample data, rebranded as \"Mentora\" with a new name, logo and colours. Mentora is not a real company, and the client is not named.",
+      "ar": "الصور: نسخة من النظام تعمل محلياً في وضع العرض ببيانات تجريبية، بعلامة بديلة اسمها \"Mentora\" باسم وشعار وألوان جديدة. Mentora ليست شركة حقيقية، ولا يُذكر اسم العميل."
+    },
+    "en": {
+      "kind": "Events and marketing CRM for a training academy",
+      "summary": "Built for a training academy that runs webinars and workshops: registration forms, contacts, email campaigns, ads and follow-up in one Arabic and English workspace. Shown here rebranded as Mentora, with sample data.",
+      "status": "Private client project. The source and the live system belong to the client, so there is no public repository or demo.",
+      "problem": [
+        "A training academy sells seats one event at a time. Registrations arrive from website forms, ad lead forms, spreadsheets from partners and business cards collected at the door, and each source ends up in a different place.",
+        "The follow-up after an event is what sells the next seat, and it was manual: copy the list, write the email, hope nobody gets it twice, with no record of who opened it or asked to stop."
+      ],
+      "useCase": {
+        "who": "A training or events business that runs regular sessions and wants every registrant to become a contact it can follow up with, by email, in Arabic or English.",
+        "steps": [
+          "The team creates a webinar and its registration form, and embeds the form on the website.",
+          "People register. Each one becomes a contact tagged by the form, without being pushed into the sales follow-up list.",
+          "A partner sends an Excel sheet of interested people. AI Import matches the columns and shows a table to check before anything is saved.",
+          "An email sequence sends the confirmation, the reminders and the thank-you, and each email is tracked as delivered, opened or clicked.",
+          "Someone presses unsubscribe. The address goes on a suppression list, so a later import cannot bring it back."
+        ]
+      },
+      "how": [
+        {
+          "title": "One record per person",
+          "body": "Contacts with a lead quality from New to Customer, groups, duplicate merging and a timeline. Website forms, events and imports all land in the same place."
+        },
+        {
+          "title": "AI Import",
+          "body": "Excel, CSV, PDF, Word, vCard, screenshots or business-card photos. Columns are matched by their headings in English or Arabic, any column that fits no field is kept on the contact, and nothing is saved until the table is reviewed."
+        },
+        {
+          "title": "Events and forms",
+          "body": "Events with their own registration forms, an attendee list, check-in and an email sequence per event. Forms can be embedded on any website."
+        },
+        {
+          "title": "Email that can be measured",
+          "body": "Campaigns, newsletters and birthday emails through Resend, in right-to-left Arabic where needed, with send-later scheduling and delivery, open, click, bounce and spam-report tracking."
+        },
+        {
+          "title": "Unsubscribe that sticks",
+          "body": "Every marketing email carries an unsubscribe link and one-click unsubscribe headers. Unsubscribes, bounces and spam reports go on a suppression list that survives deleting and re-importing a contact."
+        },
+        {
+          "title": "Ads and AI",
+          "body": "Meta ad sync, reports and ad creation with an AI copy assistant, Meta lead forms flowing into contacts, an AI chat widget for the website and an AI assistant inside the CRM."
+        }
+      ],
+      "architecture": {
+        "layers": [
+          {
+            "label": "App",
+            "nodes": [
+              {
+                "name": "Next.js app",
+                "detail": "Admin workspace, public forms and API routes, in Arabic and English"
+              },
+              {
+                "name": "Website widget",
+                "detail": "One script tag adds the AI chat to any page"
+              }
+            ]
+          },
+          {
+            "label": "Data",
+            "nodes": [
+              {
+                "name": "Supabase Postgres",
+                "detail": "Contacts, events, forms, campaigns and email tracking, in 34 SQL migrations"
+              }
+            ]
+          },
+          {
+            "label": "Services",
+            "nodes": [
+              {
+                "name": "Resend",
+                "detail": "Sending, plus signed webhooks for delivery, opens, clicks and complaints"
+              },
+              {
+                "name": "OpenRouter",
+                "detail": "AI for imports, email drafts and the assistant"
+              },
+              {
+                "name": "Meta Marketing API",
+                "detail": "Ad sync, lead forms and publishing"
+              }
+            ]
+          },
+          {
+            "label": "Jobs",
+            "nodes": [
+              {
+                "name": "GitHub Actions",
+                "detail": "Scheduled campaigns every 5 minutes, birthday emails daily, ad sync hourly, an AI ad review weekly"
+              }
+            ]
+          }
+        ],
+        "notes": [
+          "Each person signs in with their own access level: owner, editor or viewer.",
+          "Connects to a separate operating system over a shared-key API: survey answers come in, campaign results go back.",
+          "Unit tests cover the file readers, the import, email links, scheduling and the Meta integration."
+        ]
+      },
+      "limits": "Built for one organisation, not sold as a product. Opens are approximate because they rely on a tracking image, and delivered means the recipient's mail server accepted the email, not that it reached the inbox. The ad features need the client's own Meta account and tokens."
+    },
+    "ar": {
+      "kind": "نظام لإدارة الفعاليات والتسويق لأكاديمية تدريب",
+      "summary": "بُني لأكاديمية تدريب تقيم ندوات وورش عمل: نماذج التسجيل، وجهات الاتصال، والحملات البريدية، والإعلانات، والمتابعة، في مساحة عمل واحدة بالعربية والإنجليزية. يُعرض هنا بعلامة بديلة اسمها Mentora وببيانات تجريبية.",
+      "status": "مشروع خاص لعميل. الكود والنظام العامل ملك للعميل، لذلك لا يوجد مستودع عام ولا نسخة تجريبية عامة.",
+      "problem": [
+        "أكاديمية التدريب تبيع المقاعد فعالية بعد فعالية. التسجيلات تأتي من نماذج الموقع، ونماذج الإعلانات، وجداول يرسلها الشركاء، وبطاقات عمل تُجمع عند الباب، وكل مصدر ينتهي في مكان مختلف.",
+        "المتابعة بعد الفعالية هي ما يبيع المقعد التالي، وكانت يدوية: نسخ القائمة، وكتابة الرسالة، والأمل ألا تصل لأحد مرتين، دون أي سجل لمن فتحها أو طلب التوقف."
+      ],
+      "useCase": {
+        "who": "نشاط تدريب أو فعاليات يقيم جلسات منتظمة، ويريد أن يصبح كل مسجل جهة اتصال يمكن متابعتها بالبريد، بالعربية أو الإنجليزية.",
+        "steps": [
+          "ينشئ الفريق ندوة ونموذج تسجيلها، ويضع النموذج في الموقع.",
+          "يسجل الناس، فيصبح كل واحد جهة اتصال موسومة باسم النموذج، دون أن يُدفع إلى قائمة المتابعة البيعية.",
+          "يرسل شريك جدول Excel بالمهتمين، فيطابق الاستيراد الذكي الأعمدة ويعرض جدولاً للمراجعة قبل حفظ أي شيء.",
+          "ترسل سلسلة رسائل التأكيد والتذكيرات والشكر، وتُتابع كل رسالة: هل وصلت، وهل فُتحت، وهل نُقر عليها.",
+          "يضغط أحدهم على إلغاء الاشتراك، فيدخل عنوانه قائمة الحظر، ولا يعيده أي استيراد لاحق."
+        ]
+      },
+      "how": [
+        {
+          "title": "سجل واحد لكل شخص",
+          "body": "جهات اتصال بمرحلة متابعة من جديد إلى عميل، ومجموعات، ودمج للمكرر، وسجل زمني. نماذج الموقع والفعاليات والاستيراد تصب كلها في المكان نفسه."
+        },
+        {
+          "title": "الاستيراد الذكي",
+          "body": "Excel وCSV وPDF وWord وvCard ولقطات الشاشة وصور بطاقات العمل. تُطابق الأعمدة بعناوينها بالعربية أو الإنجليزية، وما لا يناسب أي حقل يُحفظ على جهة الاتصال، ولا يُحفظ شيء قبل مراجعة الجدول."
+        },
+        {
+          "title": "الفعاليات والنماذج",
+          "body": "فعاليات بنماذج تسجيل خاصة بها، وقائمة حضور، وتسجيل وصول، وسلسلة رسائل لكل فعالية. ويمكن وضع النماذج في أي موقع."
+        },
+        {
+          "title": "بريد يمكن قياسه",
+          "body": "حملات ونشرات ورسائل أعياد ميلاد عبر Resend، بالعربية من اليمين لليسار عند الحاجة، مع الجدولة للإرسال لاحقاً، وتتبع الوصول والفتح والنقر والارتداد وبلاغات البريد المزعج."
+        },
+        {
+          "title": "إلغاء اشتراك يبقى ملغى",
+          "body": "كل رسالة تسويقية فيها رابط إلغاء اشتراك وترويسات الإلغاء بنقرة واحدة. الإلغاءات والارتدادات وبلاغات الإزعاج تدخل قائمة حظر تبقى حتى لو حُذفت جهة الاتصال وأُعيد استيرادها."
+        },
+        {
+          "title": "الإعلانات والذكاء الاصطناعي",
+          "body": "مزامنة إعلانات Meta وتقاريرها وإنشاؤها بمساعد ذكي للنصوص، ودخول نماذج عملاء Meta إلى جهات الاتصال، ونافذة محادثة ذكية للموقع، ومساعد ذكي داخل النظام."
+        }
+      ],
+      "architecture": {
+        "layers": [
+          {
+            "label": "التطبيق",
+            "nodes": [
+              {
+                "name": "Next.js app",
+                "detail": "مساحة الإدارة، والنماذج العامة، وواجهات API، بالعربية والإنجليزية"
+              },
+              {
+                "name": "Website widget",
+                "detail": "سطر برمجي واحد يضيف المحادثة الذكية إلى أي صفحة"
+              }
+            ]
+          },
+          {
+            "label": "البيانات",
+            "nodes": [
+              {
+                "name": "Supabase Postgres",
+                "detail": "جهات الاتصال والفعاليات والنماذج والحملات وتتبع البريد، في 34 ملف ترحيل SQL"
+              }
+            ]
+          },
+          {
+            "label": "الخدمات",
+            "nodes": [
+              {
+                "name": "Resend",
+                "detail": "الإرسال، مع إشعارات موقّعة للوصول والفتح والنقر والبلاغات"
+              },
+              {
+                "name": "OpenRouter",
+                "detail": "الذكاء الاصطناعي للاستيراد ومسودات الرسائل والمساعد"
+              },
+              {
+                "name": "Meta Marketing API",
+                "detail": "مزامنة الإعلانات ونماذج العملاء والنشر"
+              }
+            ]
+          },
+          {
+            "label": "المهام المجدولة",
+            "nodes": [
+              {
+                "name": "GitHub Actions",
+                "detail": "الحملات المجدولة كل 5 دقائق، ورسائل أعياد الميلاد يومياً، ومزامنة الإعلانات كل ساعة، ومراجعة ذكية للإعلانات أسبوعياً"
+              }
+            ]
+          }
+        ],
+        "notes": [
+          "كل شخص يدخل بصلاحيته: مالك أو محرر أو مشاهد.",
+          "يتصل بنظام تشغيل منفصل عبر API بمفتاح مشترك: تدخل منه إجابات الاستبيانات، وتعود إليه نتائج الحملات.",
+          "اختبارات وحدات تغطي قراءة الملفات، والاستيراد، وروابط البريد، والجدولة، وربط Meta."
+        ]
+      },
+      "limits": "بُني لجهة واحدة، ولا يُباع كمنتج. أرقام الفتح تقريبية لأنها تعتمد على صورة تتبع، و\"وصلت\" تعني أن خادم بريد المستلم قبل الرسالة، لا أنها وصلت إلى صندوق الوارد. ميزات الإعلانات تحتاج حساب Meta الخاص بالعميل ومفاتيحه."
+    }
+  },
+  {
+    "group": "client",
+    "slug": "consulting-os",
+    "name": "Mentora OS",
+    "category": "BusinessApplication",
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "Drizzle ORM",
+      "PostgreSQL",
+      "Vercel AI SDK",
+      "Resend",
+      "Vercel"
+    ],
+    "images": [
+      {
+        "file": "/work/consulting-os/dashboard.webp",
+        "width": 1440,
+        "height": 900,
+        "en": "Dashboard: revenue collected, weighted pipeline, project health, overdue tasks and the client follow-ups due.",
+        "ar": "لوحة التحكم: الإيراد المحصّل، وقيمة الصفقات المرجّحة، وصحة المشاريع، والمهام المتأخرة، ومتابعات العملاء المستحقة."
+      },
+      {
+        "file": "/work/consulting-os/pipeline.webp",
+        "width": 1440,
+        "height": 900,
+        "en": "Pipeline: drag a deal between stages; overdue next steps are marked in red, and a won deal becomes a client.",
+        "ar": "مسار الصفقات: اسحب الصفقة بين المراحل؛ الخطوات المتأخرة باللون الأحمر، والصفقة الرابحة تتحول إلى عميل."
+      },
+      {
+        "file": "/work/consulting-os/project.webp",
+        "width": 1440,
+        "height": 900,
+        "en": "A project: health, progress from its tasks, hours logged, the phases the client sees on their portal, and the payment plan.",
+        "ar": "مشروع: حالته، والتقدم من مهامه، والساعات المسجلة، والمراحل التي يراها العميل في بوابته، وخطة الدفع."
+      },
+      {
+        "file": "/work/consulting-os/invoices.webp",
+        "width": 1440,
+        "height": 900,
+        "en": "Invoices: 15% VAT, ageing buckets, days to collect, and each invoice's status from draft to paid.",
+        "ar": "الفواتير: ضريبة 15%، وأعمار الديون، ومتوسط أيام التحصيل، وحالة كل فاتورة من مسودة إلى مدفوعة."
+      }
+    ],
+    "imageSource": {
+      "en": "Screenshots: a copy of the system running locally on its embedded database with the built-in demo workspace, rebranded as \"Mentora\" with a new name, logo, colours and fictional staff. Mentora is not a real company, and the client is not named.",
+      "ar": "الصور: نسخة من النظام تعمل محلياً على قاعدة بياناته المدمجة بمساحة العرض التجريبية، بعلامة بديلة اسمها \"Mentora\" باسم وشعار وألوان جديدة وموظفين وهميين. Mentora ليست شركة حقيقية، ولا يُذكر اسم العميل."
+    },
+    "en": {
+      "kind": "Operating system for a consulting firm",
+      "summary": "Built for a management consulting firm: pipeline, clients, projects, tasks, invoices, booking and an AI assistant in one Arabic and English workspace, with access set by role. Shown here rebranded as Mentora, with fictional data.",
+      "status": "Private client project. The source and the live system belong to the client, so there is no public repository or demo.",
+      "problem": [
+        "A consulting firm runs on deals, projects and invoices, and those usually live in tools that do not talk to each other: a CRM for the pipeline, a board for delivery, accounting for billing. Nobody can see in one place whether a client is quiet, a project is losing money or an invoice is late.",
+        "Access is the other problem. A consultant should see their own work, finance should see the invoices, and the partners should see everything, but a shared spreadsheet shows everyone everything."
+      ],
+      "useCase": {
+        "who": "A professional-services firm that sells projects, delivers them with a team and bills with VAT, and wants sales, delivery and money in one system.",
+        "steps": [
+          "A visitor books a discovery call on the firm's booking page. They are new, so the booking creates a lead in the pipeline.",
+          "The deal moves across the pipeline. When it is won, Convert turns it into a client, a project and a primary contact.",
+          "The project lead assigns tasks. Each assignee is notified in the app and by email, and logs their hours.",
+          "The client follows the project's phases, updates and shared files on a private portal link.",
+          "Finance issues a bilingual tax invoice with a payment link, and the dashboard shows it ageing until it is paid."
+        ]
+      },
+      "how": [
+        {
+          "title": "From deal to project",
+          "body": "A drag-and-drop pipeline with weighted value. Convert turns a won deal into a client, a project and a contact, so nothing is typed twice."
+        },
+        {
+          "title": "Client health",
+          "body": "Each client gets a health score from quiet days, overdue invoices, blocked projects and missed follow-ups, beside a timeline of calls, emails, meetings and WhatsApp messages."
+        },
+        {
+          "title": "Projects and tasks",
+          "body": "Phases, progress from tasks, time logging and profitability (contract value minus labour at cost rate minus expenses), shown only to roles allowed to see money. One task can go to several people, each with their own copy."
+        },
+        {
+          "title": "Invoices and payment",
+          "body": "Line items, 15% VAT, sequential numbers, ageing buckets and days to collect, a printable bilingual tax invoice with a ZATCA QR code, and hosted payment links through Moyasar."
+        },
+        {
+          "title": "Booking and client portal",
+          "body": "Public booking pages that respect the host's existing bookings and calendar, a Google Meet room per booking once Google is connected, email confirmations, and a private portal for each client."
+        },
+        {
+          "title": "An assistant that asks first",
+          "body": "The AI assistant reads live data through tools that apply the same permissions as the screens, cites the records it used, and only proposes tasks: nothing is created until a person ticks them and confirms."
+        }
+      ],
+      "architecture": {
+        "layers": [
+          {
+            "label": "App",
+            "nodes": [
+              {
+                "name": "Next.js app",
+                "detail": "Pages and Server Actions; every write is permission-checked and written to an audit log"
+              }
+            ]
+          },
+          {
+            "label": "Data",
+            "nodes": [
+              {
+                "name": "PostgreSQL",
+                "detail": "Drizzle ORM schema and migrations, on Supabase in production"
+              },
+              {
+                "name": "PGlite",
+                "detail": "Embedded Postgres for running it locally with a demo workspace and no setup"
+              }
+            ]
+          },
+          {
+            "label": "Services",
+            "nodes": [
+              {
+                "name": "OpenRouter",
+                "detail": "Models for the assistant and the survey builder, through the AI SDK"
+              },
+              {
+                "name": "Resend",
+                "detail": "Task, booking and portal emails in English and Arabic"
+              },
+              {
+                "name": "Vercel Blob",
+                "detail": "Private files, uploaded straight from the browser"
+              },
+              {
+                "name": "Google Calendar",
+                "detail": "A Meet room for each booking"
+              },
+              {
+                "name": "Moyasar",
+                "detail": "Hosted payment links"
+              }
+            ]
+          },
+          {
+            "label": "Hosting",
+            "nodes": [
+              {
+                "name": "Vercel",
+                "detail": "Deployment and a daily scheduled job"
+              }
+            ]
+          }
+        ],
+        "notes": [
+          "Five roles (chief executive, partner, team lead, consultant, finance), plus extra access per person.",
+          "Database migrations run before every build, so the schema and the code ship together.",
+          "Website analytics through one script tag, with no cookies and no stored IP addresses."
+        ]
+      },
+      "limits": "Built for one firm, not a multi-tenant product. The invoice QR code covers ZATCA Phase 1 only; Phase 2 reporting to Fatoora needs the firm's own ZATCA onboarding. WhatsApp campaigns are prepared and tracked here but sent by a separate sender service."
+    },
+    "ar": {
+      "kind": "نظام تشغيل لشركة استشارات",
+      "summary": "بُني لشركة استشارات إدارية: مسار الصفقات، والعملاء، والمشاريع، والمهام، والفواتير، والحجوزات، ومساعد ذكي، في مساحة عمل واحدة بالعربية والإنجليزية، والصلاحيات حسب الدور. يُعرض هنا بعلامة بديلة اسمها Mentora وببيانات وهمية.",
+      "status": "مشروع خاص لعميل. الكود والنظام العامل ملك للعميل، لذلك لا يوجد مستودع عام ولا نسخة تجريبية عامة.",
+      "problem": [
+        "شركة الاستشارات تعيش على الصفقات والمشاريع والفواتير، وهذه عادةً موزعة على أدوات لا تتواصل: نظام للصفقات، ولوحة للتنفيذ، وبرنامج محاسبة للفوترة. لا أحد يرى في مكان واحد أن عميلاً انقطع تواصله، أو أن مشروعاً يخسر، أو أن فاتورة تأخرت.",
+        "والمشكلة الأخرى هي الصلاحيات. المستشار يجب أن يرى عمله، والمالية ترى الفواتير، والشركاء يرون كل شيء، لكن الجدول المشترك يُظهر كل شيء للجميع."
+      ],
+      "useCase": {
+        "who": "شركة خدمات مهنية تبيع مشاريع، وتنفذها بفريق، وتفوتر بضريبة القيمة المضافة، وتريد المبيعات والتنفيذ والمال في نظام واحد.",
+        "steps": [
+          "يحجز زائر مكالمة تعريفية من صفحة الحجز. هو جديد، فيُنشئ الحجز عميلاً محتملاً في مسار الصفقات.",
+          "تتقدم الصفقة عبر المراحل، وعند ربحها يحوّلها زر التحويل إلى عميل ومشروع وجهة اتصال رئيسية.",
+          "يوزع قائد المشروع المهام، فيصل لكل مكلف إشعار في النظام وبالبريد، ويسجل ساعاته.",
+          "يتابع العميل مراحل المشروع وتحديثاته وملفاته المشتركة من رابط بوابة خاص.",
+          "تصدر المالية فاتورة ضريبية ثنائية اللغة برابط دفع، وتُظهر لوحة التحكم عمرها حتى تُدفع."
+        ]
+      },
+      "how": [
+        {
+          "title": "من الصفقة إلى المشروع",
+          "body": "مسار صفقات بالسحب والإفلات مع قيمة مرجّحة. زر التحويل ينقل الصفقة الرابحة إلى عميل ومشروع وجهة اتصال، فلا يُكتب شيء مرتين."
+        },
+        {
+          "title": "صحة العميل",
+          "body": "لكل عميل مؤشر صحة من أيام انقطاع التواصل، والفواتير المتأخرة، والمشاريع المتعثرة، والمتابعات الفائتة، بجانب سجل زمني للمكالمات والرسائل والاجتماعات وواتساب."
+        },
+        {
+          "title": "المشاريع والمهام",
+          "body": "مراحل، وتقدم من المهام، وتسجيل الوقت، والربحية (قيمة العقد ناقص تكلفة العمل ناقص المصاريف)، ولا يراها إلا من يحق له رؤية المال. والمهمة الواحدة يمكن أن تُسند لعدة أشخاص، لكل منهم نسخته."
+        },
+        {
+          "title": "الفواتير والدفع",
+          "body": "بنود، وضريبة 15%، وأرقام متسلسلة، وأعمار الديون، وأيام التحصيل، وفاتورة ضريبية ثنائية اللغة قابلة للطباعة برمز QR الخاص بهيئة الزكاة والضريبة والجمارك، وروابط دفع عبر Moyasar."
+        },
+        {
+          "title": "الحجز وبوابة العميل",
+          "body": "صفحات حجز عامة تراعي حجوزات المضيف وتقويمه، وغرفة Google Meet لكل حجز بعد ربط حساب Google، ورسائل تأكيد، وبوابة خاصة لكل عميل."
+        },
+        {
+          "title": "مساعد يسأل أولاً",
+          "body": "المساعد الذكي يقرأ البيانات الحية عبر أدوات تطبق صلاحيات الشاشات نفسها، ويذكر السجلات التي اعتمد عليها، ويقترح المهام فقط: لا يُنشأ شيء حتى يختارها شخص ويؤكد."
+        }
+      ],
+      "architecture": {
+        "layers": [
+          {
+            "label": "التطبيق",
+            "nodes": [
+              {
+                "name": "Next.js app",
+                "detail": "الصفحات وServer Actions؛ كل تعديل يُتحقق من صلاحيته ويُسجل في سجل التدقيق"
+              }
+            ]
+          },
+          {
+            "label": "البيانات",
+            "nodes": [
+              {
+                "name": "PostgreSQL",
+                "detail": "مخطط Drizzle ORM وملفات الترحيل، على Supabase في الإنتاج"
+              },
+              {
+                "name": "PGlite",
+                "detail": "Postgres مدمج لتشغيله محلياً بمساحة تجريبية ودون إعداد"
+              }
+            ]
+          },
+          {
+            "label": "الخدمات",
+            "nodes": [
+              {
+                "name": "OpenRouter",
+                "detail": "نماذج المساعد ومنشئ الاستبيانات، عبر AI SDK"
+              },
+              {
+                "name": "Resend",
+                "detail": "رسائل المهام والحجوزات والبوابة بالعربية والإنجليزية"
+              },
+              {
+                "name": "Vercel Blob",
+                "detail": "ملفات خاصة تُرفع مباشرة من المتصفح"
+              },
+              {
+                "name": "Google Calendar",
+                "detail": "غرفة Meet لكل حجز"
+              },
+              {
+                "name": "Moyasar",
+                "detail": "روابط دفع مستضافة"
+              }
+            ]
+          },
+          {
+            "label": "الاستضافة",
+            "nodes": [
+              {
+                "name": "Vercel",
+                "detail": "النشر ومهمة مجدولة يومية"
+              }
+            ]
+          }
+        ],
+        "notes": [
+          "خمسة أدوار (الرئيس التنفيذي، والشريك، وقائد الفريق، والمستشار، والمالية)، مع صلاحيات إضافية لكل شخص.",
+          "ملفات ترحيل قاعدة البيانات تعمل قبل كل بناء، فيُنشر المخطط والكود معاً.",
+          "تحليلات للموقع بسطر برمجي واحد، دون ملفات تعريف ارتباط ودون حفظ عناوين IP."
+        ]
+      },
+      "limits": "بُني لشركة واحدة، وليس منتجاً متعدد المستأجرين. رمز QR في الفاتورة يغطي المرحلة الأولى من الفوترة الإلكترونية فقط؛ المرحلة الثانية والربط مع منصة فاتورة تحتاج تسجيل الشركة نفسها لدى الهيئة. حملات واتساب تُجهز وتُتابع هنا، لكن الإرسال تتولاه خدمة منفصلة."
+    }
   }
 ]

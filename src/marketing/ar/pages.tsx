@@ -24,6 +24,7 @@ import { ArabicCta, ArabicSectionHeader } from "./Layout";
 import { TechMarquee } from "../components/TechMarquee";
 import { CountUp } from "../components/CountUp";
 import { SystemsGrid } from "../components/SystemsGrid";
+import { ClientWorkGrid } from "../components/ClientWorkGrid";
 import { ProductGrid } from "../components/ProductGrid";
 import { SystemServices } from "../components/SystemServices";
 import portrait640 from "../../assets/portrait-640.webp";
@@ -381,7 +382,7 @@ const ArabicProjects = () => {
         <ArabicSectionHeader
           eyebrow="المشاريع"
           title="افتحها واحكم بنفسك."
-          body="أنظمة تعمل الآن، وكود مفتوح المصدر. لا أنشر أعداد عملاء ولا أرقام توفير ولا شهادات — ما أستطيع أن أريك إياه هو العمل نفسه."
+          body="أنظمة تعمل الآن، وأنظمة خاصة أعرضها بعلامة تجريبية، وكود مفتوح المصدر. لا أنشر أعداد عملاء ولا أرقام توفير ولا شهادات — ما أستطيع أن أريك إياه هو العمل نفسه."
         />
 
         <div className="mt-12 grid gap-5 lg:grid-cols-3">
@@ -432,6 +433,14 @@ const ArabicProjects = () => {
             </ul>
           </div>
         )}
+
+        <ClientWorkGrid
+          rtl
+          title="بُنيت لعملاء، وتُعرض كنسخ تجريبية"
+          body="بنيت هذه الأنظمة لعميل، والكود ملك له. الصور من نسخة لكل نظام بعلامة تجريبية اسمها Mentora وببيانات تجريبية، لترى العمل دون اسم العميل أو بياناته."
+          badge="نظام خاص لعميل"
+          caseLabel="كيف يعمل"
+        />
 
         <div
           className="card mt-5 flex flex-col gap-5 p-6 md:flex-row md:items-center md:justify-between md:p-7"

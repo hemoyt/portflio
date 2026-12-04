@@ -28,8 +28,10 @@ describe("case studies", () => {
   });
 
   it("puts every case study in a known group", () => {
-    for (const work of WORK) expect(["system", "product"]).toContain(work.group);
-    expect(workInGroup("system").length + workInGroup("product").length).toBe(WORK.length);
+    for (const work of WORK) expect(["system", "product", "client"]).toContain(work.group);
+    expect(workInGroup("system").length + workInGroup("product").length + workInGroup("client").length).toBe(
+      WORK.length,
+    );
   });
 
   it("covers every system on the homepage, in both languages, in the same order", () => {
@@ -48,6 +50,23 @@ describe("case studies", () => {
     for (const work of workInGroup("product")) {
       expect(work.category).toMatch(/Application$/);
       if (work.live) expect(work.live).toMatch(/^https:\/\//);
+    }
+  });
+
+  it("keeps client work private: no repository, no live link, and a stated demo brand", () => {
+    expect(workInGroup("client").length).toBeGreaterThan(0);
+    for (const work of workInGroup("client")) {
+      expect(work.repo).toBeUndefined();
+      expect(work.href).toBeUndefined();
+      expect(work.live).toBeUndefined();
+      expect(work.service).toBeUndefined();
+      expect(work.category).toMatch(/Application$/);
+      // Nothing in the entry may point at the client's code or site.
+      expect(JSON.stringify(work)).not.toMatch(/github\.com|https?:\/\//);
+      // The page has to say the screenshots are a rebranded copy, in both languages.
+      expect(work.imageSource.en).toContain(work.name.split(" ")[0]);
+      expect(work.imageSource.ar).toContain(work.name.split(" ")[0]);
+      expect(work.imageSource.en).toMatch(/not a real company/);
     }
   });
 
@@ -72,9 +91,11 @@ describe("case studies", () => {
         expect(work.ar.how.length).toBe(work.en.how.length);
       });
 
-      it("links to its public repository", () => {
-        expect(work.href).toBe(`https://github.com/${work.repo}`);
-      });
+      if (work.group !== "client") {
+        it("links to its public repository", () => {
+          expect(work.href).toBe(`https://github.com/${work.repo}`);
+        });
+      }
 
       it("says where its screenshots come from", () => {
         expect(work.imageSource.en.trim()).not.toBe("");
