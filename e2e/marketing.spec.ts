@@ -161,15 +161,14 @@ test.describe("marketing site", () => {
     const products = page.locator("#products");
 
     await expect(products.getByText("8 products, shipped on my own time.")).toBeVisible();
-    await expect(products.getByRole("link", { name: /focusflowai\.site/ })).toHaveAttribute(
-      "href",
-      "https://focusflowai.site/",
-    );
-    await expect(products.getByRole("link", { name: /github\.com\/ibrahembuilds/ })).toHaveCount(4);
+    // Each card names where the product lives and opens its case study,
+    // which carries the live and source links (checked per case below).
+    await expect(products.getByRole("link", { name: /focusflowai\.site/ })).toHaveAttribute("href", "/work/focusflow");
     await expect(products.getByRole("link", { name: /truth-check-eta\.vercel\.app/ })).toHaveAttribute(
       "href",
-      "https://truth-check-eta.vercel.app/",
+      "/work/truthcheck",
     );
+    await expect(products.locator('a[href^="/work/"]')).toHaveCount(8);
   });
 
   test("the systems section links every system and agent to its case study", async ({ page }) => {
@@ -186,19 +185,39 @@ test.describe("marketing site", () => {
     }
   });
 
-  const CASES: [string, string][] = [
-    ["homing", "homing-mail"],
-    ["dm-ai-chat", "DM-Chat-ai"],
-    ["crewbot", "CrewBot"],
-    ["scrapex", "ScrapeX"],
-    ["arda", "arda-agent"],
+  // [slug, repository, homepage section, live app]
+  const CASES: [string, string, "systems" | "products", string?][] = [
+    ["homing", "homing-mail", "systems"],
+    ["dm-ai-chat", "DM-Chat-ai", "systems"],
+    ["crewbot", "CrewBot", "systems"],
+    ["scrapex", "ScrapeX", "systems"],
+    ["arda", "arda-agent", "systems"],
+    ["focusflow", "focusflow", "products", "https://focusflowai.site/"],
+    ["ai-student", "ai-student", "products", "https://ai-student-omega.vercel.app/"],
+    ["boltfy", "boltfy", "products", "https://boltfy-five.vercel.app/"],
+    ["truthcheck", "TruthCheck", "products", "https://truth-check-eta.vercel.app/"],
+    ["carousel-studio", "carousel-studio", "products"],
+    ["ai-web-builder", "AI-web-builder-", "products"],
+    ["grabbox", "GrabBox", "products"],
+    ["agencyos", "agencyos-firebase", "products"],
   ];
 
-  for (const [slug, repo] of CASES) {
+  test("each product card opens its case study", async ({ page }) => {
+    await page.goto("/");
+    for (const [slug, , section] of CASES) {
+      if (section === "products") await expect(page.locator(`#products a[href="/work/${slug}"]`)).toBeVisible();
+    }
+    await page.goto("/ar/");
+    for (const [slug, , section] of CASES) {
+      if (section === "products") await expect(page.locator(`#products a[href="/ar/work/${slug}/"]`)).toBeVisible();
+    }
+  });
+
+  for (const [slug, repo, section, live] of CASES) {
     test(`the ${slug} case study explains the problem, use case, how it works and architecture`, async ({ page }) => {
       for (const [path, headings, back] of [
-        [`/work/${slug}`, ["The problem", "Use case", "How it works", "Architecture", "Screenshots"], "/#systems"],
-        [`/ar/work/${slug}/`, ["المشكلة", "مثال استخدام", "كيف يعمل", "البنية", "لقطات الشاشة"], "/ar/#systems"],
+        [`/work/${slug}`, ["At a glance", "The problem", "Use case", "How it works", "Architecture", "Screenshots"], `/#${section}`],
+        [`/ar/work/${slug}/`, ["نظرة سريعة", "المشكلة", "مثال استخدام", "كيف يعمل", "البنية", "لقطات الشاشة"], `/ar/#${section}`],
       ] as const) {
         await page.goto(path);
         await expect(page.locator("h1")).toHaveCount(1);
@@ -207,6 +226,8 @@ test.describe("marketing site", () => {
         }
         await expect(page.locator(`main a[href="https://github.com/ibrahembuilds/${repo}"]`).first()).toBeVisible();
         await expect(page.locator(`main a[href="${back}"]`).first()).toBeVisible();
+        if (live) await expect(page.locator(`main a[href="${live}"]`).first()).toBeVisible();
+        else await expect(page.locator("main article > header a.btn-primary")).toHaveCount(0);
 
         // Every screenshot actually loads.
         const images = page.locator(`main img[src^="/work/${slug}/"]`);
@@ -234,6 +255,32 @@ test.describe("marketing site", () => {
       expect(sitemap).toContain(`<loc>https://ibrahemahmed.com/ar/work/${slug}/</loc>`);
     }
     expect(sitemap).toContain("https://ibrahemahmed.com/work/arda/answer.webp");
+    expect(sitemap).toContain("https://ibrahemahmed.com/work/focusflow/dashboard.webp");
+  });
+
+  test("product case studies declare the application, its source and the breadcrumb", async ({ request }) => {
+    const html = await (await request.get("/work/focusflow")).text();
+    const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)![1])["@graph"];
+    const app = graph.find((node: { "@type": string }) => node["@type"] === "SoftwareApplication");
+    expect(app).toMatchObject({ url: "https://focusflowai.site/", operatingSystem: "Web", applicationCategory: "ProductivityApplication" });
+    const source = graph.find((node: { "@type": string }) => node["@type"] === "SoftwareSourceCode");
+    expect(source.codeRepository).toBe("https://github.com/ibrahembuilds/focusflow");
+    expect(source.targetProduct["@id"]).toBe(app["@id"]);
+    const crumbs = graph.find((node: { "@type": string }) => node["@type"] === "BreadcrumbList");
+    expect(crumbs.itemListElement.map((item: { item: string }) => item.item)).toEqual([
+      "https://ibrahemahmed.com/",
+      "https://ibrahemahmed.com/#products",
+      "https://ibrahemahmed.com/work/focusflow",
+    ]);
+
+    for (const [path, page] of [
+      ["/llms-full.txt", "https://ibrahemahmed.com/work/agencyos"],
+      ["/ar/llms-full.txt", "https://ibrahemahmed.com/ar/work/agencyos/"],
+    ]) {
+      const text = await (await request.get(path)).text();
+      expect(text).toContain(page);
+      expect(text).toContain("https://github.com/ibrahembuilds/agencyos-firebase");
+    }
   });
 
   test("the experience section carries only verified facts", async ({ page }) => {
@@ -540,7 +587,7 @@ test.describe("marketing site", () => {
   test("layout does not scroll horizontally at phone width", async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 780 });
 
-    for (const path of ["/", "/ar/", "/press", "/ar/press/", "/work/homing", "/ar/work/dm-ai-chat/"]) {
+    for (const path of ["/", "/ar/", "/press", "/ar/press/", "/work/homing", "/ar/work/dm-ai-chat/", "/work/ai-web-builder", "/ar/work/carousel-studio/"]) {
       await page.goto(path);
       const overflows = await page.evaluate(
         () => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,

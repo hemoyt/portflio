@@ -5,13 +5,14 @@
 Canonical site: https://ibrahemahmed.com/ (a single scrolling page)
 Arabic version: https://ibrahemahmed.com/ar/ (and /ar/llms.txt)
 Systems Teardown assessment: https://audit.ibrahemahmed.com/
+Full text of every case study: https://ibrahemahmed.com/llms-full.txt
 
 ## Sections on the page
 
 - https://ibrahemahmed.com/#experience — role, background, who this is for
 - https://ibrahemahmed.com/#projects — delivered client systems and public code
 - https://ibrahemahmed.com/#systems — systems and AI agents he built, each with a case study
-- https://ibrahemahmed.com/#products — his own SaaS products, built and shipped independently
+- https://ibrahemahmed.com/#products — his own products, built and shipped independently, each with a case study
 - https://ibrahemahmed.com/#services — the four offers, plus two of his systems installed for one business
 - https://ibrahemahmed.com/#how-i-work — Map, Quote, Build, Hand over
 - https://ibrahemahmed.com/#faq — questions owners ask
@@ -80,14 +81,16 @@ Prices are not published. Every build is quoted as fixed scope, fixed price and 
 
 ## Products (his own, shipped under KanyouAI)
 
-- FocusFlow (https://focusflowai.site/) — AI task planning and focus app: breaks a goal into subtasks, pairs it with a Pomodoro timer
-- AI Student (https://ai-student-omega.vercel.app/) — Arabic-first AI tutoring platform for Sudanese middle school students, grounded in their actual curriculum
-- Boltfy (https://boltfy-five.vercel.app/) — drag-and-drop form and newsletter builder with a real-time analytics dashboard
-- TruthCheck (https://truth-check-eta.vercel.app/) — evidence-first fact-checking: a claim, link, image or document in, a sourced verdict out
-- Carousel Studio (https://github.com/ibrahembuilds/carousel-studio) — open-source AI social carousel builder that exports to PNG, JPG, PDF or editable PowerPoint
-- AI Web Builder (https://github.com/ibrahembuilds/AI-web-builder-) — open-source AI website generator, no live demo
-- GrabBox (https://github.com/ibrahembuilds/GrabBox) — shared pages, an HTML studio and an encrypted key vault, with no account and no dependencies
-- AgencyOS (https://github.com/ibrahembuilds/agencyos-firebase) — agency operating system, working MVP: CRM, leads, lead forms and projects on Supabase
+Each has a case study (problem, use case, how it works, architecture, real screenshots, limits) at the first URL, the source at the second and, where there is one, the live app at the third.
+
+- FocusFlow — https://ibrahemahmed.com/work/focusflow — https://github.com/ibrahembuilds/focusflow — https://focusflowai.site/ — Type a goal, answer a few questions, and get a plan of tasks small enough to start today, with a focus timer, streaks and study circles. Live at focusflowai.site. Open source under MIT.
+- AI Student — https://ibrahemahmed.com/work/ai-student — https://github.com/ibrahembuilds/ai-student — https://ai-student-omega.vercel.app/ — An Arabic AI tutor for Sudanese middle school students that answers only from their official textbooks, and turns the same pages into flashcards, quizzes, exams and summaries. Live demo at ai-student-omega.vercel.app. Source on GitHub.
+- Boltfy — https://ibrahemahmed.com/work/boltfy — https://github.com/ibrahembuilds/boltfy — https://boltfy-five.vercel.app/ — Build a signup form, embed it on any site, collect subscribers with their consent, and send them email campaigns from the same place. Live demo at boltfy-five.vercel.app. Source on GitHub.
+- TruthCheck — https://ibrahemahmed.com/work/truthcheck — https://github.com/ibrahembuilds/TruthCheck — https://truth-check-eta.vercel.app/ — Paste a claim, a link, an image or a document. TruthCheck searches the web for evidence and returns a verdict with its sources, which you can export as a PDF. Live demo at truth-check-eta.vercel.app. Source on GitHub.
+- Carousel Studio — https://ibrahemahmed.com/work/carousel-studio — https://github.com/ibrahembuilds/carousel-studio — Say what the carousel should get readers to do. AI writes the slides, you edit them on a canvas, and you export PNG, JPG, PDF or editable PowerPoint. Open source under MIT. Runs locally; no public demo.
+- AI Web Builder — https://ibrahemahmed.com/work/ai-web-builder — https://github.com/ibrahembuilds/AI-web-builder- — Describe a website in plain words, pick a type and optional images, and get a page you can edit in a live HTML, CSS and JavaScript playground and download as plain files. Open source under MIT. No public demo.
+- GrabBox — https://ibrahemahmed.com/work/grabbox — https://github.com/ibrahembuilds/GrabBox — One small server with three tools: pages you share with a link, an HTML studio with a live preview, and an encrypted vault for API keys. No account, no tracking, no dependencies. Source on GitHub. Runs on your own computer or server; no public demo.
+- AgencyOS — https://ibrahemahmed.com/work/agencyos — https://github.com/ibrahembuilds/agencyos-firebase — One private workspace for an agency owner: leads, clients, projects, tasks, proposals, basic invoices and branding, on a Supabase project you own. Working MVP. Source on GitHub; no public demo.
 
 ## Systems and AI agents (his own, public source code, self-hosted)
 

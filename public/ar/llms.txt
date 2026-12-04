@@ -5,13 +5,14 @@
 الرابط الأساسي بالعربية: https://ibrahemahmed.com/ar/ (صفحة واحدة تُقرأ بالتمرير)
 النسخة الإنجليزية: https://ibrahemahmed.com/
 تفكيك الأنظمة: https://audit.ibrahemahmed.com/
+النص الكامل لكل دراسات الحالة: https://ibrahemahmed.com/ar/llms-full.txt
 
 ## أقسام الصفحة
 
 - https://ibrahemahmed.com/ar/#experience — الخبرة والخلفية ولمن هذا مناسب
 - https://ibrahemahmed.com/ar/#projects — أنظمة عملاء مُسلَّمة وكود عام
 - https://ibrahemahmed.com/ar/#systems — أنظمة ووكلاء ذكاء اصطناعي بناها، لكل منها دراسة حالة
-- https://ibrahemahmed.com/ar/#products — منتجاته الخاصة، مبنية ومُطلَقة باستقلالية
+- https://ibrahemahmed.com/ar/#products — منتجاته الخاصة، مبنية ومُطلَقة باستقلالية، لكل منها دراسة حالة
 - https://ibrahemahmed.com/ar/#services — الخدمات الأربع، ونظامان من أنظمته يُثبَّتان لشركة واحدة
 - https://ibrahemahmed.com/ar/#how-i-work — طريقة العمل: الرسم، التسعير، البناء، التسليم
 - https://ibrahemahmed.com/ar/#faq — أسئلة يطرحها أصحاب الشركات
@@ -80,14 +81,16 @@
 
 ## منتجات (خاصة به، تحت KanyouAI)
 
-- FocusFlow (https://focusflowai.site/) — تطبيق تخطيط مهام وتركيز بالذكاء الاصطناعي، يقسّم الهدف إلى مهام فرعية ويقرنه بمؤقّت بومودورو
-- AI Student (https://ai-student-omega.vercel.app/) — منصة تدريس بالذكاء الاصطناعي تبدأ بالعربية لطلاب المرحلة المتوسطة في السودان، مستندة إلى منهجهم الفعلي
-- Boltfy (https://boltfy-five.vercel.app/) — أداة بناء نماذج ونشرات بريدية بالسحب والإفلات مع لوحة تحليلات لحظية
-- TruthCheck (https://truth-check-eta.vercel.app/) — تحقّق من الأخبار يبدأ بالأدلة: ادعاء أو رابط أو صورة أو مستند، وحكم موثّق بالمصادر
-- Carousel Studio (https://github.com/ibrahembuilds/carousel-studio) — أداة مفتوحة المصدر لبناء منشورات Carousel بالذكاء الاصطناعي، تصدّر PNG وJPG وPDF وPowerPoint قابلاً للتعديل
-- AI Web Builder (https://github.com/ibrahembuilds/AI-web-builder-) — مولّد مواقع بالذكاء الاصطناعي مفتوح المصدر، بلا نسخة تجريبية منشورة
-- GrabBox (https://github.com/ibrahembuilds/GrabBox) — صفحات مشتركة واستوديو HTML وخزنة مفاتيح مشفّرة، بلا حساب وبلا اعتماديات
-- AgencyOS (https://github.com/ibrahembuilds/agencyos-firebase) — نظام تشغيل للوكالات، نسخة أولى عاملة: إدارة عملاء وعملاء محتملين ونماذج ومشاريع على Supabase
+لكل منها دراسة حالة (المشكلة، مثال استخدام، كيف يعمل، البنية، لقطات حقيقية، الحدود) على الرابط الأول، والكود على الرابط الثاني، والتطبيق المنشور على الثالث حين يوجد.
+
+- FocusFlow — https://ibrahemahmed.com/ar/work/focusflow/ — https://github.com/ibrahembuilds/focusflow — https://focusflowai.site/ — اكتب هدفك، وأجب عن أسئلة قليلة، واحصل على خطة من مهام صغيرة تبدأ بها اليوم، مع مؤقّت تركيز وسلسلة أيام ودوائر دراسة. يعمل على focusflowai.site. مفتوح المصدر برخصة MIT.
+- AI Student — https://ibrahemahmed.com/ar/work/ai-student/ — https://github.com/ibrahembuilds/ai-student — https://ai-student-omega.vercel.app/ — مساعد تعليمي بالعربية لطلاب المرحلة المتوسطة في السودان، يجيب من كتبهم الرسمية فقط، ويحوّل الصفحات نفسها إلى بطاقات مراجعة واختبارات قصيرة وامتحانات وملخصات. نسخة تجريبية على ai-student-omega.vercel.app. الكود على GitHub.
+- Boltfy — https://ibrahemahmed.com/ar/work/boltfy/ — https://github.com/ibrahembuilds/boltfy — https://boltfy-five.vercel.app/ — ابنِ نموذج تسجيل، وضعه في أي موقع، واجمع المشتركين بموافقتهم، وأرسل إليهم حملات بريدية من المكان نفسه. نسخة تجريبية على boltfy-five.vercel.app. الكود على GitHub.
+- TruthCheck — https://ibrahemahmed.com/ar/work/truthcheck/ — https://github.com/ibrahembuilds/TruthCheck — https://truth-check-eta.vercel.app/ — ألصق ادعاءً أو رابطاً أو صورة أو مستنداً. يبحث TruthCheck في الويب عن أدلة ويعيد حكماً مع مصادره، ويمكنك تصديره بصيغة PDF. نسخة تجريبية على truth-check-eta.vercel.app. الكود على GitHub.
+- Carousel Studio — https://ibrahemahmed.com/ar/work/carousel-studio/ — https://github.com/ibrahembuilds/carousel-studio — قل ما الذي يجب أن يفعله القارئ بعد المنشور. يكتب الذكاء الاصطناعي الشرائح، وتعدّلها على لوحة، وتصدّرها بصيغة PNG أو JPG أو PDF أو PowerPoint قابل للتعديل. مفتوح المصدر برخصة MIT. يعمل محلياً؛ لا نسخة تجريبية عامة.
+- AI Web Builder — https://ibrahemahmed.com/ar/work/ai-web-builder/ — https://github.com/ibrahembuilds/AI-web-builder- — صف الموقع بكلمات عادية، واختر نوعه وصوراً إن أردت، واحصل على صفحة تعدّلها في ساحة HTML وCSS وJavaScript مباشرة وتنزّلها كملفات عادية. مفتوح المصدر برخصة MIT. لا نسخة تجريبية عامة.
+- GrabBox — https://ibrahemahmed.com/ar/work/grabbox/ — https://github.com/ibrahembuilds/GrabBox — خادم صغير واحد بثلاث أدوات: صفحات تشاركها برابط، واستوديو HTML بمعاينة مباشرة، وخزنة مشفّرة لمفاتيح API. بلا حساب، وبلا تتبّع، وبلا اعتماديات. الكود على GitHub. يعمل على جهازك أو خادمك؛ لا نسخة تجريبية عامة.
+- AgencyOS — https://ibrahemahmed.com/ar/work/agencyos/ — https://github.com/ibrahembuilds/agencyos-firebase — مساحة عمل خاصة واحدة لصاحب الوكالة: العملاء المحتملون والعملاء والمشاريع والمهام والعروض والفواتير البسيطة والهوية، على مشروع Supabase تملكه. نسخة أولى عاملة. الكود على GitHub؛ لا نسخة تجريبية عامة.
 
 ## أنظمة ووكلاء ذكاء اصطناعي (خاصة به، كود مصدري عام، استضافة ذاتية)
 

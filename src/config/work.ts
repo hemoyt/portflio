@@ -1,8 +1,8 @@
 import registry from "./work.json";
 
 /**
- * Case studies for the systems and agents, one page each in English and
- * Arabic: /work/<slug> and /ar/work/<slug>/.
+ * Case studies for the systems, agents and products, one page each in English
+ * and Arabic: /work/<slug> and /ar/work/<slug>/.
  *
  * The JSON file beside this one is the single source of truth. This module
  * types it for the pages; scripts/seo-data.mjs reads the same file for the
@@ -23,6 +23,8 @@ export type ArchitectureLayer = { label: string; nodes: ArchitectureNode[] };
 export type WorkCopy = {
   kind: string;
   summary: string;
+  /** One line on where it runs and under what licence, e.g. "Live at …. Open source under MIT." */
+  status: string;
   problem: string[];
   useCase: { who: string; steps: string[] };
   how: { title: string; body: string }[];
@@ -30,11 +32,19 @@ export type WorkCopy = {
   limits: string;
 };
 
+/** "system": self-hosted systems and agents (#systems). "product": my own products (#products). */
+export type WorkGroup = "system" | "product";
+
 export type Work = {
+  group: WorkGroup;
   slug: string;
   name: string;
   repo: string;
   href: string;
+  /** Public deployment, where there is one. Products without it say so in their status line. */
+  live?: string;
+  /** schema.org applicationCategory for products, e.g. "EducationalApplication". */
+  category?: string;
   stack: string[];
   /** Id of the ready-built service in content.ts that installs this system, if any. */
   service?: string;
@@ -44,9 +54,12 @@ export type Work = {
   ar: WorkCopy;
 };
 
-export const WORK: Work[] = registry;
+export const WORK = registry as Work[];
 
 export const workPath = (slug: string, locale: Locale = "en") =>
   locale === "ar" ? `/ar/work/${slug}/` : `/work/${slug}`;
 
 export const findWork = (slug: string) => WORK.find((item) => item.slug === slug);
+
+/** The entries of one group, in the order they appear on the homepage. */
+export const workInGroup = (group: WorkGroup) => WORK.filter((item) => item.group === group);

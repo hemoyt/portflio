@@ -314,13 +314,17 @@ export const OPEN_SOURCE_NOTE =
 /* Products — SaaS tools built and shipped independently, not client work.     */
 /* -------------------------------------------------------------------------- */
 
-export type Product = ClientSystem;
+export type Product = ClientSystem & {
+  /** Case study at /work/<slug>, defined in work.json. */
+  slug: string;
+};
 
 export const PRODUCTS_INTRO =
   "Alongside client work, I build and ship my own products under KanyouAI. Same habit, aimed at my own ideas instead of someone else's process.";
 
 export const PRODUCTS: Product[] = [
   {
+    slug: "focusflow",
     name: "FocusFlow",
     href: "https://focusflowai.site/",
     domain: "focusflowai.site",
@@ -329,6 +333,7 @@ export const PRODUCTS: Product[] = [
     featured: true,
   },
   {
+    slug: "ai-student",
     name: "AI Student",
     href: "https://ai-student-omega.vercel.app/",
     domain: "ai-student-omega.vercel.app",
@@ -337,14 +342,16 @@ export const PRODUCTS: Product[] = [
     featured: true,
   },
   {
+    slug: "boltfy",
     name: "Boltfy",
     href: "https://boltfy-five.vercel.app/",
     domain: "boltfy-five.vercel.app",
-    kind: "Drag-and-drop form and newsletter builder",
-    body: "Build forms, manage the people who fill them in, and send them email updates, with a real-time analytics dashboard behind it.",
+    kind: "Form builder and email newsletter tool",
+    body: "Build a signup form, embed it on any site, collect subscribers with their consent and send them email campaigns, with one-click unsubscribe in every email.",
     featured: true,
   },
   {
+    slug: "truthcheck",
     name: "TruthCheck",
     href: "https://truth-check-eta.vercel.app/",
     domain: "truth-check-eta.vercel.app",
@@ -353,6 +360,7 @@ export const PRODUCTS: Product[] = [
     featured: true,
   },
   {
+    slug: "carousel-studio",
     name: "Carousel Studio",
     href: "https://github.com/ibrahembuilds/carousel-studio",
     domain: "github.com/ibrahembuilds",
@@ -361,6 +369,7 @@ export const PRODUCTS: Product[] = [
     featured: true,
   },
   {
+    slug: "ai-web-builder",
     name: "AI Web Builder",
     href: "https://github.com/ibrahembuilds/AI-web-builder-",
     domain: "github.com/ibrahembuilds",
@@ -369,6 +378,7 @@ export const PRODUCTS: Product[] = [
     featured: true,
   },
   {
+    slug: "grabbox",
     name: "GrabBox",
     href: "https://github.com/ibrahembuilds/GrabBox",
     domain: "github.com/ibrahembuilds",
@@ -377,6 +387,7 @@ export const PRODUCTS: Product[] = [
     featured: false,
   },
   {
+    slug: "agencyos",
     name: "AgencyOS",
     href: "https://github.com/ibrahembuilds/agencyos-firebase",
     domain: "github.com/ibrahembuilds",

@@ -190,13 +190,17 @@ export const CLIENT_SYSTEMS_AR: ClientSystemAr[] = [
 export const OPEN_SOURCE_NOTE_AR =
   "مستودعات عامة على GitHub تتضمن اختبارات وحدة واختبارات لواجهات برمجية واختبارات شاملة ومتعددة اللغات. يمكنك قراءة كيف أكتب البرمجيات وأختبرها قبل أن توظفني.";
 
-export type ProductAr = ClientSystemAr;
+export type ProductAr = ClientSystemAr & {
+  /** Case study at /ar/work/<slug>/, defined in work.json. */
+  slug: string;
+};
 
 export const PRODUCTS_INTRO_AR =
   "إلى جانب العمل مع العملاء، أبني وأُطلق منتجاتي الخاصة تحت KanyouAI. العادة نفسها، موجَّهة نحو أفكاري بدل عملية شخص آخر.";
 
 export const PRODUCTS_AR: ProductAr[] = [
   {
+    slug: "focusflow",
     name: "FocusFlow",
     href: "https://focusflowai.site/",
     domain: "focusflowai.site",
@@ -205,6 +209,7 @@ export const PRODUCTS_AR: ProductAr[] = [
     featured: true,
   },
   {
+    slug: "ai-student",
     name: "AI Student",
     href: "https://ai-student-omega.vercel.app/",
     domain: "ai-student-omega.vercel.app",
@@ -213,14 +218,16 @@ export const PRODUCTS_AR: ProductAr[] = [
     featured: true,
   },
   {
+    slug: "boltfy",
     name: "Boltfy",
     href: "https://boltfy-five.vercel.app/",
     domain: "boltfy-five.vercel.app",
-    kind: "أداة بناء نماذج ونشرات بريدية بالسحب والإفلات",
-    body: "ابنِ نماذج، وأدر من يملؤها، وأرسل لهم تحديثات بريدية، مع لوحة تحليلات لحظية خلف ذلك كله.",
+    kind: "أداة لبناء النماذج والنشرات البريدية",
+    body: "ابنِ نموذج تسجيل، وضعه في أي موقع، واجمع المشتركين بموافقتهم، وأرسل إليهم حملات بريدية، مع إلغاء اشتراك بنقرة واحدة في كل رسالة.",
     featured: true,
   },
   {
+    slug: "truthcheck",
     name: "TruthCheck",
     href: "https://truth-check-eta.vercel.app/",
     domain: "truth-check-eta.vercel.app",
@@ -229,6 +236,7 @@ export const PRODUCTS_AR: ProductAr[] = [
     featured: true,
   },
   {
+    slug: "carousel-studio",
     name: "Carousel Studio",
     href: "https://github.com/ibrahembuilds/carousel-studio",
     domain: "github.com/ibrahembuilds",
@@ -237,6 +245,7 @@ export const PRODUCTS_AR: ProductAr[] = [
     featured: true,
   },
   {
+    slug: "ai-web-builder",
     name: "AI Web Builder",
     href: "https://github.com/ibrahembuilds/AI-web-builder-",
     domain: "github.com/ibrahembuilds",
@@ -245,6 +254,7 @@ export const PRODUCTS_AR: ProductAr[] = [
     featured: true,
   },
   {
+    slug: "grabbox",
     name: "GrabBox",
     href: "https://github.com/ibrahembuilds/GrabBox",
     domain: "github.com/ibrahembuilds",
@@ -253,6 +263,7 @@ export const PRODUCTS_AR: ProductAr[] = [
     featured: false,
   },
   {
+    slug: "agencyos",
     name: "AgencyOS",
     href: "https://github.com/ibrahembuilds/agencyos-firebase",
     domain: "github.com/ibrahembuilds",

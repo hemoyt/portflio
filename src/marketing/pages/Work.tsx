@@ -1,6 +1,20 @@
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpLeft, ArrowUpRight, Check, TriangleAlert } from "lucide-react";
 import { AUDIT_URL } from "../../config/site";
-import { WORK, workPath, type Locale, type Work, type WorkImage } from "../../config/work";
+import { workInGroup, workPath, type Locale, type Work, type WorkGroup, type WorkImage } from "../../config/work";
+
+/** Where a case study sits on the homepage, and how its page names that section. */
+const GROUPS: Record<WorkGroup, Record<Locale, { eyebrow: string; back: string; backHref: string }>> = {
+  system: {
+    en: { eyebrow: "Systems & agents", back: "All systems and agents", backHref: "/#systems" },
+    ar: { eyebrow: "الأنظمة والوكلاء", back: "كل الأنظمة والوكلاء", backHref: "/ar/#systems" },
+  },
+  product: {
+    en: { eyebrow: "Products", back: "All products", backHref: "/#products" },
+    ar: { eyebrow: "المنتجات", back: "كل المنتجات", backHref: "/ar/#products" },
+  },
+};
+
+const host = (url: string) => new URL(url).host;
 
 /**
  * One case study: the problem, a concrete use case, how it works, the
@@ -12,10 +26,10 @@ import { WORK, workPath, type Locale, type Work, type WorkImage } from "../../co
  */
 const LABELS = {
   en: {
-    eyebrow: "Systems & agents",
-    back: "All systems and agents",
-    backHref: "/#systems",
     source: "Read the source on GitHub",
+    live: "Open the live app",
+    glance: "At a glance",
+    facts: { type: "What it is", status: "Status", stack: "Built with", source: "Source code", live: "Live app" },
     problem: "The problem",
     useCase: "Use case",
     example: "An example, step by step",
@@ -32,14 +46,17 @@ const LABELS = {
     teardownBody:
       "Start with a Systems Teardown: a 20-minute call about one process, then a written map of where work leaks and a fixed quote for the fix.",
     teardownCta: "Start a Systems Teardown",
+    productTitle: "Need a system like this built around your business?",
+    productBody:
+      "I build custom tools like this for businesses without a CTO. Start with a Systems Teardown: a 20-minute call about one process, then a written map and a fixed quote.",
     previous: "Previous",
     next: "Next",
   },
   ar: {
-    eyebrow: "الأنظمة والوكلاء",
-    back: "كل الأنظمة والوكلاء",
-    backHref: "/ar/#systems",
     source: "اقرأ الكود على GitHub",
+    live: "افتح التطبيق",
+    glance: "نظرة سريعة",
+    facts: { type: "ما هو", status: "الحالة", stack: "مبني بـ", source: "الكود المصدري", live: "التطبيق" },
     problem: "المشكلة",
     useCase: "مثال استخدام",
     example: "مثال، خطوة بخطوة",
@@ -56,6 +73,9 @@ const LABELS = {
     teardownBody:
       "ابدأ بتفكيك الأنظمة: مكالمة مدتها عشرون دقيقة حول عملية واحدة، ثم خريطة مكتوبة لمواضع تسرّب العمل وسعر ثابت للإصلاح.",
     teardownCta: "ابدأ تفكيك الأنظمة",
+    productTitle: "تحتاج نظاماً كهذا مبنياً حول نشاطك؟",
+    productBody:
+      "أبني أدوات مخصصة كهذه للشركات التي ليس لديها CTO. ابدأ بتفكيك الأنظمة: مكالمة مدتها عشرون دقيقة حول عملية واحدة، ثم خريطة مكتوبة وسعر ثابت.",
     previous: "السابق",
     next: "التالي",
   },
@@ -120,13 +140,76 @@ const Architecture = ({ work, locale }: { work: Work; locale: Locale }) => {
   );
 };
 
+/**
+ * Plain, quotable facts near the top of the page: the same values the
+ * structured data declares, in words a person (or an answer engine) can cite.
+ */
+const Facts = ({ work, locale }: { work: Work; locale: Locale }) => {
+  const t = LABELS[locale];
+  const rtl = locale === "ar";
+  // Three columns on wide screens: the status line takes two, and the last
+  // row fills whatever is left, so the grid never shows an empty cell.
+  const rows: { label: string; value: React.ReactNode; span?: string }[] = [
+    { label: t.facts.type, value: work[locale].kind },
+    { label: t.facts.status, value: work[locale].status, span: "lg:col-span-2" },
+    { label: t.facts.stack, value: <bdi>{work.stack.join(", ")}</bdi> },
+    {
+      label: t.facts.source,
+      value: (
+        <a href={work.href} target="_blank" rel="noopener noreferrer" className="font-mono text-[13px] text-[var(--primary)] underline-offset-4 hover:underline" dir="ltr">
+          {/* <wbr> lets the path wrap at its slashes on a phone, not mid-word. */}
+          github.com/
+          <wbr />
+          {work.repo.split("/")[0]}/
+          <wbr />
+          {work.repo.split("/")[1]}
+        </a>
+      ),
+    },
+  ];
+  if (work.live) {
+    rows.push({
+      label: t.facts.live,
+      value: (
+        <a href={work.live} target="_blank" rel="noopener noreferrer" className="font-mono text-[13px] text-[var(--primary)] underline-offset-4 hover:underline" dir="ltr">
+          {host(work.live)}
+        </a>
+      ),
+    });
+  }
+  return (
+    <section className="border-b border-border" aria-labelledby="glance">
+      <div className="shell py-10 md:py-12">
+        <h2 id="glance" className="eyebrow">
+          {t.glance}
+        </h2>
+        <dl className="mt-5 grid gap-px overflow-hidden rounded-xl border border-border bg-[var(--border)] sm:grid-cols-2 lg:grid-cols-3">
+          {rows.map((row, i) => (
+            <div
+              key={row.label}
+              className={`bg-surface p-4 md:p-5 ${row.span ?? ""} ${
+                i === rows.length - 1 ? (rows.length % 2 ? "sm:col-span-2 lg:col-span-1" : "lg:col-span-2") : ""
+              }`}
+            >
+              <dt className="text-[12px] font-medium text-muted">{row.label}</dt>
+              <dd className={`mt-1.5 text-[14px] text-ink ${rtl ? "leading-[1.85]" : "leading-snug"}`}>{row.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  );
+};
+
 export const CaseStudy = ({ slug, locale }: { slug: string; locale: Locale }) => {
-  const index = WORK.findIndex((item) => item.slug === slug);
-  const work = WORK[index];
+  const work = [...workInGroup("system"), ...workInGroup("product")].find((item) => item.slug === slug);
   if (!work) return null;
 
+  // Previous and next stay inside the same homepage section.
+  const siblings = workInGroup(work.group);
+  const index = siblings.indexOf(work);
   const copy = work[locale];
-  const t = LABELS[locale];
+  const t = { ...LABELS[locale], ...GROUPS[work.group][locale] };
   const rtl = locale === "ar";
   const Forward = rtl ? ArrowLeft : ArrowRight;
   const Back = rtl ? ArrowRight : ArrowLeft;
@@ -134,8 +217,8 @@ export const CaseStudy = ({ slug, locale }: { slug: string; locale: Locale }) =>
   const prose = rtl ? "leading-[1.9]" : "leading-relaxed";
   const heading = rtl ? "leading-[1.35]" : "";
   const [cover, ...gallery] = work.images;
-  const previous = WORK[(index - 1 + WORK.length) % WORK.length];
-  const next = WORK[(index + 1) % WORK.length];
+  const previous = siblings[(index - 1 + siblings.length) % siblings.length];
+  const next = siblings[(index + 1) % siblings.length];
   const home = rtl ? "/ar/" : "/";
 
   return (
@@ -154,27 +237,25 @@ export const CaseStudy = ({ slug, locale }: { slug: string; locale: Locale }) =>
           <p className={`lede mt-6 max-w-prose text-pretty ${rtl ? "leading-[1.9]" : ""}`}>{copy.summary}</p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            {work.live && (
+              <a href={work.live} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+                {t.live}
+                <External size={16} aria-hidden="true" />
+              </a>
+            )}
             <a href={work.href} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
               {t.source}
               <External size={16} aria-hidden="true" />
             </a>
-            <span className="font-mono text-[12px] text-muted" dir="ltr">
-              {work.repo}
-            </span>
           </div>
-          <ul className="mt-6 flex flex-wrap gap-2">
-            {work.stack.map((tag) => (
-              <li key={tag} className="rounded-md border border-border bg-surface px-2 py-1 font-mono text-[11px] text-muted" dir="ltr">
-                {tag}
-              </li>
-            ))}
-          </ul>
 
           <div className="mt-12">
             <Shot image={cover} locale={locale} eager />
           </div>
         </div>
       </header>
+
+      <Facts work={work} locale={locale} />
 
       <section className="section border-b border-border" aria-labelledby="problem">
         <div className="shell grid gap-12 lg:grid-cols-2 lg:gap-16">
@@ -267,10 +348,10 @@ export const CaseStudy = ({ slug, locale }: { slug: string; locale: Locale }) =>
         <div className="shell">
           <div className="panel-accent overflow-hidden rounded-xl p-8 md:p-12">
             <h2 className={`h-section max-w-[24ch] ${heading}`}>
-              {work.service ? t.serviceTitle(work.name) : t.teardownTitle}
+              {work.service ? t.serviceTitle(work.name) : work.group === "product" ? t.productTitle : t.teardownTitle}
             </h2>
             <p className={`mt-4 max-w-prose text-[1.0625rem] text-ink/80 ${prose}`}>
-              {work.service ? t.serviceBody(work.name) : t.teardownBody}
+              {work.service ? t.serviceBody(work.name) : work.group === "product" ? t.productBody : t.teardownBody}
             </p>
             <a href={work.service ? `${home}#${work.service}` : AUDIT_URL} className="btn btn-primary mt-8">
               {work.service ? t.serviceCta : t.teardownCta}
