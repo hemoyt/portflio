@@ -38,7 +38,7 @@ export const ArabicNav = () => {
             إبراهيم أحمد
           </a>
 
-          <nav className="hidden items-center gap-8 md:flex" aria-label="التنقل الرئيسي">
+          <nav className="hidden items-center gap-6 lg:flex xl:gap-8" aria-label="التنقل الرئيسي">
             {NAV_LINKS_AR.map((link) => (
               <a
                 key={link.href}
@@ -59,7 +59,7 @@ export const ArabicNav = () => {
           <button
             ref={toggleRef}
             type="button"
-            className="-ms-2 rounded-md p-2 text-ink md:hidden"
+            className="-ms-2 rounded-md p-2 text-ink lg:hidden"
             onClick={() => setOpen((value) => !value)}
             aria-expanded={open}
             aria-controls="mobile-nav-ar"
@@ -70,7 +70,7 @@ export const ArabicNav = () => {
         </div>
       </div>
 
-      <div id="mobile-nav-ar" hidden={!open} className="border-t border-border bg-surface md:hidden">
+      <div id="mobile-nav-ar" hidden={!open} className="border-t border-border bg-surface lg:hidden">
         <nav className="shell flex flex-col py-2" aria-label="قائمة الجوال">
           {NAV_LINKS_AR.map((link) => (
             <a

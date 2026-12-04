@@ -223,22 +223,6 @@ export type ClientSystem = {
 
 export const CLIENT_SYSTEMS: ClientSystem[] = [
   {
-    name: "NCase Consulting",
-    href: "https://ncase.com.sa/",
-    domain: "ncase.com.sa",
-    kind: "Website with a private CRM behind it",
-    body: "A bilingual consulting site with an internal CRM behind it for leads, events, campaigns and customer follow-up, so enquiries land in one place instead of an inbox.",
-    featured: true,
-  },
-  {
-    name: "NCASE Intelligence",
-    href: "https://ncaseai.com/",
-    domain: "ncaseai.com",
-    kind: "Internal market intelligence platform",
-    body: "A bilingual platform for competitor tracking, monitoring and reports, replacing research that was previously assembled by hand for each request.",
-    featured: true,
-  },
-  {
     name: "Al Mujtahid",
     href: "https://almujtahidedu.com/",
     domain: "almujtahidedu.com",
@@ -252,7 +236,7 @@ export const CLIENT_SYSTEMS: ClientSystem[] = [
     domain: "al-ghufran.com",
     kind: "Education consultancy website",
     body: "Arabic-first site presenting study services and a clear path to a consultation.",
-    featured: false,
+    featured: true,
   },
   {
     name: "Abdul Hai Trading",
@@ -260,7 +244,7 @@ export const CLIENT_SYSTEMS: ClientSystem[] = [
     domain: "abdulhaitrading.com",
     kind: "International trade website",
     body: "Bilingual corporate and product site for an agricultural commodities business.",
-    featured: false,
+    featured: true,
   },
 ];
 
@@ -302,12 +286,130 @@ export const PRODUCTS: Product[] = [
     featured: true,
   },
   {
+    name: "TruthCheck",
+    href: "https://truth-check-eta.vercel.app/",
+    domain: "truth-check-eta.vercel.app",
+    kind: "Evidence-first fact-checking",
+    body: "Paste a claim, a link, an image or a document and get a sourced verdict — true, false, misleading, partly true or unverified — with the evidence for and against it.",
+    featured: true,
+  },
+  {
+    name: "Carousel Studio",
+    href: "https://github.com/ibrahembuilds/carousel-studio",
+    domain: "github.com/ibrahembuilds",
+    kind: "AI social carousel builder, open source",
+    body: "Turns a brief, a template or a chat with your AI assistant into editable carousels for Instagram, LinkedIn, X, TikTok and Pinterest, then exports to PNG, JPG, PDF or editable PowerPoint.",
+    featured: true,
+  },
+  {
     name: "AI Web Builder",
     href: "https://github.com/ibrahembuilds/AI-web-builder-",
     domain: "github.com/ibrahembuilds",
     kind: "AI website generator, open source",
     body: "Generates a full site from a written brief, then edits its own HTML, CSS and JavaScript from further prompts.",
+    featured: true,
+  },
+  {
+    name: "GrabBox",
+    href: "https://github.com/ibrahembuilds/GrabBox",
+    domain: "github.com/ibrahembuilds",
+    kind: "Shared pages, HTML studio and encrypted key vault",
+    body: "No account, no tracking, no dependencies. Keys are encrypted in the browser with AES-256-GCM.",
     featured: false,
+  },
+  {
+    name: "AgencyOS",
+    href: "https://github.com/ibrahembuilds/agencyos-firebase",
+    domain: "github.com/ibrahembuilds",
+    kind: "Agency operating system, working MVP",
+    body: "Client CRM, leads, public lead forms and projects for an agency, on Supabase with row-level security.",
+    featured: false,
+  },
+];
+
+/* -------------------------------------------------------------------------- */
+/* Systems & agents — larger self-hosted systems and AI agents, all public     */
+/* source. Every claim below is taken from the repository's own README.        */
+/* -------------------------------------------------------------------------- */
+
+export type BuiltSystem = {
+  name: string;
+  href: string;
+  repo: string;
+  kind: string;
+  body: string;
+  highlights: string[];
+  stack: string[];
+};
+
+export const SYSTEMS_INTRO =
+  "Bigger builds: complete systems and AI agents, built end to end and published with their source code. They run on your own server or computer, so the data stays with you, and each one ships with its own automated tests.";
+
+export const SYSTEMS: BuiltSystem[] = [
+  {
+    name: "Homing",
+    href: "https://github.com/ibrahembuilds/homing-mail",
+    repo: "ibrahembuilds/homing-mail",
+    kind: "Self-hosted email outreach system",
+    body: "Your own email server with outreach built in. Upload leads, let AI write each email, follow up automatically, and answer every reply from one inbox. Contacts, mail and API keys never leave your server.",
+    highlights: [
+      "AI writes a personal email per lead, using only the facts it was given",
+      "Follow-ups in the same thread, subject-line tests, warm-up and sending limits",
+      "Replies sorted by AI in one inbox; an agent drafts and schedules, you approve before it sends",
+    ],
+    stack: ["Python", "Docker", "MIT"],
+  },
+  {
+    name: "DM AI Chat",
+    href: "https://github.com/ibrahembuilds/DM-Chat-ai",
+    repo: "ibrahembuilds/DM-Chat-ai",
+    kind: "AI agents that answer, qualify and sell in your DMs",
+    body: "A setter that asks qualifying questions and books the call, a support agent that answers from your business information, and a sales agent that shares the checkout link. Bring your own AI key.",
+    highlights: [
+      "Website chat in one script tag; Instagram, Messenger and WhatsApp on the same engine",
+      "Drag-and-drop automation canvas with branches, follow-ups and hand-off to a person",
+      "Knowledge library from your website, PDFs and text, with sources shown on every answer",
+    ],
+    stack: ["Next.js", "TypeScript", "Docker", "MIT"],
+  },
+  {
+    name: "CrewBot",
+    href: "https://github.com/ibrahembuilds/CrewBot",
+    repo: "ibrahembuilds/CrewBot",
+    kind: "AI employee workspace for a business",
+    body: "A Mentor learns your business, proposes a team of AI employees, and turns goals into tracked work — each task with an owner, a brief, a status and an output.",
+    highlights: [
+      "Studio produces logos, posters, social graphics, short videos and landing pages",
+      "Messages to Slack and GitHub need your review before anything is sent",
+      "Separate employees, keys, knowledge and tasks for each company",
+    ],
+    stack: ["Python", "No dependencies"],
+  },
+  {
+    name: "ScrapeX",
+    href: "https://github.com/ibrahembuilds/ScrapeX",
+    repo: "ibrahembuilds/ScrapeX",
+    kind: "Research agent for the web and social media",
+    body: "Ask a question and watch it search the live web and 10 social platforms, then answer with sources you can click. When a platform blocks access, it says so instead of inventing a result.",
+    highlights: [
+      "Streams every search and page it reads while it works",
+      "Competitor discovery and mention tracking across platforms",
+      "One API for Reddit, Hacker News, Bluesky, YouTube, X and more",
+    ],
+    stack: ["Python", "MIT"],
+  },
+  {
+    name: "ARDA",
+    href: "https://github.com/ibrahembuilds/arda-agent",
+    repo: "ibrahembuilds/arda-agent",
+    kind: "Research and decision agent",
+    body: "Gathers evidence, weighs sources against each other and settles conflicts, then gives a cited recommendation with a calibrated confidence — or refuses to recommend when the evidence does not support one.",
+    highlights: [
+      "One Python file, standard library only, no API keys required",
+      "78 automated tests and a full evaluation suite",
+      "An optional language model may only reword findings; it cannot change a decision",
+    ],
+    stack: ["Python", "No dependencies"],
   },
 ];
 

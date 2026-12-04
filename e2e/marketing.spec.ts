@@ -36,7 +36,8 @@ test.describe("marketing site", () => {
       "I build the internal systems small businesses end up running on.",
       "Owners and operations managers, not procurement committees.",
       "Open it and judge it yourself.",
-      "4 products, shipped on my own time.",
+      "Systems and AI agents I built end to end.",
+      "8 products, shipped on my own time.",
       "Four ways to bring in the technical side you don't have.",
       "Four steps. No open-ended engagements.",
       "Find out what is worth fixing before you spend anything.",
@@ -140,24 +141,38 @@ test.describe("marketing site", () => {
     await page.goto("/");
     const projects = page.locator("#projects");
 
-    await expect(projects.getByRole("link", { name: /ncase\.com\.sa/ })).toBeVisible();
+    await expect(projects.getByRole("link", { name: /almujtahidedu\.com/ })).toBeVisible();
+    await expect(projects.getByText(/ncase/i)).toHaveCount(0);
     await expect(projects.getByRole("link", { name: "Read the code" })).toHaveAttribute(
       "href",
       "https://github.com/ibrahembuilds",
     );
-    await expect(projects.getByText("22 public repositories on GitHub")).toBeVisible();
+    await expect(projects.getByText("25 public repositories on GitHub")).toBeVisible();
   });
 
   test("the products section shows real, shipped tools", async ({ page }) => {
     await page.goto("/");
     const products = page.locator("#products");
 
-    await expect(products.getByText("4 products, shipped on my own time.")).toBeVisible();
+    await expect(products.getByText("8 products, shipped on my own time.")).toBeVisible();
     await expect(products.getByRole("link", { name: /focusflowai\.site/ })).toHaveAttribute(
       "href",
       "https://focusflowai.site/",
     );
-    await expect(products.getByRole("link", { name: /github\.com\/ibrahembuilds/ })).toBeVisible();
+    await expect(products.getByRole("link", { name: /github\.com\/ibrahembuilds/ })).toHaveCount(4);
+    await expect(products.getByRole("link", { name: /truth-check-eta\.vercel\.app/ })).toHaveAttribute(
+      "href",
+      "https://truth-check-eta.vercel.app/",
+    );
+  });
+
+  test("the systems section links every system and agent to its source", async ({ page }) => {
+    await page.goto("/");
+    const systems = page.locator("#systems");
+
+    for (const repo of ["homing-mail", "DM-Chat-ai", "CrewBot", "ScrapeX", "arda-agent"]) {
+      await expect(systems.locator(`a[href="https://github.com/ibrahembuilds/${repo}"]`)).toBeVisible();
+    }
   });
 
   test("the experience section carries only verified facts", async ({ page }) => {
@@ -166,7 +181,7 @@ test.describe("marketing site", () => {
 
     await expect(experience.getByText("Founder, KanyouAI")).toBeVisible();
     await expect(experience.getByText("Applied AI, Multimedia University, Malaysia")).toBeVisible();
-    await expect(experience.getByText("22 repositories on GitHub")).toBeVisible();
+    await expect(experience.getByText("25 repositories on GitHub")).toBeVisible();
   });
 
   test("the photos pages are indexable, show the portrait and declare it to search engines", async ({

@@ -35,7 +35,7 @@ export const OWNER = {
   university: "Multimedia University, Malaysia",
   /** Verifiable: public repository count at github.com/ibrahembuilds.
    *  Update this number when the public archive changes. */
-  publicRepoCount: 22,
+  publicRepoCount: 25,
 } as const;
 
 export const CTA = {
@@ -53,6 +53,7 @@ export type NavLink = { href: string; label: string };
 export const NAV_LINKS: NavLink[] = [
   { href: "/#experience", label: "Experience" },
   { href: "/#projects", label: "Projects" },
+  { href: "/#systems", label: "Systems" },
   { href: "/#products", label: "Products" },
   { href: "/#services", label: "Services" },
   { href: "/#faq", label: "FAQ" },
