@@ -17,6 +17,39 @@
   },
   "redirects": [
     {
+      "source": "/admin/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "audit.ibrahemahmed.com"
+        }
+      ],
+      "destination": "https://ibrahemahmed.com/admin/",
+      "permanent": true
+    },
+    {
+      "source": "/admin",
+      "has": [
+        {
+          "type": "host",
+          "value": "audit.ibrahemahmed.com"
+        }
+      ],
+      "destination": "https://ibrahemahmed.com/admin/",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "audit.ibrahemahmed.com"
+        }
+      ],
+      "destination": "https://ibrahemahmed.com/audit/",
+      "permanent": true
+    },
+    {
       "source": "/ar",
       "destination": "/ar/",
       "permanent": true
@@ -109,53 +142,11 @@
   ],
   "rewrites": [
     {
-      "source": "/robots.txt",
-      "has": [
-        {
-          "type": "host",
-          "value": "audit.ibrahemahmed.com"
-        }
-      ],
-      "destination": "/audit-robots.txt"
-    },
-    {
       "source": "/admin",
-      "has": [
-        {
-          "type": "host",
-          "value": "audit.ibrahemahmed.com"
-        }
-      ],
       "destination": "/admin/index.html"
     },
     {
-      "source": "/admin/",
-      "has": [
-        {
-          "type": "host",
-          "value": "audit.ibrahemahmed.com"
-        }
-      ],
-      "destination": "/admin/index.html"
-    },
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "host",
-          "value": "audit.ibrahemahmed.com"
-        }
-      ],
-      "destination": "/audit/index.html"
-    },
-    {
-      "source": "/:path((?!api/|assets/|fonts/|audit/|admin|favicon|apple-touch|site.webmanifest|og-image).*)",
-      "has": [
-        {
-          "type": "host",
-          "value": "audit.ibrahemahmed.com"
-        }
-      ],
+      "source": "/audit/:path+",
       "destination": "/audit/index.html"
     }
   ],

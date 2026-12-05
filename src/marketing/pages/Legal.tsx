@@ -22,7 +22,7 @@ export const Privacy = () => (
         <h2 className="text-ink">Who is responsible</h2>
         <p>
           {OWNER.legalName}, trading as {OWNER.name}, is responsible for the personal data collected through
-          ibrahemahmed.com and audit.ibrahemahmed.com. You can reach me at{" "}
+          ibrahemahmed.com, including the assessment at ibrahemahmed.com/audit. You can reach me at{" "}
           <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
         </p>
 
@@ -32,12 +32,12 @@ export const Privacy = () => (
           page and funnel counts so I can see which pages lead to an assessment being started. Those counts do not
           include your name, your email address or anything you typed. The page counts are measured by Vercel Web
           Analytics, which is cookieless and is already the host of this site. It does not run on the assessment at
-          audit.ibrahemahmed.com at all.
+          ibrahemahmed.com/audit at all.
         </p>
 
         <h2 className="text-ink">The Systems Teardown assessment</h2>
         <p>
-          The assessment at audit.ibrahemahmed.com asks about your business and one process inside it. While you are
+          The assessment at ibrahemahmed.com/audit asks about your business and one process inside it. While you are
           answering, your progress is stored in your own browser so a refresh does not lose your work. Nothing is sent to
           me until you submit.
         </p>
@@ -123,8 +123,8 @@ export const Terms = () => (
       <div className="shell-narrow prose-block text-[16px] leading-relaxed text-muted">
         <h2 className="text-ink">What this site is</h2>
         <p>
-          ibrahemahmed.com and audit.ibrahemahmed.com describe software development services offered by{" "}
-          {OWNER.legalName}. Nothing on either site is an offer to contract, a quotation, or a commitment to deliver any
+          ibrahemahmed.com and its assessment at ibrahemahmed.com/audit describe software development services offered by{" "}
+          {OWNER.legalName}. Nothing on either is an offer to contract, a quotation, or a commitment to deliver any
           particular feature, price or date.
         </p>
 

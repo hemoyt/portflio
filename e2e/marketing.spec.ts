@@ -19,7 +19,7 @@ test.describe("marketing site", () => {
     // Primary CTA points at the assessment, not at a contact form.
     const cta = page.getByRole("link", { name: "Start a Systems Teardown" }).first();
     await expect(cta).toBeVisible();
-    await expect(cta).toHaveAttribute("href", "https://audit.ibrahemahmed.com");
+    await expect(cta).toHaveAttribute("href", "/audit/");
 
     await expect(page.getByRole("link", { name: "See what I build" })).toHaveAttribute("href", "/#projects");
   });
@@ -283,6 +283,47 @@ test.describe("marketing site", () => {
     }
   });
 
+  test("private client work opens as a case study with no source link and no client name", async ({ page, request }) => {
+    for (const [home, prefix, suffix] of [
+      ["/", "/work/", ""],
+      ["/ar/", "/ar/work/", "/"],
+    ]) {
+      await page.goto(home);
+      for (const slug of ["training-crm", "consulting-os"]) {
+        await expect(page.locator(`#projects a[href="${prefix}${slug}${suffix}"]`)).toBeVisible();
+      }
+    }
+
+    for (const [path, back, privateLabel] of [
+      ["/work/training-crm", "/#projects", "Private: the code belongs to the client"],
+      ["/ar/work/consulting-os/", "/ar/#projects", "خاص: الكود ملك للعميل"],
+    ]) {
+      await page.goto(path);
+      await expect(page.locator("h1")).toHaveCount(1);
+      await expect(page.getByText(privateLabel)).toBeVisible();
+      await expect(page.locator(`main a[href="${back}"]`).first()).toBeVisible();
+      await expect(page.locator('main a[href^="https://github.com"]')).toHaveCount(0);
+      await expect(page.locator("main article > header a.btn")).toHaveCount(0);
+      await expect(page.locator("main").getByText(/Mentora/).first()).toBeVisible();
+    }
+
+    const html = await (await request.get("/work/consulting-os")).text();
+    const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)![1])["@graph"];
+    expect(graph.some((node: { "@type": string }) => node["@type"] === "SoftwareSourceCode")).toBe(false);
+    const app = graph.find((node: { "@type": string }) => node["@type"] === "SoftwareApplication");
+    expect(app).toMatchObject({ name: "Mentora OS", applicationCategory: "BusinessApplication" });
+    expect(app.url).toBeUndefined();
+    expect(app.sameAs).toBeUndefined();
+    const crumbs = graph.find((node: { "@type": string }) => node["@type"] === "BreadcrumbList");
+    expect(crumbs.itemListElement[1].item).toBe("https://ibrahemahmed.com/#projects");
+
+    const sitemap = await (await request.get("/sitemap.xml")).text();
+    expect(sitemap).toContain("<loc>https://ibrahemahmed.com/ar/work/training-crm/</loc>");
+    const full = await (await request.get("/llms-full.txt")).text();
+    expect(full).toContain("https://ibrahemahmed.com/work/consulting-os");
+    expect(full).toContain("Private: the code belongs to the client");
+  });
+
   test("the experience section carries only verified facts", async ({ page }) => {
     await page.goto("/");
     const experience = page.locator("#experience");
@@ -424,7 +465,7 @@ test.describe("marketing site", () => {
     await expect(page.getByRole("heading", { level: 1 })).toContainText("الشريك التقني");
     await expect(page.getByRole("link", { name: /ابدأ تفكيك الأنظمة/ }).first()).toHaveAttribute(
       "href",
-      "https://audit.ibrahemahmed.com",
+      "/audit/",
     );
   });
 

@@ -24,6 +24,7 @@ import { SectionHeader } from "../components/Section";
 import { TechMarquee } from "../components/TechMarquee";
 import { CountUp } from "../components/CountUp";
 import { SystemsGrid } from "../components/SystemsGrid";
+import { ClientWorkGrid } from "../components/ClientWorkGrid";
 import { ProductGrid } from "../components/ProductGrid";
 import { SystemServices } from "../components/SystemServices";
 import portrait640 from "../../assets/portrait-640.webp";
@@ -185,7 +186,7 @@ const Projects = () => {
         <SectionHeader
           eyebrow="Projects"
           title="Open it and judge it yourself."
-          body="Live client systems and public source code. No client numbers, savings figures or testimonials — what I can show you is the work."
+          body="Live client systems, private ones shown as rebranded demos, and public source code. No client numbers, savings figures or testimonials — what I can show you is the work."
         />
 
         <div className="mt-12 grid gap-5 lg:grid-cols-3">
@@ -228,6 +229,13 @@ const Projects = () => {
             </ul>
           </div>
         )}
+
+        <ClientWorkGrid
+          title="Built for clients, shown as demos"
+          body="I built these systems for a client, and the code is theirs. The screenshots come from a copy of each one under a demo brand, Mentora, with sample data, so you can see the work without the client's name or data."
+          badge="Private client system"
+          caseLabel="How it works"
+        />
 
         <div className="card mt-5 flex flex-col gap-5 p-6 md:flex-row md:items-center md:justify-between md:p-7" data-reveal>
           <div>

@@ -11,7 +11,6 @@
 import { readFileSync } from "node:fs";
 
 const SITE = "https://ibrahemahmed.com";
-const AUDIT = "https://audit.ibrahemahmed.com";
 const OG_IMAGE = `${SITE}/og-image.png`;
 const OG_IMAGE_AR = `${SITE}/og-image-ar.png`;
 const PORTRAIT_IMAGE = `${SITE}/portrait.webp`;
@@ -402,6 +401,8 @@ const graphFor = (page) => {
   // A case study is about one piece of software, published with its source.
   // A product is also an application people use, so it gets a
   // SoftwareApplication node as the page's subject, built from that source.
+  // Client work has no public source or URL: it is described as an
+  // application only, with no repository, link or client name.
   if (page.work) {
     const work = page.work;
     const softwareId = `${url}#software`;
@@ -418,17 +419,32 @@ const graphFor = (page) => {
     graph[2].about = { "@id": softwareId };
     graph[2].primaryImageOfPage = { "@id": `${SITE}${work.images[0].file}` };
     graph[2].breadcrumb = { "@id": `${url}#breadcrumb` };
-    graph.push({
-      "@type": "SoftwareSourceCode",
-      "@id": sourceId,
-      name: work.name,
-      description: work[locale].summary,
-      codeRepository: work.href,
-      programmingLanguage: work.stack.filter((tag) => ["Python", "TypeScript"].includes(tag)),
-      author: { "@id": PERSON_ID },
-      ...(work.group === "product" ? { targetProduct: { "@id": softwareId } } : { image: images }),
-      inLanguage: locale,
-    });
+    if (work.group !== "client") {
+      graph.push({
+        "@type": "SoftwareSourceCode",
+        "@id": sourceId,
+        name: work.name,
+        description: work[locale].summary,
+        codeRepository: work.href,
+        programmingLanguage: work.stack.filter((tag) => ["Python", "TypeScript"].includes(tag)),
+        author: { "@id": PERSON_ID },
+        ...(work.group === "product" ? { targetProduct: { "@id": softwareId } } : { image: images }),
+        inLanguage: locale,
+      });
+    }
+    if (work.group === "client") {
+      graph.push({
+        "@type": "SoftwareApplication",
+        "@id": softwareId,
+        name: work.name,
+        description: work[locale].summary,
+        applicationCategory: work.category,
+        operatingSystem: "Web",
+        author: { "@id": PERSON_ID },
+        image: images,
+        inLanguage: locale,
+      });
+    }
     if (work.group === "product") {
       graph.push({
         "@type": "SoftwareApplication",
@@ -445,10 +461,10 @@ const graphFor = (page) => {
       });
     }
     const home = locale === "ar" ? `${SITE}/ar/` : `${SITE}/`;
-    const section = work.group === "product" ? "products" : "systems";
+    const section = { product: "products", system: "systems", client: "projects" }[work.group];
     const sectionName = {
-      en: { products: "Products", systems: "Systems & agents" },
-      ar: { products: "المنتجات", systems: "الأنظمة والوكلاء" },
+      en: { products: "Products", systems: "Systems & agents", projects: "Projects" },
+      ar: { products: "المنتجات", systems: "الأنظمة والوكلاء", projects: "المشاريع" },
     }[locale][section];
     graph.push({
       "@type": "BreadcrumbList",
@@ -571,7 +587,6 @@ ${pair ? `    <meta property="og:locale:alternate" content="${locale === "ar" ? 
     <meta name="twitter:image" content="${locale === "ar" ? OG_IMAGE_AR : OG_IMAGE}" />
 
 ${fontPreloads(locale)}
-    <link rel="dns-prefetch" href="${AUDIT}" />
 
     <script type="application/ld+json">
 ${jsonLd}
@@ -643,7 +658,12 @@ export const buildLlmsFull = (locale = "en") => {
         title: "# إبراهيم أحمد — دراسات حالة الأنظمة والمنتجات",
         intro:
           "> النص الكامل لكل دراسة حالة على ibrahemahmed.com: المشكلة، ومثال استخدام، وكيف يعمل، والبنية، والحدود. كل ادعاء مأخوذ من مستودع المشروع نفسه. الملخص في https://ibrahemahmed.com/ar/llms.txt",
-        groups: { system: "## الأنظمة ووكلاء الذكاء الاصطناعي", product: "## المنتجات" },
+        groups: {
+          system: "## الأنظمة ووكلاء الذكاء الاصطناعي",
+          product: "## المنتجات",
+          client: "## أعمال لعملاء (خاصة، تُعرض بعلامة تجريبية اسمها Mentora، دون اسم العميل)",
+        },
+        privateSource: "خاص: الكود ملك للعميل",
         page: "الصفحة",
         source: "الكود",
         live: "التطبيق",
@@ -660,7 +680,12 @@ export const buildLlmsFull = (locale = "en") => {
         title: "# Ibrahem Ahmed — case studies of systems and products",
         intro:
           "> The full text of every case study on ibrahemahmed.com: the problem, a use case, how it works, the architecture and the limits. Every claim comes from the project's own repository. Summary at https://ibrahemahmed.com/llms.txt",
-        groups: { system: "## Systems and AI agents", product: "## Products" },
+        groups: {
+          system: "## Systems and AI agents",
+          product: "## Products",
+          client: "## Client work (private, shown under a demo brand, Mentora; the client is not named)",
+        },
+        privateSource: "Private: the code belongs to the client",
         page: "Page",
         source: "Source",
         live: "Live app",
@@ -675,13 +700,13 @@ export const buildLlmsFull = (locale = "en") => {
       };
 
   const lines = [t.title, "", t.intro, ""];
-  for (const group of ["system", "product"]) {
+  for (const group of ["system", "product", "client"]) {
     lines.push(t.groups[group], "");
     for (const work of WORK.filter((item) => item.group === group)) {
       const copy = work[locale];
       const page = ar ? `${SITE}/ar/work/${work.slug}/` : `${SITE}/work/${work.slug}`;
       lines.push(`### ${work.name} — ${copy.kind}`, "", copy.summary, "");
-      lines.push(`- ${t.page}: ${page}`, `- ${t.source}: ${work.href}`);
+      lines.push(`- ${t.page}: ${page}`, `- ${t.source}: ${work.href ?? t.privateSource}`);
       if (work.live) lines.push(`- ${t.live}: ${work.live}`);
       lines.push(`- ${t.status}: ${copy.status}`, `- ${t.stack}: ${work.stack.join(", ")}`, "");
       lines.push(`#${t.problem}`, "", ...copy.problem.flatMap((p) => [p, ""]));
