@@ -39,6 +39,17 @@
       "permanent": true
     },
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "audit.ibrahemahmed.com"
+        }
+      ],
+      "destination": "https://ibrahemahmed.com/audit/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
